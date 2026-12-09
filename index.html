@@ -115,6 +115,29 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 .q .qt{font-size:13px;line-height:1.75}
 .q .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;margin-top:7px;font-size:12.5px;cursor:pointer}
 .q .opt.on{border-color:var(--blue);background:var(--blue-soft)}
+.q .opt.ok{border-color:#8CC9A4;background:#EAF7EF;color:#1F7A45}
+.q .opt.bad{border-color:#E7A9A2;background:#FDECE9;color:#B03A2E}
+.unit .vbadge{display:inline-block;font-size:10px;color:#B4761A;background:#FDF3E2;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;font-weight:600}
+.unit.cur{border-color:#C9D8F5;box-shadow:0 0 0 2px rgba(47,111,237,.07)}
+.unit .curtag{display:inline-block;font-size:10px;color:#fff;background:var(--blue);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;font-weight:600}
+.uacc{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.uacc .uh{display:flex;align-items:center;gap:10px;padding:13px;cursor:pointer}
+.uacc .uh .grow{flex:1;min-width:0}
+.uacc .wh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.uacc .wn{font-size:14px;font-weight:600;line-height:1.4}
+.uacc .wp{font-size:11.5px;color:var(--mut);white-space:nowrap;flex:0 0 auto}
+.uacc .chev{flex:0 0 16px;color:#C2CAD6;transition:transform .16s}
+.uacc.open .chev{transform:rotate(90deg)}
+.uacc .ub{padding:0 13px 12px;display:none}
+.uacc.open .ub{display:block}
+.litem{display:flex;align-items:center;gap:8px;border-top:1px dashed #EDF0F5;padding:11px 0;cursor:pointer}
+.litem .grow{flex:1;min-width:0}
+.litem .ln{font-size:13px;font-weight:500}
+.litem .lm{font-size:11px;color:var(--mut);margin-top:2px}
+.litem .lm b{color:#1F8A4C;font-weight:600}
+.litem .lm i{color:#B4761A;font-style:normal;font-weight:600}
+.lbody{background:#F5F8FD;border-radius:10px;padding:11px;margin:2px 0 10px}
+.lbody .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .q .fb{font-size:11.5px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--green-soft);color:var(--green);line-height:1.65}
 .q .fb.bad{background:var(--red-soft);color:var(--red)}
 .pic{font-size:10.5px;color:var(--blue);background:var(--blue-soft);border-radius:5px;padding:1px 6px;margin-right:6px}
@@ -1299,7 +1322,17 @@ var REC={};
 var S={stats:{},wrong:[],words:[],phrases:[],lastTab:{}};
 try{var r=localStorage.getItem('protoEng2');if(r)S=JSON.parse(r)}catch(e){}
 if(!S.stats)S.stats={};if(!S.wrong)S.wrong=[];if(!S.words)S.words=[];if(!S.phrases)S.phrases=[];if(!S.lastTab)S.lastTab={};
+if(!S.qaSets)S.qaSets={};if(!S.visits)S.visits={};if(!S.visitDay)S.visitDay={};if(!S.lastLessonByUnit)S.lastLessonByUnit={};if(!S.tips)S.tips={};
+if(S.lastGrade&&GRADES.indexOf(S.lastGrade)>-1){state.grade=S.lastGrade}
 function save(){try{localStorage.setItem('protoEng2',JSON.stringify(S))}catch(e){}}
+function markVisit(uid){
+  var d=new Date(),today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  S.visits=S.visits||{};S.visitDay=S.visitDay||{};
+  if(S.visitDay[uid]===today)return;
+  S.visitDay[uid]=today;
+  S.visits[uid]=(S.visits[uid]||0)+1;
+  save();
+}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function reEsc(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
@@ -1462,7 +1495,7 @@ function updateTip(){
     if(any)key='sent';
   }
   else if(state.view==='book'&&state.unit&&state.tab==='单词')key='word';
-  else if(state.view==='practice'&&!state.pracUnit)key=(state.pracTab==='special'?'special':'practice');
+  else if(state.view==='practice')key=(state.pracTab==='special'?'special':'practice');
   S.tips=S.tips||{};
   if(!key||S.tips[key]){el.style.display='none';el.innerHTML='';return}
   el.style.display='flex';
@@ -1483,11 +1516,25 @@ function renderInner(){
     hd.innerHTML='<h1>初中英语</h1><span class="tag">人教版 2024</span>';
     var h='<div class="grades">'+GRADES.map(function(g){return '<button class="'+(g===state.grade?'on':'')+'" data-g="'+g+'">'+g+'</button>'}).join('')+'</div>';
     BOOKS[state.grade].units.forEach(function(u){
-      h+='<div class="unit" data-u="'+u.id+'"><div class="ut">'+(CT[u.id]?'<span class="dot"></span>':'')+esc(u.title)+'</div><div class="us">'+esc(u.sum)+'</div><div class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div></div>';
+      var cur=(S.lastUnit===u.id&&state.grade===S.lastGrade);
+      var v=(S.visits&&S.visits[u.id])||0;
+      h+='<div class="unit'+(cur?' cur':'')+'" data-u="'+u.id+'"><div class="ut">'+(CT[u.id]?'<span class="dot"></span>':'')+esc(u.title)+(cur?'<span class="curtag">继续</span>':'')+(v?'<span class="vbadge">学过 '+v+' 次</span>':'')+'</div><div class="us">'+esc(u.sum)+'</div><div class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div></div>';
     });
     body.innerHTML=h;body.scrollTop=0;
     Array.prototype.forEach.call(body.querySelectorAll('[data-g]'),function(b){b.onclick=function(){state.grade=b.getAttribute('data-g');render()}});
-    Array.prototype.forEach.call(body.querySelectorAll('[data-u]'),function(b){b.onclick=function(){state.unit=b.getAttribute('data-u');state.tab='课文';render()}});
+    Array.prototype.forEach.call(body.querySelectorAll('[data-u]'),function(b){b.onclick=function(){
+      state.unit=b.getAttribute('data-u');state.tab='课文';
+      S.lastUnit=state.unit;S.lastGrade=state.grade;markVisit(state.unit);
+      var li=S.lastLessonByUnit&&S.lastLessonByUnit[state.unit];
+      if(li!==undefined&&li!==null)state.openDetail[state.unit+'_'+li]=true;
+      save();render();
+      var el=body.querySelector('#ai'+(li===undefined||li===null?0:li));
+      if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});
+    }});
+    if(S.lastUnit&&state.grade===S.lastGrade){
+      var curEl=body.querySelector('.unit.cur');
+      if(curEl&&curEl.scrollIntoView)curEl.scrollIntoView({block:'center'});
+    }
     return;
   }
   if(state.view==='book'&&state.unit){
@@ -1498,20 +1545,7 @@ function renderInner(){
     return;
   }
   if(state.view==='practice'){
-    if(state.pracUnit){
-      var mm=unitMeta(state.pracUnit);
-      var lsnName='';
-      if(state.pracLesson){
-        (CT[state.pracUnit].lessons||[]).forEach(function(l){if(l.id===state.pracLesson)lsnName=l.name});
-      }
-      hd.innerHTML='<div class="back" id="backP"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">'+esc(lsnName||mm.u.title)+'</span></div>';
-      $('backP').onclick=function(){
-        if(state.pracLesson)state.pracLesson=null;else if(state.pracUnit)state.pracUnit=null;
-        render();
-      };
-    } else {
-      hd.innerHTML='<h1>练习</h1>';
-    }
+    hd.innerHTML='<h1>练习</h1>';
     body.innerHTML=renderPractice();body.scrollTop=0;bindPractice();return;
   }
   if(state.view==='wrong'){
@@ -1598,7 +1632,9 @@ function bindUnit(){
   var body=$('scroller');
   Array.prototype.forEach.call(body.querySelectorAll('[data-t]'),function(b){b.onclick=function(){state.tab=b.getAttribute('data-t');render()}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-det]'),function(b){b.onclick=function(){
-    var i=b.getAttribute('data-det'),k=state.unit+'_'+i;state.openDetail[k]=!state.openDetail[k];render();
+    var i=b.getAttribute('data-det'),k=state.unit+'_'+i;state.openDetail[k]=!state.openDetail[k];
+    if(state.openDetail[k]){S.lastLessonByUnit=S.lastLessonByUnit||{};S.lastLessonByUnit[state.unit]=parseInt(i,10);save()}
+    render();
     var el=$('ai'+i);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-zh]'),function(b){b.onclick=function(){var i=b.getAttribute('data-zh');state.openDetail[state.unit+'_'+i+'_zh']=!state.openDetail[state.unit+'_'+i+'_zh'];render()}});
@@ -1724,32 +1760,33 @@ function renderPractice(){
 function renderUnitPrac(){
   if(state.pracLesson&&!state.pracUnit)state.pracLesson=null;
   var chev='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
-  if(state.pracLesson){
-    var qs=quizOfLesson(state.pracUnit,state.pracLesson),meta=unitMeta(state.pracUnit);
-    var l=(CT[state.pracUnit].lessons||[]).filter(function(x){return x.id===state.pracLesson})[0];
-    var cnt={};qs.forEach(function(q){cnt[q.type]=(cnt[q.type]||0)+1});
-    var h='<div class="weakrow"><div class="wh"><div class="wn">'+esc(meta.u.title)+'</div><div class="wp">'+qs.length+' 题</div></div><div class="wp" style="margin-top:4px">'+esc(l.name)+'</div>';
-    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">'+Object.keys(cnt).map(function(t){return '<span class="pic">'+t+' '+cnt[t]+'</span>'}).join('')+'</div>';
-    h+='<div class="wa"><button class="mini b" data-start="'+state.pracUnit+'|'+state.pracLesson+'" style="padding:9px 16px">开始练习</button></div></div>';
-    return h;
-  }
-  if(state.pracUnit){
-    var meta=unitMeta(state.pracUnit),ls=(CT[state.pracUnit]||{}).lessons||[];
-    var h2='<div class="weakrow" style="background:var(--blue-soft);border-color:#C9D8F5"><div class="wh"><div class="wn" style="color:var(--blue)">'+esc(meta.u.title)+'</div><div class="wp">'+ls.length+' 个课时</div></div><div class="wp" style="margin-top:4px">'+esc(meta.u.zh)+'</div></div>';
-    ls.forEach(function(l,i){
-      h2+='<div class="weakrow tap" data-lesson="'+l.id+'"><div class="grow"><div class="wh"><div class="wn">'+(i+1)+'. '+esc(l.name)+'</div><div class="wp">'+(l.quiz||[]).length+' 题</div></div></div>'+chev+'</div>';
-    });
-    return h2;
-  }
-  var h3='';
-  var cnt2=0;
+  var h='',cnt=0;
   BOOKS[state.grade].units.forEach(function(u){
-    if(!CT[u.id])return;cnt2++;
-    var ls=(CT[u.id].lessons||[]);
-    h3+='<div class="weakrow tap" data-unit="'+u.id+'"><div class="grow"><div class="wh"><div class="wn">'+esc(u.title)+'</div><div class="wp">'+ls.length+' 课时</div></div><div class="wp" style="margin-top:4px">'+esc(u.zh)+'</div></div>'+chev+'</div>';
+    var c=CT[u.id];if(!c)return;cnt++;
+    var ls=c.lessons||[];
+    var open=state.pracUnit===u.id;
+    h+='<div class="uacc'+(open?' open':'')+'">'+
+      '<div class="uh" data-unit="'+u.id+'"><div class="grow"><div class="wh"><div class="wn">'+esc(u.title)+'</div><div class="wp">'+ls.length+' 课时</div></div><div class="wp" style="margin-top:3px">'+esc(u.zh)+'</div></div>'+chev+'</div>'+
+      '<div class="ub">';
+    ls.forEach(function(l,i){
+      var key=u.id+'|'+l.id,set=S.qaSets&&S.qaSets[key];
+      var n=(l.quiz||[]).length;
+      var done=set?Object.keys(set.qa||{}).length:0;
+      if(done>n)done=n;
+      var stat=done?('已答 <b>'+done+'</b>/'+n+'　'+Math.round((function(){var cc=0;(l.quiz||[]).forEach(function(q,j){if(set.qa[j]===q.a)cc++});return cc/Math.max(1,done)*100})())+'%'):(n+' 题');
+      var lopen=state.pracLesson===l.id;
+      h+='<div class="litem" data-lesson="'+l.id+'"><div class="grow"><div class="ln">'+(i+1)+'. '+esc(l.name)+'</div><div class="lm">'+stat+'</div></div>'+chev+'</div>';
+      if(lopen){
+        var types={};(l.quiz||[]).forEach(function(q){types[q.type]=(types[q.type]||0)+1});
+        h+='<div class="lbody"><div class="chips">'+Object.keys(types).map(function(t){return '<span class="pic">'+t+' '+types[t]+'</span>'}).join('')+'</div>'+
+           '<div style="display:flex;gap:7px"><button class="mini b" data-start="'+u.id+'|'+l.id+'" style="flex:1;justify-content:center;padding:9px">'+(done?'继续练习':'开始练习')+'</button>'+
+           (done?'<button class="mini" data-reset="'+u.id+'|'+l.id+'">重做</button>':'')+'</div></div>';
+      }
+    });
+    h+='</div></div>';
   });
-  if(!cnt2)h3+='<div class="empty">当前册内容待导入</div>';
-  return h3;
+  if(!cnt)h='<div class="empty">当前册内容待导入</div>';
+  return h;
 }
 function renderSpecialPrac(){
   var ks=Object.keys(S.stats).filter(function(k){return S.stats[k].t>0});
@@ -1778,27 +1815,62 @@ function renderSpecialPrac(){
 function bindPractice(){
   var body=$('scroller');
   Array.prototype.forEach.call(body.querySelectorAll('[data-pt]'),function(b){b.onclick=function(){state.pracTab=b.getAttribute('data-pt');state.pracUnit=null;state.pracLesson=null;render()}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-unit]'),function(b){b.onclick=function(){state.pracUnit=b.getAttribute('data-unit');state.pracLesson=null;render()}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-lesson]'),function(b){b.onclick=function(){state.pracLesson=b.getAttribute('data-lesson');render()}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-start]'),function(b){b.onclick=function(){var p=b.getAttribute('data-start').split('|');startQuiz(quizOfLesson(p[0],p[1]),'单元练习')}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-unit]'),function(b){b.onclick=function(){
+    var id=b.getAttribute('data-unit');
+    if(state.pracUnit===id){state.pracUnit=null}else{state.pracUnit=id}
+    state.pracLesson=null;render();
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-lesson]'),function(b){b.onclick=function(){
+    var id=b.getAttribute('data-lesson');
+    state.pracLesson=(state.pracLesson===id?null:id);render();
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-start]'),function(b){b.onclick=function(){
+    var p=b.getAttribute('data-start').split('|');
+    startQuiz(quizOfLesson(p[0],p[1]),'单元练习 · '+lessonName(p[0],p[1]),p[0]+'|'+p[1]);
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-reset]'),function(b){b.onclick=function(){
+    var p=b.getAttribute('data-reset').split('|'),k=p[0]+'|'+p[1];
+    if(S.qaSets)delete S.qaSets[k];save();toast('已清空这一课的答题记录');render();
+  }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-sp]'),function(b){b.onclick=function(){
     var k=b.getAttribute('data-sp'),list=[];
     Object.keys(CT).forEach(function(u){allQuiz(u).forEach(function(q){if(q.kp===k)list.push(q)})});
     if(!list.length){toast('该专项暂无题目');return}
-    startQuiz(list,'专项 · '+KP[k].name);
+    startQuiz(list,'专项 · '+KP[k].name,'special|'+k);
   }});
 }
-function startQuiz(list,title){state.quiz=list;state.quizTitle=title;state.quizFrom=state.view;state.qi=0;state.qa={};render()}
+function lessonName(uid,lid){var l=((CT[uid]||{}).lessons||[]).filter(function(x){return x.id===lid})[0];return l?l.name:''}
+function startQuiz(list,title,key){
+  state.quiz=list;state.quizTitle=title;state.quizFrom=state.view;state.quizKey=key||null;
+  var saved=key&&S.qaSets&&S.qaSets[key];
+  state.qa=saved?JSON.parse(JSON.stringify(saved.qa||{})):{};
+  state.qi=0;
+  if(saved){
+    var i=0;while(i<list.length&&state.qa[i]!==undefined)i++;
+    state.qi=i;
+  }
+  render();
+}
 function renderQuiz(){
   var qs=state.quiz,q=qs[state.qi];
   if(!q)return finishQuizHTML();
   var sel=state.qa[state.qi];
   var h='<div class="pbar">'+qs.map(function(_,i){var c='';if(state.qa[i]!==undefined)c=state.qa[i]===qs[i].a?'ok':'no';else if(i===state.qi)c='on';return '<i class="'+c+'"></i>'}).join('')+'</div>';
   h+='<div class="q"><div class="qt"><span class="pic">'+esc(q.type)+'</span>'+(state.qi+1)+'/'+qs.length+'　'+esc(q.q)+'</div>';
-  h+=q.o.map(function(o,j){var c='opt';if(sel!==undefined){if(j===q.a)c+=' on';}return '<button class="'+c+'" data-ans="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'}).join('');
-  if(sel!==undefined){h+='<div class="fb'+(sel===q.a?'':' bad')+'">'+(sel===q.a?'正确。':'答错了。')+esc(q.why)+'</div><button class="mini b" data-next="1" style="width:100%;padding:10px;margin-top:9px">'+(state.qi===qs.length-1?'查看结果':'下一题')+'</button>'}
+  h+=q.o.map(function(o,j){
+    var c='opt';
+    if(sel!==undefined){
+      if(j===q.a)c+=' ok';
+      else if(j===sel)c+=' bad';
+    }
+    return '<button class="'+c+'" data-ans="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>';
+  }).join('');
+  if(sel!==undefined){
+    var ok=sel===q.a;
+    var head=ok?'答对了。':('答错了。你选了 '+String.fromCharCode(65+sel)+'，正确答案是 '+String.fromCharCode(65+q.a)+'。');
+    h+='<div class="fb'+(ok?'':' bad')+'">'+head+esc(q.why)+'</div><button class="mini b" data-next="1" style="width:100%;padding:10px;margin-top:9px">'+(state.qi===qs.length-1?'查看结果':'下一题')+'</button>';
+  }
   h+='</div>';
-  if(sel!==undefined&&sel!==q.a)h+='<div class="note">这题先记下来，练完会进入错项本。</div>';
   return h;
 }
 function bindQuiz(){
@@ -1809,10 +1881,19 @@ function bindQuiz(){
     var q=state.quiz[state.qi];
     var s=S.stats[q.kp]||{t:0,c:0};s.t++;if(j===q.a)s.c++;S.stats[q.kp]=s;
     if(j!==q.a&&!S.wrong.some(function(v){return v.q===q.q}))S.wrong.push({en:q.q,zh:q.o[q.a],kp:q.kp,type:q.type,why:q.why});
+    if(state.quizKey){S.qaSets=S.qaSets||{};S.qaSets[state.quizKey]={qa:JSON.parse(JSON.stringify(state.qa)),at:Date.now()}}
     save();render();
   }});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-next]'),function(b){b.onclick=function(){state.qi++;render()}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-again]'),function(b){b.onclick=function(){state.qi=0;state.qa={};render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-next]'),function(b){b.onclick=function(){
+    state.qi++;
+    if(state.quizKey){S.qaSets=S.qaSets||{};S.qaSets[state.quizKey]={qa:JSON.parse(JSON.stringify(state.qa)),at:Date.now()};save()}
+    render();
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-again]'),function(b){b.onclick=function(){
+    state.qi=0;state.qa={};
+    if(state.quizKey&&S.qaSets)delete S.qaSets[state.quizKey];
+    save();render();
+  }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-exit]'),function(b){b.onclick=function(){state.quiz=null;render()}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-goSpecial]'),function(b){b.onclick=function(){state.quiz=null;state.pracTab='special';render()}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-sp2]'),function(b){b.onclick=function(){
