@@ -28,8 +28,6 @@ nav{height:58px;flex:0 0 58px;background:#fff;border-top:1px solid var(--line);d
 nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#9AA4B2;cursor:pointer;padding-bottom:2px}
 nav button.on{color:var(--blue)}
 nav button svg{width:21px;height:21px}
-nav button{position:relative}
-nav button[data-badge]::after{content:attr(data-badge);position:absolute;top:3px;left:50%;margin-left:7px;min-width:15px;height:15px;line-height:15px;padding:0 4px;border-radius:999px;background:#E5484D;color:#fff;font-size:9.5px;font-weight:600;text-align:center;box-shadow:0 1px 3px rgba(229,72,77,.35)}
 .mini.done{color:#1F8A4C;background:#E8F6EC;border-color:#BFE6CB}
 .mini.rec{color:#C0392B;background:#FDECE9;border-color:#F3C6C0}
 .mini.tap{transform:scale(.96)}
@@ -1404,13 +1402,7 @@ function allQuiz(unitId){
 }
 function quizOfLesson(unitId,lid){var c=CT[unitId];if(!c)return[];var l=(c.lessons||[]).filter(function(x){return x.id===lid})[0];if(!l)return[];return l.quiz.map(function(q){return{unit:unitId,lesson:lid,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why}})}
 
-function paintNav(){
-  var n=document.querySelector('nav [data-nav="wrong"]');
-  if(!n)return;
-  var c=(S.words||[]).length+(S.phrases||[]).length+(S.wrong||[]).length;
-  if(c>0)n.setAttribute('data-badge',c>99?'99+':String(c));else n.removeAttribute('data-badge');
-}
-function render(){renderInner();paintNav()}
+function render(){renderInner()}
 function renderInner(){
   var hd=$('hdr'),body=$('scroller');
   if(state.view==='book'&&!state.unit){
@@ -1543,7 +1535,6 @@ function bindUnit(){
     arr.push({en:p[1],zh:p[2],t:'词条添加',at:Date.now()});save();
     b.textContent='✓ 已在积累本';b.classList.add('done');
     toast('已加入'+(isPhrase?'短语':'单词')+'积累本 · 共 '+arr.length+' 条');
-    paintNav();
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-play]'),function(b){b.onclick=function(){togglePlay(b)}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-track]'),function(b){b.onclick=function(e){
