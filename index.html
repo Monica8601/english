@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>初中英语 · 原型 v2</title>
+<style>
+:root{
+  --ink:#111827;--ink2:#374151;--mut:#8A94A6;--line:#E8ECF2;--bg:#F6F8FB;--card:#fff;
+  --blue:#2F6FED;--blue-soft:#EAF1FE;--green:#0F6E56;--green-soft:#E7F4EF;
+  --red:#C0392B;--red-soft:#FBECEA;--amber:#8A5A0B;--amber-soft:#FDF3E2;--r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{background:#EDF0F5;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:12px;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.phone{width:min(390px,calc(100vw - 24px));height:min(812px,calc(100dvh - 24px));background:var(--bg);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 10px 40px rgba(16,24,40,.14),0 0 0 1px rgba(16,24,40,.04)}
+.hdr{height:54px;flex:0 0 54px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:relative;z-index:5}
+.hdr h1{font-size:16px;font-weight:600}
+.hdr .tag{font-size:11px;color:var(--mut);white-space:nowrap}
+.hdr .back{display:flex;align-items:center;gap:2px;cursor:pointer;flex:1;min-width:0}
+.hdr .back svg{flex:0 0 18px}
+.hdr .ttl{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 20px;scrollbar-width:thin;scrollbar-color:#CFD8E3 transparent;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{width:4px}
+.scroll::-webkit-scrollbar-thumb{background:#CFD8E3;border-radius:4px}
+.scroll::-webkit-scrollbar-track{background:transparent}
+nav{height:58px;flex:0 0 58px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#9AA4B2;cursor:pointer;padding-bottom:2px}
+nav button.on{color:var(--blue)}
+nav button svg{width:21px;height:21px}
+
+.grades{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.grades::-webkit-scrollbar{display:none}
+.grades button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer}
+.grades button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+
+.unit{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;cursor:pointer;position:relative}
+.unit:active{background:#FCFDFF}
+.unit .ut{font-size:14.5px;font-weight:600;padding-right:22px;line-height:1.45}
+.unit .us{font-size:12px;color:var(--mut);line-height:1.65;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.unit .arr{position:absolute;right:12px;top:16px;color:#C3CCD9}
+.unit .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:1px}
+
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 13px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.tabs button.on{border-color:var(--blue);color:var(--blue);background:var(--blue-soft);font-weight:500}
+
+.audioitem{background:#F4F6FA;border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
+.audioitem .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
+.audioitem .lb{font-size:12.5px;font-weight:500;line-height:1.5;display:flex;gap:6px}
+.audioitem .lb i{font-style:normal;color:var(--mut);font-size:11px;flex:0 0 auto}
+.dbtn{flex:0 0 auto;border:1px solid #C9D8F5;background:#fff;color:var(--blue);font-size:11px;border-radius:7px;padding:3px 8px;cursor:pointer}
+.dbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pl{display:flex;align-items:center;gap:9px}
+.pbtn{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#fff;border:1px solid #DCE3EC;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pbtn svg{width:11px;height:11px;fill:var(--ink2);margin-left:1px}
+.pl .tm{font-size:11px;color:var(--mut);width:62px;flex:0 0 62px;font-variant-numeric:tabular-nums}
+.track{flex:1;height:3px;background:#DFE5EE;border-radius:3px;position:relative;cursor:pointer}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:3px}
+.track .knob{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);left:0;box-shadow:0 0 0 2px #fff;opacity:0;transition:opacity .15s}
+.audioitem.playing .track .knob{opacity:1}
+.vol{width:18px;height:18px;flex:0 0 18px;color:#A8B3C2}
+
+.detail{margin-top:11px;border-top:1px dashed #DCE3EC;padding-top:11px}
+.legend{display:flex;gap:10px;font-size:10.5px;color:var(--mut);margin-bottom:9px;align-items:center;flex-wrap:wrap}
+.legend .lw{display:inline-block;width:9px;height:9px;border-radius:2px;background:#FFF3B0;margin-right:3px;vertical-align:0}
+.legend .lp{display:inline-block;width:9px;height:9px;border-radius:2px;background:#FBD9D4;margin-right:3px;vertical-align:0}
+.legend .tgl{margin-left:auto;color:var(--blue);cursor:pointer;font-size:10.5px}
+.sent{padding:7px 8px;border-radius:8px;cursor:pointer;margin-bottom:2px}
+.sent:active{background:#E9EEF8}
+.sent .se{font-family:Georgia,serif;font-size:13.5px;line-height:1.7}
+.sent .sz{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.6}
+mark.hlw{background:#FFF3B0;color:inherit;padding:0 1px;border-radius:2px}
+mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
+.hidezh .sent .sz{display:none}
+
+.word{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px}
+.word .w1{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.word .en{font-family:Georgia,serif;font-size:16px;font-weight:600}
+.word .ph{font-size:11.5px;color:var(--mut)}
+.word .zh{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.word .ex{font-size:11.5px;color:var(--mut);margin-top:4px;font-family:Georgia,serif}
+.word .ops{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 9px;font-size:11px;color:var(--ink2);cursor:pointer}
+.mini.b{color:var(--blue);border-color:#CBDCFA;background:var(--blue-soft)}
+.mini.r{color:var(--red);border-color:#F2D3CF;background:var(--red-soft)}
+.mini.g{color:#8A5A0B;border-color:#EFD9B4;background:var(--amber-soft)}
+
+.gc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:9px}
+.gc .gt{font-size:13.5px;font-weight:600;color:var(--blue)}
+.gc .gd{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.65}
+.gc .ge{font-size:12px;color:var(--mut);margin-top:6px;font-family:Georgia,serif;background:var(--bg);padding:7px 9px;border-radius:7px}
+.gpts{margin:7px 0 0;padding-left:17px}
+.gpts li{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-bottom:3px}
+.gpts li::marker{color:var(--blue)}
+.gwrong{margin-top:9px;background:var(--red-soft);border-radius:8px;padding:9px 10px}
+.gwrong .gwh{font-size:11px;font-weight:600;color:var(--red);margin-bottom:5px}
+.gwrong .gwy{font-size:11.5px;color:#7A2A22;line-height:1.7;padding:2px 0}
+
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.q .qt{font-size:13px;line-height:1.75}
+.q .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;margin-top:7px;font-size:12.5px;cursor:pointer}
+.q .opt.on{border-color:var(--blue);background:var(--blue-soft)}
+.q .fb{font-size:11.5px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--green-soft);color:var(--green);line-height:1.65}
+.q .fb.bad{background:var(--red-soft);color:var(--red)}
+.pic{font-size:10.5px;color:var(--blue);background:var(--blue-soft);border-radius:5px;padding:1px 6px;margin-right:6px}
+
+.kpi{display:flex;gap:9px;margin-bottom:14px}
+.kpi div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 6px;text-align:center}
+.kpi b{display:block;font-size:19px;color:var(--blue);font-variant-numeric:tabular-nums}
+.kpi span{font-size:10.5px;color:var(--mut)}
+
+.bar{height:6px;background:#EDF1F6;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;border-radius:6px}
+.weakrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.weakrow .wh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weakrow .wn{font-size:13.5px;font-weight:600}
+.weakrow .wp{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.weakrow .wm{font-size:11.5px;color:#5B4A1E;background:var(--amber-soft);border-radius:8px;padding:9px 10px;margin-top:8px;line-height:1.65}
+.weakrow .wa{margin-top:8px;display:flex;gap:7px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mut);font-size:12.5px;padding:40px 10px;line-height:1.9}
+.note{font-size:11.5px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.65;margin-top:4px}
+.enc{background:linear-gradient(135deg,#EAF6F0,#E8F0FE);border:1px solid #CFE6DC;border-radius:12px;padding:13px;margin:12px 0}
+.enc .eh{font-size:13.5px;font-weight:600;color:var(--green);display:flex;align-items:center;gap:6px}
+.enc .eb{font-size:12px;color:#37564C;line-height:1.75;margin-top:6px}
+.sect{display:flex;gap:8px;margin-bottom:14px;background:#EDF1F7;padding:4px;border-radius:11px}
+.sect button{flex:1;border:0;background:none;border-radius:8px;padding:8px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.sect button.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.pbar{display:flex;gap:5px;margin-bottom:10px}
+.pbar i{flex:1;height:4px;border-radius:3px;background:#E3E9F2}
+.pbar i.on{background:var(--blue)}
+.pbar i.ok{background:var(--green)}
+.pbar i.no{background:#E8A29A}
+.toast{position:absolute;left:50%;top:66px;transform:translateX(-50%) translateY(-6px);background:rgba(17,24,39,.92);color:#fff;font-size:12px;padding:8px 14px;border-radius:9px;opacity:0;transition:.22s;pointer-events:none;z-index:40;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.midcard{background:linear-gradient(135deg,#2F6FED,#4B86F0);border-radius:14px;padding:15px 16px;color:#fff;margin-bottom:12px;cursor:pointer}
+.midcard .mt{font-size:15px;font-weight:600}
+.midcard .ms{font-size:11.5px;opacity:.86;margin-top:4px}
+.midcard .mg{font-size:11.5px;opacity:.95;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.22)}
+.weekchips{display:flex;gap:6px;margin:10px 0 0}
+.weekchips i{flex:1;height:6px;border-radius:4px;background:#E3E9F2}
+.weekchips i.done{background:var(--blue)}
+.weekchips i.now{background:#7FA8F5}
+.mrow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .mn{flex:1;font-size:12.5px;min-width:0}
+.mrow .mn small{display:block;color:var(--mut);font-size:10.5px;margin-top:1px}
+.mrow .mb{flex:0 0 86px;height:5px;background:#EDF1F6;border-radius:4px;overflow:hidden}
+.mrow .mb i{display:block;height:100%;border-radius:4px}
+.mrow .mv{flex:0 0 34px;text-align:right;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tgt{position:relative;margin:12px 0 4px}
+.tgt .tl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-bottom:4px}
+.tgt .tb{height:8px;background:#EDF1F6;border-radius:5px;position:relative;overflow:visible}
+.tgt .tb i{display:block;height:100%;border-radius:5px;background:var(--blue)}
+.tgt .tb u{position:absolute;top:-3px;width:2px;height:14px;background:#C0392B;border-radius:2px}
+.plan{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan:last-child{border-bottom:0}
+.plan .pd{flex:0 0 42px;height:24px;border-radius:6px;background:var(--blue-soft);color:var(--blue);font-size:10.5px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.plan .pc{flex:1;font-size:12px;line-height:1.6}
+.plan .pc b{display:block;font-size:12.5px;margin-bottom:1px}
+.plan .pc span{color:var(--mut);font-size:11px}
+.verdict{border-radius:12px;padding:13px;margin-bottom:12px;background:#fff;border:1px solid var(--line)}
+.verdict .vh{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.verdict .vrow{display:flex;gap:8px;font-size:11.5px;line-height:1.7;padding:3px 0}
+.verdict .vk{flex:0 0 46px;color:var(--mut)}
+.verdict .vv{flex:1;color:var(--ink2)}
+.rules{background:#fff;border:1px solid #C9D8F5;border-radius:12px;padding:13px;margin-bottom:12px}
+.rules .rh{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.rules .rr{display:flex;gap:8px;font-size:11.5px;line-height:1.7;padding:4px 0}
+.rules .rr b{flex:0 0 52px;color:var(--ink);font-weight:600}
+.rules .rr span{flex:1;color:var(--ink2)}
+.rules .rtip{margin-top:9px;padding-top:8px;border-top:1px dashed #C9D8F5;font-size:11px;color:var(--mut)}
+@media(max-width:480px){
+  body{padding:0;background:var(--bg)}
+  .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+  nav{height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  .hdr{padding-top:env(safe-area-inset-top);height:auto;min-height:54px;flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="hdr" id="hdr"></div>
+  <div class="scroll" id="scroller"></div>
+  <nav>
+    <button class="on" data-nav="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H19"/></svg>教材</button>
+    <button data-nav="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>练习</button>
+    <button data-nav="wrong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>错项本</button>
+    <button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12.5 15V8M17 15v-6"/></svg>学情</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+var GRADES=['7上','7下','8上','8下','9上','9下'];
+var BOOKS={
+ '7上':{name:'七年级上册',units:[
+  {id:'7a-s1',title:'Starter Unit 1  Hello!',zh:'你好',sum:'问候与自我介绍：Hello / Hi / Good morning 等交际用语，认识字母 Aa–Hh，学会用 What\x27s your name? 询问姓名。'},
+  {id:'7a-s2',title:'Starter Unit 2  Keep Tidy!',zh:'保持整洁',sum:'教室与个人物品：学习 pen / ruler / schoolbag 等词汇，掌握 What\x27s this in English? 及应答，认识字母 Ii–Rr。'},
+  {id:'7a-s3',title:'Starter Unit 3  Welcome!',zh:'欢迎',sum:'颜色与简单指令：学习 red / blue / yellow 等颜色词，掌握 stand up / sit down 等课堂指令，认识字母 Ss–Zz。'},
+  {id:'7a-u1',title:'Unit 1  You and Me',zh:'你和我',sum:'自我介绍与家庭：be 动词的一般现在时，学会介绍姓名、年龄、来自哪里，掌握 my / your / his / her 的用法。'},
+  {id:'7a-u2',title:'Unit 2  We\x27re Family!',zh:'我们一家人',sum:'家庭成员与关系：学习 family / parents / cousin 等词汇，掌握名词复数和 This is... 介绍家人的句型。'},
+  {id:'7a-u3',title:'Unit 3  My School',zh:'我的学校',sum:'校园场所与设施：学习 classroom / library / playground，掌握 There be 句型描述学校。'},
+  {id:'7a-u4',title:'Unit 4  My Favourite Subject',zh:'我最喜欢的科目',sum:'学科与课程安排：学习 subject / English / maths，掌握 What\x27s your favourite subject? 及原因表达 because...'},
+  {id:'7a-u5',title:'Unit 5  Fun Clubs',zh:'趣味社团',sum:'社团活动与兴趣：学习 club / join / sing / draw，掌握 Can you...? 询问能力及情态动词 can 的用法。'},
+  {id:'7a-u6',title:'Unit 6  A Day in the Life',zh:'一天的生活',sum:'日常作息与时间表达：一般现在时第三人称单数，掌握 What time / When 问时间、how long 问时长，学会描述一天的安排。'},
+  {id:'7a-u7',title:'Unit 7  Happy Birthday!',zh:'生日快乐',sum:'生日与日期：学习月份、序数词和生日祝福语，掌握 When is your birthday? 及日期的读法写法。'}
+ ]},
+ '7下':{name:'七年级下册',units:[
+  {id:'7b-u1',title:'Unit 1  Animal Friends',zh:'动物朋友',sum:'动物与特征：学习动物名称和描述性形容词，掌握 can 表能力和一般现在时的肯定否定。'},
+  {id:'7b-u2',title:'Unit 2  No Rules, No Order',zh:'没有规矩不成方圆',sum:'规则与祈使句：学习 must / have to / can\x27t 表达规则，掌握祈使句的肯定与否定形式。'},
+  {id:'7b-u3',title:'Unit 3  Keep Fit',zh:'保持健康',sum:'运动与健康：学习运动项目和频率表达，掌握 how often 及一般现在时的时间状语。'},
+  {id:'7b-u4',title:'Unit 4  Eat Well',zh:'吃得好',sum:'饮食与健康：学习食物词汇和可数不可数名词，掌握 some / any 与 How much / How many 的区别。'},
+  {id:'7b-u5',title:'Unit 5  Here and Now',zh:'此时此地',sum:'现在进行时：描述正在发生的动作，掌握 be + doing 结构及与一般现在时的区别。'},
+  {id:'7b-u6',title:'Unit 6  Rain or Shine',zh:'雨或晴',sum:'天气与活动：学习天气词汇，掌握 What\x27s the weather like? 及天气对活动的影响表达。'},
+  {id:'7b-u7',title:'Unit 7  A Day to Remember',zh:'难忘的一天',sum:'一般过去时入门：学习规则动词过去式，掌握过去时间状语和叙述一天经历的句型。'},
+  {id:'7b-u8',title:'Unit 8  Once upon a Time',zh:'从前',sum:'故事与过去时：学习不规则动词过去式，掌握讲故事的时间顺序和叙述结构。'}
+ ]},
+ '8上':{name:'八年级上册',units:[
+  {id:'8a-u1',title:'Unit 1  Happy Holiday',zh:'愉快的假期',sum:'假期经历：一般过去时的综合运用，掌握旅行话题词汇与经历描述。'},
+  {id:'8a-u2',title:'Unit 2  Home Sweet Home',zh:'甜蜜的家',sum:'家居与描述：there be 句型与方位介词，学会描述房间布置。'},
+  {id:'8a-u3',title:'Unit 3  Same or Different?',zh:'相同还是不同',sum:'比较级：形容词副词的比较等级，掌握 than 结构与 as...as 句型。'},
+  {id:'8a-u4',title:'Unit 4  Amazing Plants and Animals',zh:'神奇的动植物',sum:'自然与说明文：最高级用法，学习说明性语篇的阅读与写作。'},
+  {id:'8a-u5',title:'Unit 5  What a Delicious Meal!',zh:'多么美味的一餐',sum:'饮食与感叹句：掌握 What / How 引导的感叹句和烹饪步骤表达。'},
+  {id:'8a-u6',title:'Unit 6  Plan for Yourself',zh:'为自己规划',sum:'计划与将来时：be going to 结构，学会谈计划与打算。'},
+  {id:'8a-u7',title:'Unit 7  When Tomorrow Comes',zh:'当明天来临',sum:'预测与将来：will 的用法，掌握未来预测和条件句初步。'},
+  {id:'8a-u8',title:'Unit 8  Let\x27s Communicate!',zh:'让我们交流',sum:'交际与建议：情态动词 should 提建议，学习书信与留言的写作。'}
+ ]},
+ '8下':{name:'八年级下册',units:[
+  {id:'8b-u1',title:'Unit 1  Time to Relax',zh:'放松的时刻',sum:'休闲与爱好：动名词作主语宾语，学习表达喜好与建议。'},
+  {id:'8b-u2',title:'Unit 2  Stay Healthy',zh:'保持健康',sum:'健康与习惯：情态动词表建议，学习健康话题的说明文。'},
+  {id:'8b-u3',title:'Unit 3  Growing Up',zh:'成长',sum:'成长与变化：现在完成时入门，掌握经历表达与时间状语。'},
+  {id:'8b-u4',title:'Unit 4  The Wonders of Nature',zh:'自然奇观',sum:'自然与描述：最高级与被动语态初步，学习景物描写。'},
+  {id:'8b-u5',title:'Unit 5  Nature\x27s Temper',zh:'自然的脾气',sum:'自然灾害与因果：状语从句，学习因果关系的表达。'},
+  {id:'8b-u6',title:'Unit 6  Crossing Cultures',zh:'跨越文化',sum:'文化与礼仪：宾语从句入门，学习跨文化交际话题。'},
+  {id:'8b-u7',title:'Unit 7  A Good Read',zh:'一本好书',sum:'阅读与评价：定语从句初步，学习书评写作。'},
+  {id:'8b-u8',title:'Unit 8  Making a Difference',zh:'有所作为',sum:'公益与行动：现在完成时深化，学习倡议书写作。'}
+ ]},
+ '9上':{name:'九年级上册',units:[
+  {id:'9a-u1',title:'Unit 1  The Changing World',zh:'变化的世界',sum:'社会变化：现在完成时与被动语态综合，学习变化类话题写作。'},
+  {id:'9a-u2',title:'Unit 2  Inspiring People',zh:'鼓舞人心的人',sum:'人物与品质：定语从句，学习人物介绍与传记阅读。'},
+  {id:'9a-u3',title:'Unit 3  Smart Learning',zh:'智慧学习',sum:'学习方法：宾语从句与疑问词引导，学习学习策略话题。'},
+  {id:'9a-u4',title:'Unit 4  Our Memory',zh:'我们的记忆',sum:'记忆与科学：宾语从句语序，学习说明文与科普阅读。'},
+  {id:'9a-u5',title:'Unit 5  Power of Ideas',zh:'思想的力量',sum:'观点与论证：状语从句，学习议论文结构与论证表达。'},
+  {id:'9a-u6',title:'Unit 6  Beyond Earth',zh:'地球之外',sum:'太空与探索：被动语态，学习科技类说明文。'},
+  {id:'9a-u7',title:'Unit 7  Feel the Rhythm',zh:'感受节奏',sum:'音乐与艺术：定语从句深化，学习艺术鉴赏与描述。'},
+  {id:'9a-u8',title:'Unit 8  More than a Game',zh:'不止是游戏',sum:'体育与精神：综合时态，学习体育精神话题的写作。'}
+ ]},
+ '9下':{name:'九年级下册',units:[
+  {id:'9b-u1',title:'Unit 1  Let\x27s Celebrate!',zh:'让我们庆祝吧',sum:'节日与庆祝：简单句、并列句、复合句辨析，学习节日介绍写作。'},
+  {id:'9b-u2',title:'Unit 2  A Look into the Past',zh:'回望过去',sum:'历史与文物：情态动词表推测，学习历史话题阅读。'},
+  {id:'9b-u3',title:'Unit 3  A Taste of Art',zh:'品味艺术',sum:'艺术鉴赏：动词不定式作宾语、状语、宾补。'},
+  {id:'9b-u4',title:'Unit 4  Reduce, Reuse, Recycle',zh:'减量·再用·回收',sum:'环保与行动：状语从句与宾语从句综合，学习环保倡议写作。'},
+  {id:'9b-u5',title:'Unit 5  Open to New Beginnings',zh:'开启新篇章',sum:'毕业与未来：时态综合复习，学习毕业演讲与未来规划写作。'}
+ ]}
+};
+
+var CT={
+ '7a-s1':{
+  words:[
+   {en:'hello',ph:'/həˈləʊ/',zh:'你好',ex:'Hello, Helen! 你好，海伦！'},
+   {en:'hi',ph:'/haɪ/',zh:'嗨（熟人之间）',ex:'Hi, Peter! 嗨，彼得！'},
+   {en:'good',ph:'/ɡʊd/',zh:'好的',ex:'Good morning! 早上好！'},
+   {en:'morning',ph:'/ˈmɔːnɪŋ/',zh:'早晨；上午',ex:'Good morning, Ella and Emma! 早上好，埃拉和艾玛！'},
+   {en:'afternoon',ph:'/ˌɑːftəˈnuːn/',zh:'下午',ex:'Good afternoon! 下午好！'},
+   {en:'evening',ph:'/ˈiːvnɪŋ/',zh:'傍晚；晚上',ex:'Good evening! 晚上好！'},
+   {en:'name',ph:'/neɪm/',zh:'名字',ex:'What is your name? 你叫什么名字？'},
+   {en:'class',ph:'/klɑːs/',zh:'班级；全班同学',ex:'Good morning, class! 同学们早上好！'},
+   {en:'everyone',ph:'/ˈevriwʌn/',zh:'大家；每个人',ex:'Hi, everyone! 大家好！'},
+   {en:'please',ph:'/pliːz/',zh:'请',ex:'Sit down, please. 请坐下。'},
+   {en:'thank',ph:'/θæŋk/',zh:'感谢',ex:'Thank you. 谢谢你。'},
+   {en:'meet',ph:'/miːt/',zh:'遇见；相识',ex:'Nice to meet you. 很高兴认识你。'},
+   {en:'spell',ph:'/spel/',zh:'拼写',ex:'How do you spell your name? 你的名字怎么拼？'},
+   {en:'call',ph:'/kɔːl/',zh:'称呼；打电话',ex:'You can call me Emma. 你可以叫我艾玛。'},
+   {en:'goodbye',ph:'/ˌɡʊdˈbaɪ/',zh:'再见',ex:'Goodbye! 再见！'},
+   {en:'bye',ph:'/baɪ/',zh:'再见（口语）',ex:'Bye! 拜拜！'}
+  ],
+  phrases:[
+   {en:'Good morning',zh:'早上好（中午 12 点前）',ex:'Good morning, Ella and Emma! 早上好，埃拉和艾玛！'},
+   {en:'Good afternoon',zh:'下午好（12–18 点）',ex:'Good afternoon, Miss Li! 李老师下午好！'},
+   {en:'Good evening',zh:'晚上好（18 点后）',ex:'Good evening! 晚上好！'},
+   {en:'sit down',zh:'坐下',ex:'Sit down, please. 请坐。'},
+   {en:'thank you',zh:'谢谢你',ex:"I'm fine, thank you. 我很好，谢谢。"},
+   {en:'Nice to meet you',zh:'很高兴认识你',ex:'Nice to meet you, Emma. 很高兴认识你，艾玛。'},
+   {en:'How are you?',zh:'你好吗？',ex:"How are you? —I'm fine, thank you. 你好吗？——我很好，谢谢。"},
+   {en:'spell your name',zh:'拼写你的名字',ex:'How do you spell your name? 你的名字怎么拼？'},
+   {en:'call me',zh:'叫我……',ex:'You can call me Emma. 你可以叫我艾玛。'}
+  ],
+  grammar:[
+   {t:'一、问候语按时段分三种',
+    d:'英语的问候语跟时间走，同一个 good 搭配不同的时段名词。用错了不算大错，但会显得不自然。',
+    points:['中午 12 点以前：Good morning.','12 点到 18 点：Good afternoon.','18 点以后：Good evening.','熟人之间可以只说 Morning! / Afternoon!，更随意。'],
+    e:'Good morning, class! 同学们早上好！／Good afternoon, Mr Wang. 王老师下午好！／Good evening, Mum. 妈妈晚上好！',
+    wrong:['✗ 晚上见面说 Good morning → ✓ Good evening','✗ Good night 用来打招呼 → ✓ Good night 只用于睡前道别或晚上分手时']},
+   {t:'二、be 动词：英语句子的"是"',
+    d:'汉语说"我是学生"，英语不能说 I student，中间必须有一个 be 动词：I am a student. be 动词有三个形式——am、is、are，选哪个由主语决定。',
+    points:['I 后面只能用 am：I am Li Hua.','you 后面用 are：You are my friend.','he / she / it 和"一个人、一样东西"用 is：She is Anna. / It is a parrot.','复数主语（we / they / 两个及以上的人）用 are：They are twins.','口诀：我用 am，你用 are，is 连着他她它；单数名词用 is，复数名词全用 are。'],
+    e:"I'm from China. 我来自中国。／You are in Class 1. 你在一班。／He is my classmate. 他是我的同班同学。／They are my friends. 他们是我的朋友。",
+    wrong:['✗ I is 13. → ✓ I am 13.','✗ He are my friend. → ✓ He is my friend.','✗ My name are Emma. → ✓ My name is Emma.','✗ I student. → ✓ I am a student.（汉语能省"是"，英语不能）']},
+   {t:'三、缩写形式（听力最常考）',
+    d:'口语和听力里，代词和 be 动词几乎总是连读缩成一个词。听不懂缩写，是听力丢分的主要原因之一。',
+    points:["I am = I'm","you are = you're","he is = he's / she is = she's / it is = it's","we are = we're / they are = they're","what is = what's / who is = who's / where is = where's","this is 不能缩写，没有 this's 这种写法。"],
+    e:"I'm Emma. 我是艾玛。／What's your name? 你叫什么名字？／Who's your class teacher? 你的班主任是谁？",
+    wrong:['✗ Yes, I\'m. → ✓ Yes, I am.（句子末尾不能用缩写）','✗ This\'s my friend. → ✓ This is my friend.']},
+   {t:'四、Nice to meet you 的正确应答',
+    d:'这是初次见面的固定客套话，对方说完你要把 too 加上去回应，表示"我也很高兴认识你"。',
+    points:['别人说 Nice to meet you. → 你答 Nice to meet you, too.','熟人之间也可以说 Nice meeting you. 但初中阶段统一用前者。','注意 too 前面有逗号，读的时候稍作停顿。'],
+    e:'—Nice to meet you, Emma. —Nice to meet you, too. 很高兴认识你，艾玛。——我也很高兴认识你。',
+    wrong:['✗ —Nice to meet you. —Nice to meet you.（少了 too，显得没回应）']},
+   {t:'五、How are you? 的三种答法',
+    d:'这句不是真的问身体，是见面时的客套问候。答语不用长篇大论，一句就够，但必须接得上。',
+    points:["最标准：I'm fine, thank you. And you?（我很好，谢谢。你呢？）","轻松一点：I'm OK. / Pretty good.","回答完补一句 And you? 把话递回去，对话才不冷场。","注意：不能说 I'm fine, thanks you，thank you 不能加 s。"],
+    e:"—How are you? —I'm fine, thank you. And you? —I'm OK, thanks.",
+    wrong:["✗ I'm fine, thanks you. → ✓ I'm fine, thank you.","✗ —How are you? —My name is Tom.（答非所问）"]},
+   {t:'六、道别用语',
+    d:'下课、放学、挂电话时用。注意 Good night 和 Good evening 完全不同，不能混。',
+    points:['Goodbye. / Bye. / Bye-bye. 都是"再见"，越往后越随意。','See you tomorrow. 明天见。','Good night. 晚安（只在晚上分开或睡前说）。'],
+    e:'—Goodbye! —Bye! See you tomorrow. 再见！——拜拜！明天见。',
+    wrong:['✗ 早上分开说 Good night → ✓ 说 Goodbye / See you']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Starter Unit 1  Section A, 1a',dur:96,name:'Section A 1a–2d · 见面打招呼',
+    text:[
+     {en:'Hello, Helen!',zh:'你好，海伦！'},
+     {en:'Hi, Peter!',zh:'嗨，彼得！'},
+     {en:'Hello, Fu Xing!',zh:'你好，傅星！'},
+     {en:'Hi, Yaming!',zh:'嗨，亚明！'},
+     {en:'Good morning, Ella and Emma!',zh:'早上好，埃拉和艾玛！'},
+     {en:'Good morning, Teng Fei!',zh:'早上好，腾飞！'}
+    ],
+    quiz:[
+     {type:'单词',kp:'phrase',q:'Good ______, class!（早上好，同学们）',o:['morning','afternoon'],a:0,why:'中午 12 点以前用 Good morning。'},
+     {type:'句子',kp:'dialogue',q:'—Hello, Helen!　—______',o:['Hi, Peter!','Good night!'],a:0,why:'别人用 Hello 打招呼，用 Hi 或 Hello 回应即可。'},
+     {type:'句子',kp:'phrase',q:'晚上 8 点见面，应该说 ______',o:['Good evening!','Good night!'],a:0,why:'Good evening 是晚上见面打招呼；Good night 是晚上道别。'}
+    ]},
+   {id:'l2',lb:'Starter Unit 1  Pronunciation, 2',dur:131,name:'Pronunciation · 26 个字母与读音',
+    text:[
+     {en:'Aa Hh Jj Kk',zh:'含 /eɪ/ 音的字母：A、H、J、K'},
+     {en:'Bb Cc Dd Ee Gg Pp Tt Vv Zz',zh:'含 /iː/ 音的字母'},
+     {en:'Ff Ll Mm Nn Ss Xx',zh:'含 /e/ 音的字母'},
+     {en:'Ii Yy',zh:'含 /aɪ/ 音的字母'},
+     {en:'Oo',zh:'含 /əʊ/ 音的字母'},
+     {en:'Qq Uu Ww',zh:'含 /juː/ 音的字母'},
+     {en:'Rr',zh:'含 /ɑː/ 音的字母'}
+    ],
+    quiz:[
+     {type:'单词',kp:'phrase',q:'字母 Aa 后面紧跟的字母是 ______',o:['Bb','Cc'],a:0,why:'字母表顺序：Aa Bb Cc Dd……'},
+     {type:'单词',kp:'phrase',q:'与 Aa 含有相同元音 /eɪ/ 的字母是 ______',o:['Hh','Ee'],a:0,why:'A、H、J、K 都含 /eɪ/ 音；Ee 含 /iː/。'}
+    ]},
+   {id:'l3',lb:'Starter Unit 1  Section B, 1b',dur:118,name:'Section B 1b · 两段初次见面对话',
+    text:[
+     {en:'Teng Fei: Good morning. May I have your name?',zh:'腾飞：早上好。可以告诉我你的名字吗？'},
+     {en:'Emma: Good morning. My name is Emma Miller.',zh:'艾玛：早上好。我叫艾玛·米勒。'},
+     {en:'Teng Fei: How do you spell your name?',zh:'腾飞：你的名字怎么拼？'},
+     {en:'Emma: E-M-A, Emma. M-I-L-L-E-R, Miller. You can call me Emma.',zh:'艾玛：E-M-A，艾玛。M-I-L-L-E-R，米勒。你可以叫我艾玛。'},
+     {en:'Teng Fei: Nice to meet you, Emma. My name is Teng Fei.',zh:'腾飞：很高兴认识你，艾玛。我叫腾飞。'},
+     {en:'Emma: Nice to meet you, too, Teng Fei.',zh:'艾玛：我也很高兴认识你，腾飞。'},
+     {en:'Helen: Hello, Wang Yaming! How are you?',zh:'海伦：你好，王亚明！你好吗？'},
+     {en:'Yaming: Hi, Helen. I am fine, thank you. And you?',zh:'亚明：嗨，海伦。我很好，谢谢。你呢？'},
+     {en:'Helen: I am great, thanks.',zh:'海伦：我很好，谢谢。'},
+     {en:'Yaming: Oh, that is the bell. Let us go to class.',zh:'亚明：哦，上课铃响了。我们去上课吧。'},
+     {en:'Helen: Goodbye!',zh:'海伦：再见！'},
+     {en:'Yaming: Bye!',zh:'亚明：拜拜！'}
+    ],
+    quiz:[
+     {type:'句子',kp:'dialogue',q:'—How are you?　—______',o:["I'm fine, thank you.",'My name is Tom.'],a:0,why:'How are you 问状态，答 I\'m fine, thank you. 答名字是答非所问。'},
+     {type:'句子',kp:'dialogue',q:'—Nice to meet you.　—______',o:['Nice to meet you, too.','Good morning.'],a:0,why:'回应时必须加 too，表示"我也很高兴认识你"。'},
+     {type:'语篇填空',kp:'phrase',q:'—How do you (1)______ your name? —E-M-M-A.',o:['spell','say'],a:0,why:'问"怎么拼写"用 spell。'},
+     {type:'语篇填空',kp:'phrase',q:'You can (2)______ me Emma.',o:['call','spell'],a:0,why:'call sb. + 名字，表示"称呼某人……"。'}
+    ]}
+  ],
+  passage:{title:'初次见面的两段对话',text:'Teng Fei: Good morning. May I have your name? Emma: Good morning. My name is Emma Miller. Teng Fei: How do you spell your name? Emma: E-M-A, Emma. M-I-L-L-E-R, Miller. You can call me Emma. Teng Fei: Nice to meet you, Emma. Emma: Nice to meet you, too. Helen: Hello, Wang Yaming! How are you? Yaming: Hi, Helen. I am fine, thank you. And you? Helen: I am great, thanks.'}
+ },
+ '7a-u1':{
+  words:[
+   {en:'name',ph:'/neɪm/',zh:'名字',ex:'My name is Peter Brown. 我叫彼得·布朗。'},
+   {en:'first name',ph:'',zh:'名字（名）',ex:'Hui is her first name. 慧是她的名。'},
+   {en:'last name',ph:'',zh:'姓',ex:"What's your last name? 你姓什么？"},
+   {en:'class',ph:'/klɑːs/',zh:'班级',ex:"I'm in Class 1. 我在一班。"},
+   {en:'grade',ph:'/ɡreɪd/',zh:'年级',ex:"I'm in Class 1, Grade 7. 我在七年级一班。"},
+   {en:'country',ph:'/ˈkʌntri/',zh:'国家',ex:'Which country are you from? 你来自哪个国家？'},
+   {en:'age',ph:'/eɪdʒ/',zh:'年龄',ex:'What age is she? 她多大？'},
+   {en:'old',ph:'/əʊld/',zh:'……岁的；老的',ex:"I'm 13 years old. 我 13 岁。"},
+   {en:'twin',ph:'/twɪn/',zh:'双胞胎之一',ex:'Emma and Ella are twins. 艾玛和埃拉是双胞胎。'},
+   {en:'both',ph:'/bəʊθ/',zh:'两个都',ex:'Tom and I are both in the school band. 汤姆和我都在校乐队。'},
+   {en:'hobby',ph:'/ˈhɒbi/',zh:'爱好',ex:'My hobby is playing tennis. 我的爱好是打网球。'},
+   {en:'pet',ph:'/pet/',zh:'宠物',ex:'I have a pet bird. 我有一只宠物鸟。'},
+   {en:'parrot',ph:'/ˈpærət/',zh:'鹦鹉',ex:"It's a parrot. Her name is Coco. 它是一只鹦鹉，叫可可。"},
+   {en:'favourite',ph:'/ˈfeɪvərɪt/',zh:'最喜欢的',ex:'My favourite sport is tennis. 我最喜欢的运动是网球。'},
+   {en:'classmate',ph:'/ˈklɑːsmeɪt/',zh:'同班同学',ex:'He is my new classmate. 他是我的新同学。'},
+   {en:'class teacher',ph:'',zh:'班主任',ex:"Who's your class teacher? 你的班主任是谁？"},
+   {en:'mistake',ph:'/mɪˈsteɪk/',zh:'错误',ex:'My mistake. 我的错。'},
+   {en:'information',ph:'/ˌɪnfəˈmeɪʃn/',zh:'信息',ex:'personal information 个人信息'},
+   {en:'live',ph:'/lɪv/',zh:'居住',ex:'I live in Beijing. 我住在北京。'},
+   {en:'parent',ph:'/ˈpeərənt/',zh:'父亲或母亲',ex:'I live with my parents. 我和父母住在一起。'},
+   {en:'band',ph:'/bænd/',zh:'乐队',ex:'I play the guitar in the school band. 我在校乐队弹吉他。'},
+   {en:'guitar',ph:'/ɡɪˈtɑː(r)/',zh:'吉他',ex:'play the guitar 弹吉他'},
+   {en:'tennis',ph:'/ˈtenɪs/',zh:'网球',ex:'play tennis 打网球'},
+   {en:'post',ph:'/pəʊst/',zh:'帖子；邮寄',ex:'Read the two posts. 读这两条帖子。'},
+   {en:'would like to',ph:'',zh:'想要',ex:'Would you like to be my friend? 你想和我做朋友吗？'}
+  ],
+  phrases:[
+   {en:'be from',zh:'来自',ex:"I'm from London. 我来自伦敦。"},
+   {en:'in Class 1, Grade 7',zh:'在七年级一班',ex:"I'm in Class 1, Grade 7. 我在七年级一班。"},
+   {en:'how old',zh:'多大年龄',ex:'How old are you? 你多大了？'},
+   {en:'first name',zh:'名',ex:'Her first name is Hui. 她的名叫慧。'},
+   {en:'last name',zh:'姓',ex:'His last name is Brown. 他姓布朗。'},
+   {en:'class teacher',zh:'班主任',ex:"Who's your class teacher? 你的班主任是谁？"},
+   {en:'play the guitar',zh:'弹吉他',ex:'I play the guitar in the school band. 我在校乐队弹吉他。'},
+   {en:'play tennis',zh:'打网球',ex:'I often play tennis after school. 我放学后常打网球。'},
+   {en:'live with',zh:'和……一起住',ex:'I live with my parents. 我和父母一起住。'},
+   {en:'would like to',zh:'想要做',ex:'Would you like to be my friend? 你想和我做朋友吗？'}
+  ],
+  grammar:[
+   {t:'一、be 动词：先弄清"它是谁"',
+    d:'英语句子必须有动词。汉语说"我十三岁"，可以不要"是"；英语不能这样，必须补一个 be 动词：I am thirteen. be 动词是英语里最特殊的一类词，它不表示动作，只表示"是 / 处于某种状态"。它有三个形式，选哪个完全由前面的主语决定，跟时态无关。',
+    points:['am —— 只跟 I 搭配，全句只有这一种情况。','is —— 跟 he / she / it，以及所有单数名词（一个人、一样东西）。','are —— 跟 you，以及所有复数（we / they / 两个人以上）。','记忆口诀：我用 am，你用 are，is 连着他她它；单数名词用 is，复数名词全用 are。'],
+    e:'I am a student. 我是学生。／She is my classmate. 她是我的同学。／They are twins. 他们是双胞胎。／My favourite food is Mapo tofu. 我最喜欢的食物是麻婆豆腐。',
+    wrong:['✗ I is 13 years old. → ✓ I am 13 years old.','✗ He are from the US. → ✓ He is from the US.','✗ My name are Peter. → ✓ My name is Peter.（name 是单数）','✗ Emma and Ella is twins. → ✓ Emma and Ella are twins.（两个人用 are）']},
+   {t:'二、人称代词与 be 的搭配表（背熟这张表）',
+    d:'把主语和 be 动词配成固定组合，做题时先找主语，再对表，基本不会错。',
+    points:['我 I → am','你 you → are（单数 you 也用 are，这是唯一的例外，要特别记）','他 he → is　她 she → is　它 it → is','我们 we → are　你们 you → are　他们 they → are','单数名词（my name, this book, the panda）→ is','复数名词（my parents, these books）→ are'],
+    e:'I am Chinese. 我是中国人。／You are my friend. 你是我的朋友。／It is a parrot. 它是一只鹦鹉。／We are in the same class. 我们在同一个班。',
+    wrong:['✗ You is my friend. → ✓ You are my friend.（you 永远配 are）','✗ My parents is at home. → ✓ My parents are at home.']},
+   {t:'三、缩写形式：听力和口语的关键',
+    d:'英语母语者说话时几乎不把 I am 分开念，而是一带而过读成 I\'m。听力里听不出缩写，就抓不到主语和 be 动词，这是很多同学听力丢分的真正原因。',
+    points:["I am = I'm　/ you are = you're","he is = he's　/ she is = she's　/ it is = it's","we are = we're　/ they are = they're","what is = what's　/ who is = who's　/ where is = where's","名字 + is 也可缩写：My name's Peter.","不能缩写的：this is（没有 this's）、am not（没有 amn't）、句子末尾的 Yes, I am（不能 Yes, I'm）"],
+    e:"I'm 13 years old. 我 13 岁。／What's your last name? 你姓什么？／He's from the US. 他来自美国。／They're in Class 2. 他们在二班。",
+    wrong:["✗ Yes, I'm. → ✓ Yes, I am.","✗ This's my friend. → ✓ This is my friend.","✗ He's name is Peter. → ✓ His name is Peter.（he's = he is，不是「他的」）"]},
+   {t:'四、否定句：be 后面加 not',
+    d:'要表达"不是"，直接把 not 放在 be 动词后面，其他成分不动。这个语序和汉语一致，比较容易。',
+    points:['am not —— 没有缩写形式，只能写 I am not，口语常说 I\'m not。','is not = isn\'t','are not = aren\'t','否定句里 some 常变 any，但本级暂时不涉及。'],
+    e:"I'm not from Beijing. 我不是北京人。／He isn't my brother. 他不是我哥哥。／They aren't in Class 1. 他们不在一班。",
+    wrong:["✗ I amn't 13. → ✓ I'm not 13.","✗ He not is my teacher. → ✓ He isn't my teacher.（not 要放在 be 后面）","✗ She doesn't is a student. → ✓ She isn't a student.（be 动词的否定不用 doesn't）"]},
+   {t:'五、一般疑问句：把 be 提到主语前面',
+    d:'要问"是……吗"，把 be 动词从主语后面搬到主语前面，句号变问号，其余不动。这叫"倒装"。',
+    points:['陈述句 He is from the US. → 疑问句 Is he from the US?','肯定回答：Yes, he is.　否定回答：No, he isn\'t.','主语是 I 时，问句里要变成 you：Are you Peter? 答 Yes, I am.','注意答语的主语要换回来：问 Are you...? 答 I am，不是 you are。'],
+    e:'—Are you Peter? —Yes, I am. / No, I\'m not. 你是彼得吗？——是／不是。／—Is she your class teacher? —Yes, she is. 她是你们的班主任吗？——是的。',
+    wrong:['✗ —Are you Peter? —Yes, you are. → ✓ Yes, I am.（答语主语要换成 I）','✗ —Is he your friend? —Yes, he\'s. → ✓ Yes, he is.（答语末尾不缩写）']},
+   {t:'六、特殊疑问句：疑问词 + be + 主语',
+    d:'要问具体信息（姓名、年龄、国籍、班级、班主任），就把疑问词放在最前面，后面接一般疑问句的语序：疑问词 + be + 主语 + 其他?',
+    points:['问姓名：What\'s your name? —My name is Peter.','问国籍/来自：Where are you from? —I\'m from the UK.','问年龄：How old are you? —I\'m 13 years old.','问班级：What class are you in? —I\'m in Class 1.','问班主任：Who\'s your class teacher? —It\'s Ms Gao.','问姓：What\'s your last name? —It\'s Brown.'],
+    e:'—Where are you from? —I\'m from Singapore. 你来自哪里？——我来自新加坡。／—How old is she? —She is 14. 她多大了？——她 14 岁。',
+    wrong:['✗ Where you are from? → ✓ Where are you from?（疑问词后要倒装）','✗ How old you are? → ✓ How old are you?','✗ What class you are in? → ✓ What class are you in?']},
+   {t:'七、主谓一致：选择题最爱设的三个坑',
+    d:'教材 Grammar Focus 里的填空题，考的全是"主语是单数还是复数"。判断时不要看离 be 最近的名词，要看真正的主语。',
+    points:['A and B 做主语 → 复数 → are：Emma and Ella are twins.','不可数名词 → 单数 → is：My favourite food is beef noodles.','this / that → is；these / those → are','There be 句型看后面的名词：There is a book. / There are two books.','注意陷阱："Tom and I" 是两个人，用 are，不是 am。'],
+    e:'Emma and Ella are twins. 艾玛和埃拉是双胞胎。／My favourite colour is green. 我最喜欢的颜色是绿色。／Tom and I are both in the school band. 汤姆和我都在校乐队。',
+    wrong:['✗ Tom and I am in the band. → ✓ Tom and I are in the band.','✗ My favourite food are noodles. → ✓ My favourite food is noodles.（food 不可数，用 is）']},
+   {t:'八、这一单元最容易混的四个词',
+    d:'中文都能翻成"的"或"是"，但用法完全不同，考试常放在一起考。',
+    points:["he's = he is（他是），不是「他的」；「他的」是 his。","it's = it is（它是），不是「它的」；「它的」是 its。","you're = you are（你是），不是「你的」；「你的」是 your。","they're = they are（他们是），不是「他们的」；「他们的」是 their。"],
+    e:"He's my friend. 他是我的朋友。／His name is Peter. 他的名字是彼得。／It's a parrot. 它是一只鹦鹉。／Its name is Coco. 它的名字是可可。",
+    wrong:["✗ He's name is Peter. → ✓ His name is Peter.","✗ Its my pet. → ✓ It's my pet.（它是我的宠物）","✗ Your welcome. → ✓ You're welcome.（不客气）"]}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 1  Pronunciation, 2a',dur:104,name:'Pronunciation · 元音对比与缩写',
+    text:[
+     {en:'eat  /iː/　is  /ɪ/　net  /e/　bad  /æ/',zh:'四组易混元音对比：/iː/ 长音、/ɪ/ 短音、/e/、/æ/ 口型更大。'},
+     {en:"A: I'm 12 years old.　B: I am 12 years old.",zh:'缩写与不缩写意思相同，但 A 句更自然、更常听到。'},
+     {en:"A: What's your last name?　B: What is your last name?",zh:'缩写形式在口语和听力中出现得更多。'},
+     {en:"A: It's Miller.　B: It is Miller.",zh:'it\'s = it is，听力中要能还原。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'be',q:'下列哪组元音不同？eat / is',o:['/iː/ 与 /ɪ/','两者相同'],a:0,why:'eat 是长音 /iː/，is 是短音 /ɪ/，口型和长度都不同。'},
+     {type:'句子',kp:'be',q:"I'm 12 years old. 这句话完整写法是 ______",o:['I am 12 years old.','I is 12 years old.'],a:0,why:"I'm = I am，I 后面只能用 am。"}
+    ]},
+   {id:'l2',lb:'Unit 1  Section A, 2a',dur:141,name:'Section A 2a · 介绍新朋友',
+    text:[
+     {en:'Chen Jie: Hello, Mr Smith!',zh:'陈洁：你好，史密斯先生！'},
+     {en:'Mr Smith: Hello, Chen Jie. How are you?',zh:'史密斯先生：你好，陈洁。你好吗？'},
+     {en:"Chen Jie: I'm good, thank you. Mr Smith, this is my new friend, Peter.",zh:'陈洁：我很好，谢谢。史密斯先生，这是我的新朋友彼得。'},
+     {en:"Chen Jie: Peter, this is our English teacher, Mr Smith. He's from the US.",zh:'陈洁：彼得，这是我们的英语老师史密斯先生。他来自美国。'},
+     {en:'Mr Smith: Hi, Peter. Nice to meet you.',zh:'史密斯先生：嗨，彼得。很高兴认识你。'},
+     {en:'Peter: Nice to meet you too, Mr Smith.',zh:'彼得：我也很高兴认识你，史密斯先生。'},
+     {en:'Mr Smith: What class are you in, Peter?',zh:'史密斯先生：彼得，你在哪个班？'},
+     {en:"Peter: I'm in Class 1.",zh:'彼得：我在一班。'},
+     {en:"Mr Smith: Who's your class teacher?",zh:'史密斯先生：你的班主任是谁？'},
+     {en:'Peter: Ms Hui.',zh:'彼得：慧老师。'},
+     {en:"Chen Jie: Oh, Peter, it's Ms Gao, not Ms Hui. Hui is her first name.",zh:'陈洁：哦，彼得，是高校长，不是慧老师。慧是她的名。'},
+     {en:'Peter: Oh, sorry! My mistake.',zh:'彼得：哦，抱歉！我的错。'}
+    ],
+    quiz:[
+     {type:'句子',kp:'question',q:'—What class are you in?　—______',o:["I'm in Class 1.","I'm 13 years old."],a:0,why:'问班级答班级，答年龄是答非所问。'},
+     {type:'句子',kp:'be',q:'He ______ from the US.',o:['is','are'],a:0,why:'he 是第三人称单数，用 is。'},
+     {type:'句子',kp:'be',q:'Chen Jie: This ______ my new friend, Peter.',o:['is','are'],a:0,why:'this 是单数，用 is。'},
+     {type:'语篇填空',kp:'reading',q:'Hui is her (1)______ name.（名）',o:['first','last'],a:0,why:'first name 是"名"，last name 是"姓"。'}
+    ]},
+   {id:'l3',lb:'Unit 1  Section B, 1b',dur:152,name:'Section B 1b · 两条交友帖子',
+    text:[
+     {en:"Hi, I'm Pauline Lee, and I'm 14 years old.",zh:'嗨，我是宝琳·李，我 14 岁。'},
+     {en:'I live in Singapore with my big family.',zh:'我和大家庭住在新加坡。'},
+     {en:"I have a pet bird. It's a parrot. Her name is Coco.",zh:'我有一只宠物鸟。它是一只鹦鹉，叫可可。'},
+     {en:'She even speaks some Chinese!',zh:'它甚至会说一些中文！'},
+     {en:'My favourite sport is tennis.',zh:'我最喜欢的运动是网球。'},
+     {en:'I often play it with my friends after school.',zh:'放学后我常和朋友们打网球。'},
+     {en:'Do you want to be my friend?',zh:'你想和我做朋友吗？'},
+     {en:'Hey there! My name is Peter Brown.',zh:'嘿！我叫彼得·布朗。'},
+     {en:"I'm 13 years old. I'm from London, in the UK.",zh:'我 13 岁。我来自英国伦敦。'},
+     {en:'Now, I live in Beijing with my parents.',zh:'现在我和父母住在北京。'},
+     {en:'My favourite food is Beijing roast duck, and my favourite place is the Great Wall.',zh:'我最喜欢的食物是北京烤鸭，最喜欢的地方是长城。'},
+     {en:'I like music, and I play the guitar in the school band.',zh:'我喜欢音乐，我在校乐队弹吉他。'},
+     {en:'Would you like to be my friend?',zh:'你愿意和我做朋友吗？'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'How old is Pauline?',o:['14 years old.','13 years old.'],a:0,why:'帖子里写 I\'m 14 years old，直接定位第一句。'},
+     {type:'阅读理解',kp:'reading',q:"What is Pauline's favourite sport?",o:['Tennis.','Basketball.'],a:0,why:'原文 My favourite sport is tennis.'},
+     {type:'阅读理解',kp:'reading',q:'Where does Peter live now?',o:['In Beijing.','In London.'],a:0,why:'原文 Now, I live in Beijing with my parents. 注意 now 表示现在，London 是他来自的地方。'},
+     {type:'语篇填空',kp:'be',q:'My favourite food (1)______ Beijing roast duck.',o:['is','are'],a:0,why:'food 是不可数名词，用 is。'},
+     {type:'语篇填空',kp:'be',q:'Pauline and Peter (2)______ both students.',o:['are','is'],a:0,why:'两个人做主语是复数，用 are。'}
+    ]},
+   {id:'l4',lb:'Unit 1  Project, 3b',dur:183,name:'Project 3b · 写个人档案',
+    text:[
+     {en:'My Personal Profile',zh:'我的个人档案'},
+     {en:'My name is Andre Kalu. I am 13 years old.',zh:'我叫安德烈·卡卢。我 13 岁。'},
+     {en:'I am from South Africa, but now I live in China.',zh:'我来自南非，但现在住在中国。'},
+     {en:'I live with my father, my mother, and my brother.',zh:'我和爸爸、妈妈、哥哥住在一起。'},
+     {en:'We have a pet cat. His name is Toby.',zh:'我们有一只宠物猫，他叫托比。'},
+     {en:'My favourite food is beef noodles.',zh:'我最喜欢的食物是牛肉面。'},
+     {en:'My favourite sport is basketball.',zh:'我最喜欢的运动是篮球。'},
+     {en:'I play basketball every weekend with my brother and my friends.',zh:'每个周末我和哥哥、朋友们打篮球。'}
+    ],
+    quiz:[
+     {type:'语篇填空',kp:'be',q:'My name (1)______ Andre Kalu.',o:['is','am'],a:0,why:'主语是 my name（单数），用 is，不是 I am。'},
+     {type:'语篇填空',kp:'be',q:'We (2)______ a pet cat.',o:['have','has'],a:0,why:'we 后面用 have，has 只用于第三人称单数。'},
+     {type:'句子',kp:'be',q:'I ______ from South Africa.',o:['am','is'],a:0,why:'I 配 am。'}
+    ]}
+  ],
+  passage:{title:'两条交友帖',text:"Pauline Lee: Hi, I'm Pauline Lee, and I'm 14 years old. I live in Singapore with my big family. I have a pet bird. It's a parrot. Her name is Coco. She even speaks some Chinese! My favourite sport is tennis. I often play it with my friends after school. Do you want to be my friend? / Peter Brown: Hey there! My name is Peter Brown. I'm 13 years old. I'm from London, in the UK. Now, I live in Beijing with my parents. My favourite food is Beijing roast duck, and my favourite place is the Great Wall. I like music, and I play the guitar in the school band. Would you like to be my friend?"}
+ },
+ '7a-u6':{
+  words:[
+   {en:'quarter',ph:'/ˈkwɔːtə(r)/',zh:'一刻钟；四分之一',ex:'three quarters 四分之三'},
+   {en:'tooth',ph:'/tuːθ/',zh:'牙齿（复数 teeth）',ex:'brush your teeth 刷牙',forms:['teeth']},
+   {en:'brush',ph:'/brʌʃ/',zh:'刷子；刷',ex:'some brushes 一些刷子',forms:['brushes','brushing']},
+   {en:'usual',ph:'/ˈjuːʒuəl/',zh:'通常的',ex:'usually 通常（副词）'},
+   {en:'get up',ph:'',zh:'起床',ex:'I get up at seven.',forms:['gets up','getting up']},
+   {en:'get dressed',ph:'',zh:'穿衣服',ex:"He can't get dressed.",forms:['gets dressed']},
+   {en:'take a shower',ph:'',zh:'洗澡',ex:'My mother takes a shower.',forms:['takes a shower']},
+   {en:'have breakfast',ph:'',zh:'吃早饭',ex:'have breakfast at 7:00',forms:['has breakfast','having breakfast']},
+   {en:'on duty',ph:'',zh:'值日',ex:'Who is on duty today?'},
+   {en:'make full use of',ph:'',zh:'充分利用',ex:'make full use of time',forms:['makes full use of','making full use of']}
+  ],
+  phrases:[
+   {en:'half past seven',zh:'七点半',ex:'at half past seven'},
+   {en:'a quarter',zh:'一刻钟',ex:'a quarter past seven'},
+   {en:'from...to...',zh:'从……到……',ex:'from 9:30 to 10:30'},
+   {en:'how long',zh:'多久',ex:'How long does he swim?'},
+   {en:'do homework',zh:'做作业',ex:'do his homework'},
+   {en:'play chess',zh:'下棋',ex:'play chess with father'},
+   {en:'take a rest',zh:'休息',ex:'take a rest'},
+   {en:'go to work',zh:'上班',ex:'go to work at 7:30'}
+  ],
+  grammar:[
+   {t:'一般现在时 · 第三人称单数',d:'主语是 he / she / it 或一个人（Bob、My mother）时，动词加 -s / -es。',e:'Bob gets up. / My mother takes a shower.'},
+   {t:'does 后面动词用原形',d:'句中出现 does / doesn\x27t，后面动词一律还原成原形。',e:"doesn't have / What does Lisa have?"},
+   {t:'疑问句三条路',d:'有 be 提 be；没有 be 借 do / does；对画线动作提问用 do 代替。',e:'When are you busy? / What does he usually do?'},
+   {t:'名词复数',d:'three / some 后用复数；以 s/x/ch/sh 结尾加 -es；tooth→teeth。',e:'three quarters / some brushes / teeth'}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 6  Section A, 1b',dur:104,name:'Section A 1b–2d · 作息问答',
+    text:[
+     {en:'What time do you usually get up?',zh:'你通常几点起床？'},
+     {en:'I usually get up at six thirty.',zh:'我通常六点半起床。'},
+     {en:'When do you have breakfast?',zh:'你什么时候吃早饭？'},
+     {en:'I have breakfast at seven.',zh:'我七点吃早饭。'},
+     {en:'My mother always takes a shower in the morning.',zh:'我妈妈总是在早上洗澡。'},
+     {en:'Bob often gets up at 7:00.',zh:'鲍勃经常七点起床。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'third',q:'Bob often ______ (get) up at 7:00.',o:['get','gets'],a:1,why:'Bob 是第三人称单数，动词加 s。'},
+     {type:'单词',kp:'plural',q:'About three ______ (quarter) of my classmates like sports.',o:['quarter','quarters'],a:1,why:'three 后接可数名词复数。'},
+     {type:'短语',kp:'time',q:'我妈妈总是在早上淋浴。My mother always ______ ______ ______ in the morning.',o:['take a shower','takes a shower'],a:1,why:'My mother 是三单，take 变 takes。'},
+     {type:'句子',kp:'question',q:"I'm busy on Friday.（对 Friday 提问）______ ______ you busy?",o:['When do','When are'],a:1,why:'原句有 be 动词，提问把 be 提前。'},
+     {type:'语篇填空',kp:'reading',q:'I usually (1)______ up at six thirty.',o:['get','gets'],a:0,why:'主语 I 不是第三人称单数，用原形 get。'}
+    ]},
+   {id:'l2',lb:'Unit 6  Pronunciation, 1',dur:126,name:'Pronunciation · 语调与连读',
+    text:[
+     {en:'What time do you usually get up?',zh:'你通常几点起床？（一般疑问句用降调）'},
+     {en:'When do you have breakfast?',zh:'你什么时候吃早饭？（特殊疑问句用降调）'},
+     {en:'Do you get up at seven?',zh:'你七点起床吗？（一般疑问句用升调）'}
+    ],
+    quiz:[
+     {type:'句子',kp:'question',q:'一般疑问句 Do you get up at seven? 句末读 ______',o:['升调','降调'],a:0,why:'一般疑问句（Yes/No 回答）句末用升调。'},
+     {type:'句子',kp:'question',q:'特殊疑问句 What time do you get up? 句末读 ______',o:['升调','降调'],a:1,why:'特殊疑问句句末用降调。'}
+    ]},
+   {id:'l3',lb:'Unit 6  Reading, Mike\x27s Saturday',dur:183,name:'Section B · 阅读 Mike 的一天',
+    text:[
+     {en:'Mike gets up at 7:00 a.m.',zh:'迈克早上七点起床。'},
+     {en:'He has breakfast from 7:20 to 7:40.',zh:'他七点二十到七点四十吃早饭。'},
+     {en:'He plays tennis at the gym from 8:00 to 9:00.',zh:'他八点到九点在体育馆打网球。'},
+     {en:'He swims from 9:30 to 10:30.',zh:'他九点半到十点半游泳。'},
+     {en:'He draws pictures in the art club from 10:50 to 11:50.',zh:'他十点五十到十一点五十在美术俱乐部画画。'},
+     {en:'He has lunch at home at 12:10.',zh:'他十二点十分在家吃午饭。'},
+     {en:'In the afternoon he takes a rest and has fun in the park.',zh:'下午他休息，在公园玩。'},
+     {en:'He does his homework from 7:00 to 8:00 in the evening.',zh:'晚上七点到八点他做作业。'},
+     {en:'He plays chess with his father from 8:20 to 9:20.',zh:'八点二十到九点二十他和爸爸下棋。'}
+    ],
+    quiz:[
+     {type:'语篇填空',kp:'reading',q:'Mike (1)______ up at 7:00 a.m.',o:['get','gets'],a:1,why:'Mike 是第三人称单数，get 变 gets。'},
+     {type:'语篇填空',kp:'time',q:'He swims (2)______ 9:30 to 10:30.',o:['from','at'],a:0,why:'from...to... 表示"从……到……"。'},
+     {type:'阅读理解',kp:'reading',q:'How long does Mike swim?',o:['For 30 minutes.','For 60 minutes.'],a:1,why:'10:30 − 9:30 = 60 minutes。'},
+     {type:'阅读理解',kp:'reading',q:'What does Mike do at 7:30 in the morning?',o:['He has breakfast.','He plays tennis.'],a:0,why:'7:20 到 7:40 是吃早饭时间，7:30 在这一段内。'},
+     {type:'阅读理解',kp:'reading',q:'What is the text mainly about?',o:["Mike's day on Saturday.","Mike's favourite sports."],a:0,why:'全文按时间顺序讲迈克一天的活动，主旨是一天的安排。'}
+    ]}
+  ],
+  passage:{title:"Mike's Saturday",text:'Mike gets up at 7:00 a.m. He has breakfast from 7:20 to 7:40. He plays tennis at the gym from 8:00 to 9:00. He swims from 9:30 to 10:30. He has lunch at home at 12:10. In the afternoon he takes a rest and has fun in the park. He does his homework from 7:00 to 8:00 in the evening.'}
+ }
+};
+
+var KP={
+ phrase:{name:'固定短语',m:'短语整体记，不逐字翻：make full use of、get dressed、on duty，连同中文和词数一起背。'},
+ be:{name:'be 动词',m:'先找主语再选 am/is/are：我用 am，你用 are，is 连着他她它；单数用 is，复数用 are。疑问句把 be 提前，否定句 be 后加 not，答语末尾不缩写。'},
+ plural:{name:'名词复数',m:'看到 three / some / many 就想复数：一般加 -s；以 s/x/ch/sh 结尾加 -es；特殊 tooth→teeth。'},
+ third:{name:'第三人称单数',m:'主语是 he/she/it 或一个人时，一般现在时动词加 -s/-es：get→gets、have→has、take→takes。'},
+ does:{name:'does 后还原',m:'句中出现 does / doesn\x27t，后面动词一律用原形，不能写 has / goes / takes。'},
+ question:{name:'疑问句结构',m:'有 be 提 be；没有 be 借 do/does；对画线动作提问用 do 代替。'},
+ qword:{name:'疑问词选择',m:'答时间用 when/what time；答方式用 how；答东西用 what；答多久用 how long。'},
+ time:{name:'时间表达',m:'at + 时间点；half past seven 七点半；how long 问多久，用结束时间减开始时间。'},
+ reading:{name:'语篇与阅读',m:'先读题干圈关键词，再回原文定位；问多久用结束减开始；问主旨看整篇讲什么。'},
+ dialogue:{name:'补全对话',m:'先判断填问句还是答句；从答语倒推问句；Yes/No 要看后文是否一致；填完通读一遍。'}
+};
+
+var state={view:'book',grade:'7上',unit:null,tab:'课文',openDetail:{},openQ:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
+var playing={id:null,timer:null,pos:0,dur:0};
+var S={stats:{},wrong:[],words:[],phrases:[],lastTab:{}};
+try{var r=localStorage.getItem('protoEng2');if(r)S=JSON.parse(r)}catch(e){}
+if(!S.stats)S.stats={};if(!S.wrong)S.wrong=[];if(!S.words)S.words=[];if(!S.phrases)S.phrases=[];if(!S.lastTab)S.lastTab={};
+function save(){try{localStorage.setItem('protoEng2',JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function reEsc(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1700)}
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function speak(t){if(!('speechSynthesis'in window)){toast('浏览器不支持发音');return}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;var v=window.speechSynthesis.getVoices();for(var i=0;i<v.length;i++){if(/en-US/i.test(v[i].lang)){u.voice=v[i];break}}window.speechSynthesis.speak(u)}
+
+function forms(e,list){
+  if(list&&list.length)return [e].concat(list);
+  if(e.indexOf(' ')>-1)return [e];
+  var out=[e];
+  if(/[^aeiou]y$/.test(e))out.push(e.slice(0,-1)+'ies');
+  if(/(s|x|ch|sh)$/.test(e))out.push(e+'es');
+  if(/e$/.test(e))out.push(e+'d',e.slice(0,-1)+'ing');
+  else out.push(e+'s',e+'ed',e+'ing');
+  return out.filter(function(x,i,a){return x&&a.indexOf(x)===i});
+}
+function markText(txt,unitId){
+  var c=CT[unitId]||{},ws=c.words||[],ps=c.phrases||[],s=esc(txt),store=[];
+  function tok(html){store.push(html);return '\u0001'+(store.length-1)+'\u0002'}
+  ps.slice().sort(function(a,b){return b.en.length-a.en.length}).forEach(function(p){
+    if(!p.en)return;
+    if(p.en.indexOf('...')>-1){
+      if(p.en==='from...to...'){
+        var re3=/from\s+[0-9:]+\s+to\s+[0-9:]+/gi;
+        s=s.replace(re3,function(m){return tok('<mark class="hlp">'+m+'</mark>')});
+        return;
+      }
+      var parts=p.en.split('...').map(reEsc);
+      var re2=new RegExp(parts[0]+'[^.]{1,22}?'+parts[1],'gi');
+      s=s.replace(re2,function(m){return tok('<mark class="hlp">'+m+'</mark>')});
+      return;
+    }
+    forms(p.en,p.forms).sort(function(a,b){return b.length-a.length}).forEach(function(f){
+      var re=new RegExp(reEsc(f),'gi');
+      s=s.replace(re,function(m){return tok('<mark class="hlp">'+m+'</mark>')});
+    });
+  });
+  ws.forEach(function(w){
+    if(!w.en)return;
+    var multi=w.en.indexOf(' ')>-1;
+    forms(w.en,w.forms).sort(function(a,b){return b.length-a.length}).forEach(function(f){
+      var re=new RegExp(multi?reEsc(f):'\\b'+reEsc(f)+'\\b','gi');
+      s=s.replace(re,function(m){return tok('<mark class="hlw">'+m+'</mark>')});
+    });
+  });
+  s=s.replace(/\u0001(\d+)\u0002/g,function(_,i){return store[+i]});
+  return s;
+}
+function unitMeta(id){for(var g in BOOKS){for(var i=0;i<BOOKS[g].units.length;i++){if(BOOKS[g].units[i].id===id)return{g:g,u:BOOKS[g].units[i]}}}return null}
+function allQuiz(unitId){
+  var c=CT[unitId];if(!c||!c.lessons)return[];
+  var out=[];c.lessons.forEach(function(l){l.quiz.forEach(function(q){out.push({unit:unitId,lesson:l.id,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why})})});return out;
+}
+function quizOfLesson(unitId,lid){var c=CT[unitId];if(!c)return[];var l=(c.lessons||[]).filter(function(x){return x.id===lid})[0];if(!l)return[];return l.quiz.map(function(q){return{unit:unitId,lesson:lid,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why}})}
+
+function render(){
+  var hd=$('hdr'),body=$('scroller');
+  if(state.view==='book'&&!state.unit){
+    hd.innerHTML='<h1>初中英语</h1><span class="tag">人教版 2024</span>';
+    var h='<div class="grades">'+GRADES.map(function(g){return '<button class="'+(g===state.grade?'on':'')+'" data-g="'+g+'">'+g+'</button>'}).join('')+'</div>';
+    BOOKS[state.grade].units.forEach(function(u){
+      h+='<div class="unit" data-u="'+u.id+'"><div class="ut">'+(CT[u.id]?'<span class="dot"></span>':'')+esc(u.title)+'</div><div class="us">'+esc(u.sum)+'</div><div class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div></div>';
+    });
+    body.innerHTML=h;body.scrollTop=0;
+    Array.prototype.forEach.call(body.querySelectorAll('[data-g]'),function(b){b.onclick=function(){state.grade=b.getAttribute('data-g');render()}});
+    Array.prototype.forEach.call(body.querySelectorAll('[data-u]'),function(b){b.onclick=function(){state.unit=b.getAttribute('data-u');state.tab='课文';render()}});
+    return;
+  }
+  if(state.view==='book'&&state.unit){
+    var m=unitMeta(state.unit);
+    hd.innerHTML='<div class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">【'+m.g+'】'+esc(m.u.title)+'</span></div><span class="tag" style="font-size:10.5px">人教版 2024</span>';
+    $('back').onclick=function(){state.unit=null;render()};
+    body.innerHTML=renderUnit(m.u);body.scrollTop=0;bindUnit();
+    return;
+  }
+  if(state.view==='practice'){
+    if(state.quiz){hd.innerHTML='<div class="back" id="backQ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">练习中</span></div><span class="tag">'+esc(state.quizTitle||'')+'</span>';body.innerHTML=renderQuiz();body.scrollTop=0;bindQuiz();
+      $('backQ').onclick=function(){state.quiz=null;render()};return}
+    hd.innerHTML='<h1>练习</h1><span class="tag">单元练习 / 专项练习</span>';
+    body.innerHTML=renderPractice();body.scrollTop=0;bindPractice();return;
+  }
+  if(state.view==='wrong'){
+    hd.innerHTML='<h1>错项本</h1><span class="tag" id="ruleBtn" style="cursor:pointer;color:var(--blue)">归集规则 ›</span>';
+    body.innerHTML=renderWrong();body.scrollTop=0;bindWrong();
+    var rb=$('ruleBtn');if(rb)rb.onclick=function(){state.showRules=!state.showRules;render()};
+    return}
+  if(state.view==='report'){hd.innerHTML='<h1>学情</h1><span class="tag">掌握度与薄弱项</span>';body.innerHTML=renderReport();body.scrollTop=0;bindReport();return}
+  if(state.view==='midterm'){
+    hd.innerHTML='<div class="back" id="backM"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">学期中报告</span></div><span class="tag">七上 · 第 12 周</span>';
+    body.innerHTML=renderMidterm();body.scrollTop=0;bindMidterm();
+    $('backM').onclick=function(){state.view='report';render()};return}
+}
+
+function renderUnit(u){
+  var c=CT[u.id]||{},tabs=['课文','单词','短语','语法','小试身手'];
+  var h='<div class="tabs">'+tabs.map(function(t){return '<button class="'+(t===state.tab?'on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('')+'</div>';
+  if(state.tab==='课文'){
+    var ls=c.lessons||[];
+    if(!ls.length){h+='<div class="empty">本单元课文音频待导入</div>'}
+    else ls.forEach(function(l,i){
+      var open=state.openDetail[u.id+'_'+i];
+      var zhHide=state.openDetail[u.id+'_'+i+'_zh'];
+      h+='<div class="audioitem" id="ai'+i+'"><div class="top"><div class="lb"><i>'+('0'+(i+1)).slice(-2)+'</i>'+esc(l.lb)+'</div><button class="dbtn'+(open?' on':'')+'" data-det="'+i+'">详情</button></div>'+
+        '<div class="pl"><div class="pbtn" data-play="'+i+'" data-dur="'+l.dur+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="tm" id="tm'+i+'">0:00 / '+fmt(l.dur)+'</div><div class="track" data-track="'+i+'"><div class="fill" id="fl'+i+'"></div><div class="knob" id="kb'+i+'"></div></div><div class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg></div></div>';
+      if(open){
+        h+='<div class="detail'+(zhHide?' hidezh':'')+'"><div class="legend"><span><i class="lw"></i>单词</span><span><i class="lp"></i>短语</span><span class="tgl" data-zh="'+i+'">'+(zhHide?'显示翻译':'隐藏翻译')+'</span></div>';
+        l.text.forEach(function(s,j){
+          h+='<div class="sent" data-say="'+esc(s.en).replace(/"/g,'&quot;')+'"><div class="se">'+markText(s.en,u.id)+'</div><div class="sz">'+esc(s.zh)+'</div></div>';
+        });
+        h+='<div class="note" style="margin-top:8px">点任意一句朗读该句；黄色为单词、淡红为短语。</div></div>';
+      }
+      h+='</div>';
+    });
+  } else if(state.tab==='单词'){
+    var ws=c.words||[];
+    h+=ws.length?ws.map(function(w){
+      return '<div class="word"><div class="w1"><span class="en">'+esc(w.en)+'</span>'+(w.ph?'<span class="ph">'+esc(w.ph)+'</span>':'')+'</div><div class="zh">'+esc(w.zh)+'</div>'+(w.ex?'<div class="ex">'+esc(w.ex)+'</div>':'')+
+      '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec="1">跟读录音</button><button class="mini g" data-acc="0|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">加入积累本</button></div></div>'
+    }).join(''):'<div class="empty">本单元单词待导入</div>';
+  } else if(state.tab==='短语'){
+    var ps=c.phrases||[];
+    h+=ps.length?ps.map(function(w){
+      return '<div class="word"><div class="w1"><span class="en" style="font-size:14.5px">'+esc(w.en)+'</span></div><div class="zh">'+esc(w.zh)+'</div>'+(w.ex?'<div class="ex">'+esc(w.ex)+'</div>':'')+
+      '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec="1">跟读录音</button><button class="mini g" data-acc="1|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">加入积累本</button></div></div>'
+    }).join(''):'<div class="empty">本单元短语待导入</div>';
+  } else if(state.tab==='语法'){
+    var gs=c.grammar||[];
+    h+=gs.length?gs.map(function(g){
+      var s='<div class="gc"><div class="gt">'+esc(g.t)+'</div><div class="gd">'+esc(g.d)+'</div>';
+      if(g.points&&g.points.length){
+        s+='<ul class="gpts">'+g.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>';
+      }
+      if(g.e)s+='<div class="ge">'+esc(g.e)+'</div>';
+      if(g.wrong&&g.wrong.length){
+        s+='<div class="gwrong"><div class="gwh">常见错误</div>'+g.wrong.map(function(w){return '<div class="gwy">'+esc(w)+'</div>'}).join('')+'</div>';
+      }
+      return s+'</div>';
+    }).join(''):'<div class="empty">本单元语法待导入</div>';
+  } else {
+    var qs=c.lessons?[].concat.apply([],c.lessons.map(function(l){return l.quiz})):[];
+    if(!qs.length)h+='<div class="empty">本单元小测待导入</div>';
+    else{
+      var done=0,right=0;qs.forEach(function(q,i){var k=u.id+'_q'+i;if(state.openQ[k]!==undefined){done++;if(state.openQ[k]===q.a)right++}});
+      h+='<div class="kpi"><div><b>'+done+'/'+qs.length+'</b><span>已作答</span></div><div><b>'+(done?Math.round(right/done*100)+'%':'—')+'</b><span>正确率</span></div></div>';
+      qs.forEach(function(q,i){var k=u.id+'_q'+i,sel=state.openQ[k];
+        h+='<div class="q"><div class="qt"><span class="pic">'+esc(q.type)+'</span>'+(i+1)+'. '+esc(q.q)+'</div>'+q.o.map(function(o,j){return '<button class="opt'+(sel===j?' on':'')+'" data-q="'+k+'" data-o="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'}).join('')+(sel!==undefined?'<div class="fb'+(sel===q.a?'':' bad')+'">'+(sel===q.a?'正确。':'答错了。')+esc(q.why)+'</div>':'')+'</div>';
+      });
+      if(done===qs.length)h+=encourageCard(right,qs.length,weakOf(qs,{}));
+    }
+  }
+  return h;
+}
+function weakOf(qs,ans){var w={};qs.forEach(function(q,i){var k=q._k||i;if(ans[k]===undefined)return;var s=S.stats[q.kp]||{t:0,c:0};if(s.t>0&&s.c/s.t<0.7)w[q.kp]=1});return Object.keys(w)}
+function recGuard(){
+  if(window.isSecureContext)return true;
+  toast('当前为局域网访问，浏览器已禁用录音。先用「听发音」跟读，或用 HTTPS 打开即可录音');
+  return false;
+}
+function bindUnit(){
+  var body=$('scroller');
+  Array.prototype.forEach.call(body.querySelectorAll('[data-t]'),function(b){b.onclick=function(){state.tab=b.getAttribute('data-t');render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-det]'),function(b){b.onclick=function(){
+    var i=b.getAttribute('data-det'),k=state.unit+'_'+i;state.openDetail[k]=!state.openDetail[k];render();
+    var el=$('ai'+i);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-zh]'),function(b){b.onclick=function(){var i=b.getAttribute('data-zh');state.openDetail[state.unit+'_'+i+'_zh']=!state.openDetail[state.unit+'_'+i+'_zh'];render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-say]'),function(b){b.onclick=function(e){e.stopPropagation();speak(b.getAttribute('data-say'));toast('朗读该句')}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rec]'),function(b){b.onclick=function(){if(!recGuard())return;toast('开始录音（原型演示）')}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-acc]'),function(b){b.onclick=function(){
+    var p=b.getAttribute('data-acc').split('|'),isPhrase=p[0]==='1',arr=isPhrase?S.phrases:S.words;
+    if(arr.some(function(v){return v.en===p[1]})){toast('已在积累本中');return}
+    arr.push({en:p[1],zh:p[2],t:'词条添加'});save();toast('已加入'+(isPhrase?'短语':'单词')+'积累本');
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-play]'),function(b){b.onclick=function(){togglePlay(b)}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-track]'),function(b){b.onclick=function(e){
+    var i=b.getAttribute('data-track'),rect=b.getBoundingClientRect(),pct=(e.clientX-rect.left)/rect.width;
+    var el=body.querySelector('[data-play="'+i+'"]'),dur=parseInt(el.getAttribute('data-dur'));
+    playing.id=i;playing.dur=dur;playing.pos=pct*dur;drawProgress(i,dur);
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-q]'),function(b){b.onclick=function(){
+    var k=b.getAttribute('data-q');if(state.openQ[k]!==undefined)return;state.openQ[k]=parseInt(b.getAttribute('data-o'));render();
+  }});
+}
+function togglePlay(btn){
+  var i=btn.getAttribute('data-play'),dur=parseInt(btn.getAttribute('data-dur'));
+  if(playing.id===i&&playing.timer){clearInterval(playing.timer);playing.timer=null;btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';var c0=btn.closest('.audioitem');if(c0)c0.classList.remove('playing');return}
+  if(playing.timer){clearInterval(playing.timer);playing.timer=null}
+  Array.prototype.forEach.call(document.querySelectorAll('.audioitem.playing'),function(x){x.classList.remove('playing')});
+  var card=btn.closest('.audioitem');if(card)card.classList.add('playing');
+  playing.id=i;playing.dur=dur;playing.pos=0;
+  btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  playing.timer=setInterval(function(){
+    playing.pos+=1;
+    if(playing.pos>=dur){clearInterval(playing.timer);playing.timer=null;playing.pos=dur;btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';if(card)card.classList.remove('playing');drawProgress(i,dur);return}
+    drawProgress(i,dur);
+  },1000);
+  drawProgress(i,dur);
+}
+function drawProgress(i,dur){
+  var fl=$('fl'+i),kb=$('kb'+i),tm=$('tm'+i);if(!fl)return;
+  var pct=Math.min(100,playing.id===i?playing.pos/dur*100:0);
+  fl.style.width=pct+'%';kb.style.left=pct+'%';
+  if(tm)tm.textContent=fmt(playing.id===i?playing.pos:0)+' / '+fmt(dur);
+}
+</script>
+<script>
+function renderPractice(){
+  var h='<div class="sect"><button class="'+(state.pracTab==='unit'?'on':'')+'" data-pt="unit">单元练习</button><button class="'+(state.pracTab==='special'?'on':'')+'" data-pt="special">专项练习</button></div>';
+  if(state.pracTab==='unit')h+=renderUnitPrac();else h+=renderSpecialPrac();
+  return h;
+}
+function renderUnitPrac(){
+  if(state.pracLesson){
+    var qs=quizOfLesson(state.pracUnit,state.pracLesson),meta=unitMeta(state.pracUnit);
+    var l=(CT[state.pracUnit].lessons||[]).filter(function(x){return x.id===state.pracLesson})[0];
+    var cnt={};qs.forEach(function(q){cnt[q.type]=(cnt[q.type]||0)+1});
+    var h='<div class="weakrow"><div class="wh"><div class="wn">'+esc(meta.u.title)+'</div><div class="wp">'+qs.length+' 题</div></div><div class="wp" style="margin-top:4px">'+esc(l.name)+'</div>';
+    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">'+Object.keys(cnt).map(function(t){return '<span class="pic">'+t+' '+cnt[t]+'</span>'}).join('')+'</div>';
+    h+='<div class="wa"><button class="mini b" data-start="'+state.pracUnit+'|'+state.pracLesson+'" style="padding:9px 16px">开始练习</button><button class="mini" data-back="1">返回</button></div></div>';
+    h+='<div class="note">本课时按「单词 → 短语 → 句子 → 语篇」顺序出题，课文已转成语篇填空与阅读理解。</div>';
+    return h;
+  }
+  if(state.pracUnit){
+    var meta=unitMeta(state.pracUnit),ls=(CT[state.pracUnit]||{}).lessons||[];
+    var h2='<div class="weakrow" style="background:var(--blue-soft);border-color:#C9D8F5"><div class="wh"><div class="wn" style="color:var(--blue)">'+esc(meta.u.title)+'</div><button class="mini" data-back="1">换单元</button></div><div class="wp" style="margin-top:4px">'+ls.length+' 个课时</div></div>';
+    ls.forEach(function(l,i){h2+='<div class="weakrow"><div class="wh"><div class="wn">'+(i+1)+'. '+esc(l.name)+'</div><div class="wp">'+(l.quiz||[]).length+' 题</div></div><div class="wa"><button class="mini b" data-lesson="'+l.id+'">进入</button></div></div>'});
+    return h2;
+  }
+  var h3='<div class="note">按单元、按课时循序渐进：先单词，再短语和句子，最后用课文做语篇填空或阅读理解。</div>';
+  var cnt2=0;
+  BOOKS[state.grade].units.forEach(function(u){
+    if(!CT[u.id])return;cnt2++;
+    var ls=(CT[u.id].lessons||[]);
+    h3+='<div class="weakrow"><div class="wh"><div class="wn">'+esc(u.title)+'</div><div class="wp">'+ls.length+' 课时</div></div><div class="wp" style="margin-top:4px">'+esc(u.zh)+'</div><div class="wa"><button class="mini b" data-unit="'+u.id+'">进入</button></div></div>';
+  });
+  if(!cnt2)h3+='<div class="empty">当前册内容待导入</div>';
+  h3+='<div class="note">其他册单元内容导入后会自动出现在这里。</div>';
+  return h3;
+}
+function renderSpecialPrac(){
+  var ks=Object.keys(S.stats).filter(function(k){return S.stats[k].t>0});
+  var h='';
+  if(!ks.length){
+    h+='<div class="note">专项练习依据练习结果自动生成。先完成一次单元练习，系统会找出薄弱项。</div>';
+    h+='<div style="font-size:13.5px;font-weight:600;margin:16px 0 10px">可练专项</div>';
+    Object.keys(KP).forEach(function(k){h+='<div class="weakrow"><div class="wh"><div class="wn">'+KP[k].name+'</div><div class="wp">未练</div></div><div class="wa"><button class="mini" data-sp="'+k+'">开始</button></div></div>'});
+    return h;
+  }
+  var weak=[],good=[];
+  ks.forEach(function(k){var s=S.stats[k],r=Math.round(s.c/s.t*100);(r<70?weak:good).push({k:k,r:r,s:s})});
+  weak.sort(function(a,b){return a.r-b.r});
+  if(weak.length){
+    h+='<div class="enc" style="background:linear-gradient(135deg,#FDF3E2,#FBECEA);border-color:#F0D9C4"><div class="eh" style="color:#8A5A0B">优先补这几项</div><div class="eb" style="color:#6B4A1E">按掌握度从低到高排，先补最弱的，提分最快。</div></div>';
+    weak.forEach(function(o){
+      h+='<div class="weakrow"><div class="wh"><div class="wn">'+KP[o.k].name+'</div><div class="wp">'+o.r+'%</div></div><div class="bar"><i style="width:'+o.r+'%;background:var(--red)"></i></div><div class="wm">'+esc(KP[o.k].m)+'</div><div class="wa"><button class="mini b" data-sp="'+o.k+'">专项加练</button></div></div>';
+    });
+  } else h+='<div class="enc"><div class="eh">目前没有低于 70% 的项</div><div class="eb">可以选下面的专项保持手感。</div></div>';
+  h+='<div style="font-size:13.5px;font-weight:600;margin:16px 0 10px">全部专项</div>';
+  Object.keys(KP).forEach(function(k){
+    var s=S.stats[k],r=s?Math.round(s.c/s.t*100):null;
+    h+='<div class="weakrow"><div class="wh"><div class="wn">'+KP[k].name+'</div><div class="wp">'+(r===null?'未练':r+'%')+'</div></div><div class="wa"><button class="mini" data-sp="'+k+'">练习</button></div></div>';
+  });
+  return h;
+}
+function bindPractice(){
+  var body=$('scroller');
+  Array.prototype.forEach.call(body.querySelectorAll('[data-pt]'),function(b){b.onclick=function(){state.pracTab=b.getAttribute('data-pt');state.pracUnit=null;state.pracLesson=null;render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-unit]'),function(b){b.onclick=function(){state.pracUnit=b.getAttribute('data-unit');state.pracLesson=null;render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-lesson]'),function(b){b.onclick=function(){state.pracLesson=b.getAttribute('data-lesson');render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-back]'),function(b){b.onclick=function(){state.pracLesson=null;state.pracUnit=null;render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-start]'),function(b){b.onclick=function(){var p=b.getAttribute('data-start').split('|');startQuiz(quizOfLesson(p[0],p[1]),'单元练习')}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-sp]'),function(b){b.onclick=function(){
+    var k=b.getAttribute('data-sp'),list=[];
+    Object.keys(CT).forEach(function(u){allQuiz(u).forEach(function(q){if(q.kp===k)list.push(q)})});
+    if(!list.length){toast('该专项暂无题目');return}
+    startQuiz(list,'专项 · '+KP[k].name);
+  }});
+}
+function startQuiz(list,title){state.quiz=list;state.quizTitle=title;state.qi=0;state.qa={};render()}
+function renderQuiz(){
+  var qs=state.quiz,q=qs[state.qi];
+  if(!q)return finishQuizHTML();
+  var sel=state.qa[state.qi];
+  var h='<div class="pbar">'+qs.map(function(_,i){var c='';if(state.qa[i]!==undefined)c=state.qa[i]===qs[i].a?'ok':'no';else if(i===state.qi)c='on';return '<i class="'+c+'"></i>'}).join('')+'</div>';
+  h+='<div class="q"><div class="qt"><span class="pic">'+esc(q.type)+'</span>'+(state.qi+1)+'/'+qs.length+'　'+esc(q.q)+'</div>';
+  h+=q.o.map(function(o,j){var c='opt';if(sel!==undefined){if(j===q.a)c+=' on';}return '<button class="'+c+'" data-ans="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'}).join('');
+  if(sel!==undefined){h+='<div class="fb'+(sel===q.a?'':' bad')+'">'+(sel===q.a?'正确。':'答错了。')+esc(q.why)+'</div><button class="mini b" data-next="1" style="width:100%;padding:10px;margin-top:9px">'+(state.qi===qs.length-1?'查看结果':'下一题')+'</button>'}
+  h+='</div>';
+  if(sel!==undefined&&sel!==q.a)h+='<div class="note">这题先记下来，练完会进入错项本。</div>';
+  return h;
+}
+function bindQuiz(){
+  var body=$('scroller');
+  Array.prototype.forEach.call(body.querySelectorAll('[data-ans]'),function(b){b.onclick=function(){
+    if(state.qa[state.qi]!==undefined)return;
+    var j=parseInt(b.getAttribute('data-ans'));state.qa[state.qi]=j;
+    var q=state.quiz[state.qi];
+    var s=S.stats[q.kp]||{t:0,c:0};s.t++;if(j===q.a)s.c++;S.stats[q.kp]=s;
+    if(j!==q.a&&!S.wrong.some(function(v){return v.q===q.q}))S.wrong.push({en:q.q,zh:q.o[q.a],kp:q.kp,type:q.type,why:q.why});
+    save();render();
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-next]'),function(b){b.onclick=function(){state.qi++;render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-again]'),function(b){b.onclick=function(){state.qi=0;state.qa={};render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-exit]'),function(b){b.onclick=function(){state.quiz=null;render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-goSpecial]'),function(b){b.onclick=function(){state.quiz=null;state.pracTab='special';render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-sp2]'),function(b){b.onclick=function(){
+    var k=b.getAttribute('data-sp2'),list=[];
+    Object.keys(CT).forEach(function(u){allQuiz(u).forEach(function(q){if(q.kp===k)list.push(q)})});
+    if(list.length)startQuiz(list,'专项 · '+KP[k].name);
+  }});
+}
+function finishQuizHTML(){
+  var qs=state.quiz,tot=qs.length,cor=0;qs.forEach(function(q,i){if(state.qa[i]===q.a)cor++});
+  var rate=Math.round(cor/tot*100),weak={};
+  qs.forEach(function(q,i){if(state.qa[i]!==q.a)weak[q.kp]=1});
+  var wk=Object.keys(weak);
+  var h='<div class="kpi"><div><b>'+cor+'/'+tot+'</b><span>答对</span></div><div><b>'+rate+'%</b><span>正确率</span></div><div><b>'+wk.length+'</b><span>薄弱项</span></div></div>';
+  h+=encourageCard(cor,tot,wk);
+  if(wk.length){
+    h+='<div style="font-size:13.5px;font-weight:600;margin:6px 0 10px">需要重点补的地方</div>';
+    wk.forEach(function(k){
+      h+='<div class="weakrow"><div class="wh"><div class="wn">'+KP[k].name+'</div><button class="mini b" data-sp2="'+k+'">加练</button></div><div class="wm">'+esc(KP[k].m)+'</div></div>';
+    });
+  }
+  h+='<div class="row" style="display:flex;gap:8px;margin-top:14px"><button class="mini" data-again="1" style="flex:1;padding:10px">再练一次</button><button class="mini b" data-exit="1" style="flex:1;padding:10px">返回练习</button></div>';
+  h+='<button class="mini" data-goSpecial="1" style="width:100%;padding:10px;margin-top:8px">去看全部专项</button>';
+  return h;
+}
+function encourageCard(cor,tot,wk){
+  var rate=Math.round(cor/tot*100),title,body;
+  if(rate===100){title='这一轮全对';body='共 '+tot+' 题全部正确，说明这个知识点已经能稳定输出。换一个专项继续，把范围铺开。'}
+  else if(rate>=80){title='完成 '+tot+' 题，答对 '+cor+' 题';body='大部分已经掌握。'+(wk.length?'剩下的 '+KP[wk[0]].name+' 是下一步的重点，先看方法再练一遍同类题。':'把速度提上来就可以进入下一个单元。')}
+  else if(rate>=60){title='完成 '+tot+' 题，答对 '+cor+' 题';body='已经过半，说明基本规则是懂的。错的多半集中在'+(wk.length?KP[wk[0]].name:'细节')+'，按下面的方法再走一遍，比刷新题更有效。'}
+  else{title='完成 '+tot+' 题，答对 '+cor+' 题';body='这一轮暴露的问题比较集中。先把下面的方法读一遍，再点「加练」做同类型的 5 道题，做对之后再往前走。'}
+  return '<div class="enc"><div class="eh">'+title+'</div><div class="eb">'+body+'</div></div>';
+}
+function renderWrong(){
+  var t=[['wrong','错题'],['words','单词'],['phrases','短语']];
+  var h='';
+  if(state.showRules){
+    h+='<div class="rules"><div class="rh">这三类内容怎么自动进来</div>'+
+      '<div class="rr"><b>错题</b><span>单元练习或专项练习答错，自动记录，并按知识点归档（如名词复数、三单）。同一题只记一次。</span></div>'+
+      '<div class="rr"><b>单词</b><span>在单词页点「加入积累本」自动收录；以后做单词听写写错也会自动进来。</span></div>'+
+      '<div class="rr"><b>短语</b><span>在短语页点「加入积累本」自动收录。</span></div>'+
+      '<div class="rr"><b>移出规则</b><span>重练同一考点连续答对 2 次后，自动标记为已掌握并移出错题。</span></div>'+
+      '<div class="rtip">你不用手动抄写，练完就会攒在这里。</div></div>';
+  }
+  h+='<div class="tabs">'+t.map(function(x){return '<button class="'+(state.wrongTab===x[0]||(!state.wrongTab&&x[0]==='wrong')?'on':'')+'" data-wt="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  var key=state.wrongTab||'wrong',arr=S[key]||[];
+  if(!arr.length){h+='<div class="empty">还没有记录<br>'+(key==='wrong'?'练习答错会自动出现在这里':'在'+(key==='words'?'单词':'短语')+'页点「加入积累本」后会出现在这里')+'</div>'}
+  else if(key==='wrong'){
+    h+=arr.map(function(v,i){return '<div class="word"><div class="w1"><span class="pic">'+esc(KP[v.kp]?KP[v.kp].name:v.kp)+'</span><span class="pic">'+esc(v.type||'')+'</span></div><div class="zh" style="margin-top:6px">'+esc(v.en)+'</div><div class="ex" style="color:var(--green)">正确：'+esc(v.zh)+'</div><div class="wm" style="font-size:11.5px;color:#5B4A1E;background:var(--amber-soft);border-radius:8px;padding:8px 9px;margin-top:7px;line-height:1.6">'+esc(v.why||'')+'</div></div>'}).join('');
+  } else {
+    h+=arr.map(function(v){return '<div class="word"><div class="w1"><span class="en">'+esc(v.en)+'</span></div><div class="zh">'+esc(v.zh)+'</div><div class="ops"><button class="mini b" data-say2="'+esc(v.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec2="1">跟读录音</button></div></div>'}).join('');
+  }
+  return h;
+}
+function bindWrong(){
+  var body=$('scroller');
+  Array.prototype.forEach.call(body.querySelectorAll('[data-wt]'),function(b){b.onclick=function(){state.wrongTab=b.getAttribute('data-wt');render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-say2]'),function(b){b.onclick=function(){speak(b.getAttribute('data-say2'))}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rec2]'),function(b){b.onclick=function(){if(!recGuard())return;toast('开始录音（原型演示）')}});
+}
+function renderMidterm(){
+  var h='';
+  h+='<div class="card" style="padding:14px"><div class="between"><div><div style="font-size:15px;font-weight:600">七年级上册 · 期中</div><div class="muted" style="margin-top:3px">第 12 周 / 共 20 周 · 还剩 2 周复习</div></div><div style="text-align:right"><div style="font-size:22px;font-weight:600;color:var(--blue)">68%</div><div class="muted" style="margin-top:-2px">阶段正确率</div></div></div><div class="weekchips"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div><div class="muted" style="margin-top:7px">已完成 6 / 10 个单元，正在学 Unit 6 A Day in the Life</div></div>';
+
+  h+='<div class="verdict"><div class="vh">一句话结论</div><div class="vrow"><div class="vk">优势</div><div class="vv">单词认读、表格类阅读稳（正确率 85% 以上），能按时间线找信息。</div></div><div class="vrow"><div class="vk">短板</div><div class="vv">凡是"要自己写对形式"的题就掉分：名词复数、三单、does 后还原，三项合计丢掉约一半年中分值。</div></div><div class="vrow"><div class="vk">判断</div><div class="vv">不是不会，是没形成检查习惯。这两周只练"写完回头看三处"，比刷整套卷更有效。</div></div></div>';
+
+  h+='<div style="font-size:13.5px;font-weight:600;margin:16px 0 4px">各单元掌握度</div>';
+  var units=[['Starter 1 Hello!','问候语、字母A–H',92],['Starter 2 Keep Tidy!','物品、字母I–R',88],['Starter 3 Welcome!','颜色、课堂指令',84],['Unit 1 You and Me','be动词、自我介绍',76],['Unit 2 We\x27re Family!','家庭成员、名词复数',71],['Unit 3 My School','There be 句型',64],['Unit 4 Favourite Subject','喜好表达',58],['Unit 5 Fun Clubs','can 表能力',61]];
+  units.forEach(function(u){
+    var col=u[2]>=80?'var(--green)':u[2]>=65?'#C99A2E':'var(--red)';
+    h+='<div class="mrow"><div class="mn">'+esc(u[0])+'<small>'+esc(u[1])+'</small></div><div class="mb"><i style="width:'+u[2]+'%;background:'+col+'"></i></div><div class="mv">'+u[2]+'%</div></div>';
+  });
+  h+='<div class="note">低于 65% 的单元（Unit 3、Unit 4、Unit 5）期中会重点涉及，建议优先回看。</div>';
+
+  h+='<div style="font-size:13.5px;font-weight:600;margin:18px 0 4px">分项能力</div>';
+  var abil=[['单词拼写',74,'three quarters 类复数常漏 s'],['短语运用',66,'固定搭配记不牢，make full use of 写不全'],['语法形式',52,'三单、does 后还原、疑问句结构'],['语篇阅读',82,'定位准，推断题偶尔过度联想'],['听力理解',70,'数字与时间信息易漏']];
+  abil.forEach(function(a){
+    var col=a[1]>=80?'var(--green)':a[1]>=65?'#C99A2E':'var(--red)';
+    h+='<div class="mrow"><div class="mn">'+a[0]+'<small>'+esc(a[2])+'</small></div><div class="mb"><i style="width:'+a[1]+'%;background:'+col+'"></i></div><div class="mv">'+a[1]+'%</div></div>';
+  });
+
+  h+='<div style="font-size:13.5px;font-weight:600;margin:18px 0 4px">期中目标</div>';
+  h+='<div class="card" style="padding:13px"><div class="tgt"><div class="tl"><span>当前 68%</span><span>目标 80%</span></div><div class="tb"><i style="width:68%"></i><u style="left:80%"></u></div></div><div class="muted" style="margin-top:8px">按三门弱项各提 15 个百分点估算，期中可到 78–82%。达成关键不在新题量，在于把错过的题真正改对。</div></div>';
+
+  h+='<div style="font-size:13.5px;font-weight:600;margin:18px 0 4px">这两周怎么练</div>';
+  var plan=[['本周','每天 10 分钟：名词复数 + 三单专项各 5 题','写完只检查三处：数量词后有没有 s、主语是不是一个人、有没有 does'],['本周','重做 Unit 3–5 的错题（共 23 条）','错题本里按单元筛，做对两次才算过'],['下周','两篇课文跟读 + 语篇填空各 1 篇','跟读时注意句末升降调，填空先看上下文再选词'],['下周','完整做一次期中模拟（限时 60 分钟）','按考试节奏，做完不马上看答案，先自己查一遍']];
+  plan.forEach(function(p){h+='<div class="plan"><div class="pd">'+p[0]+'</div><div class="pc"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></div></div>'});
+
+  h+='<div class="enc" style="margin-top:16px"><div class="eh">这两周的重心</div><div class="eb">先补语法形式，再练阅读速度。语法是"会了就能拿分"，阅读是"练了才稳"，顺序反了效率低。</div></div>';
+  h+='<div class="note">报告数据来自日常练习与错项本，每周更新一次。</div>';
+  return h;
+}
+function bindMidterm(){}
+function renderReport(){
+  var ks=Object.keys(S.stats).filter(function(k){return S.stats[k].t>0});
+  var tot=0,cor=0;ks.forEach(function(k){tot+=S.stats[k].t;cor+=S.stats[k].c});
+  var h='<div class="midcard" id="openMid"><div class="mt">学期中报告</div><div class="ms">七上 · 第 12 周 · 期中前还有 2 周</div><div class="mg">查看进度、薄弱项和考前计划 →</div></div>';
+  h+='<div class="kpi"><div><b>'+(tot?Math.round(cor/tot*100)+'%':'—')+'</b><span>总正确率</span></div><div><b>'+ks.filter(function(k){return S.stats[k].c/S.stats[k].t<0.7}).length+'</b><span>薄弱项</span></div><div><b>'+S.wrong.length+'</b><span>错题数</span></div></div>';
+  if(!ks.length){h+='<div class="empty">完成一次练习后<br>这里会显示各知识点掌握情况</div>';return h}
+  h+='<div style="font-size:13.5px;font-weight:600;margin:4px 0 10px">各知识点掌握度</div>';
+  ks.sort(function(a,b){return S.stats[a].c/S.stats[a].t-S.stats[b].c/S.stats[b].t});
+  ks.forEach(function(k){
+    var s=S.stats[k],r=Math.round(s.c/s.t*100),col=r>=80?'var(--green)':r>=60?'#C99A2E':'var(--red)';
+    h+='<div class="weakrow"><div class="wh"><div class="wn">'+KP[k].name+'</div><div class="wp">'+s.c+'/'+s.t+'　'+r+'%</div></div><div class="bar"><i style="width:'+r+'%;background:'+col+'"></i></div>'+(r<70?'<div class="wm">'+esc(KP[k].m)+'</div><div class="wa"><button class="mini b" data-sp3="'+k+'">加练这类题</button></div>':'')+'</div>';
+  });
+  h+='<div class="note">低于 70% 判定为薄弱项，会自动推送方法并开放加练入口。</div>';
+  return h;
+}
+function bindReport(){
+  var body=$('scroller');
+  if($('openMid'))$('openMid').onclick=function(){state.view='midterm';render()};
+  Array.prototype.forEach.call(body.querySelectorAll('[data-sp3]'),function(b){b.onclick=function(){
+    var k=b.getAttribute('data-sp3'),list=[];
+    Object.keys(CT).forEach(function(u){allQuiz(u).forEach(function(q){if(q.kp===k)list.push(q)})});
+    if(!list.length){toast('该专项暂无题目');return}
+    state.view='practice';state.pracTab='special';
+    Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.remove('on')});
+    state.quiz=list;state.quizTitle='专项 · '+KP[k].name;state.qi=0;state.qa={};render();
+  }});
+}
+</script>
+<script>
+Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var n=b.getAttribute('data-nav');
+    state.view=n;state.unit=null;state.quiz=null;
+    if(n==='practice'){state.pracUnit=null;state.pracLesson=null}
+    render();
+  };
+});
+render();
+</script>
+</body>
+</html>
