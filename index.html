@@ -140,6 +140,18 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 .lbody .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .q .fb{font-size:11.5px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--green-soft);color:var(--green);line-height:1.65}
 .q .fb.bad{background:var(--red-soft);color:var(--red)}
+.q .fbx{margin-top:9px;border-radius:9px;padding:10px 11px;font-size:11.5px;line-height:1.7;border:1px solid}
+.q .fbx.ok{background:#EAF7EF;border-color:#BEE3CB;color:#1F6B45}
+.q .fbx.wrong{background:#FDF3E2;border-color:#F0DCBE;color:#7A5217}
+.q .fbx .fh{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.q .fbx .fh .kp{font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.75)}
+.q .fbx .fl{display:flex;gap:8px;margin-top:4px}
+.q .fbx .fl b{flex:0 0 52px;opacity:.72;font-weight:600}
+.q .fbx .fl span{flex:1}
+.q .fbx .fstep{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(0,0,0,.12)}
+.q .fbx .fsh{font-weight:600;margin-bottom:3px;opacity:.85}
+.q .fbx ol{margin:0;padding-left:17px}
+.q .fbx li{margin-top:2px}
 .pic{font-size:10.5px;color:var(--blue);background:var(--blue-soft);border-radius:5px;padding:1px 6px;margin-right:6px}
 
 .kpi{display:flex;gap:9px;margin-bottom:14px}
@@ -1314,7 +1326,69 @@ var KP={
  modal:{name:'情态动词 can',m:"can 后永远跟动词原形，不随主语变形（不加 s）；否定 can't，疑问把 can 提前，答语用 can / can't。"},
  ordinal:{name:'序数词与日期',m:'第几用序数词：first/second/third 特殊，fifth/eighth/ninth/twelfth 变形，整十变 ie 加 th；具体某天用 on，只到月份用 in。'}
 };
+var STEPS={
+ article:['看空格后面那个词的第一个读音','读音以元音开头（/a/ /e/ /i/ /o/ /u/ 等）用 an','其余用 a；h 不发音的 hour、u 读 /juː/ 的 university 属于例外'],
+ demon:['看指的是近处还是远处','再看是单数还是复数','this 近单、these 近复、that 远单、those 远复；答语用 it / they'],
+ prep:['先找两个物体的位置关系','判断是"里面 / 上面 / 前面 / 对面 / 挨着"','选对应介词，后面补 the + 名词'],
+ there:['找到 there be 后面紧跟的那个名词','名词是单数或不可数用 is','是复数用 are；疑问句把 be 提前，答语仍用 there'],
+ plural:['先看前面有没有 three / some / many 这类词','有就说明要变复数','按规则变形：加 -s / 加 -es / 变 y 为 i 加 es / 不规则词单独记'],
+ third:['先找主语','主语是 he / she / it 或一个人，动词加 -s 或 -es','主语是 I / you / we / they 或两个人以上，动词用原形'],
+ does:['句子里有没有 does / doesn\'t','有，后面动词一定回到原形','原来动词上的 -s 已经交给 does 了，不能再留'],
+ question:['先看原句有没有 be 动词','有 be 就把 be 提到主语前','没有 be 就借 do / does；画线的是动作时用 do 代替'],
+ qword:['先看答语给的是什么信息','时间用 when / what time，方式用 how，原因用 why，多久用 how long','再检查疑问句语序对不对'],
+ time:['看清题目问的是时间点、时长还是频率','时间点用 at，某一天用 on，月份或年份用 in','问多久用 how long，答案用 for + 一段时间'],
+ reading:['先读题干，圈出人名、时间、地点这些关键词','带着关键词回原文定位到那一两句','答案必须在原文找到依据，不能凭印象猜'],
+ dialogue:['先判断这个空要填问句还是答句','看下一句的答语，倒推上一句该问什么','填完通读一遍，检查前后逻辑是否一致'],
+ vocab:['先看中文意思，确定词性（名词 / 动词 / 形容词）','按词性排除明显不合适的选项','把选定词的拼写读一遍，排除形近词干扰'],
+ phrase:['先看中文意思','回忆固定搭配的完整形式','注意动词形式（三单、过去式）和介词搭配对不对'],
+ poss:['先找"谁的"这个意思','单数名词加 \'s，以 s 结尾的复数只加撇号','两个人共有只在最后一个人后面加 \'s'],
+ conj:['看前后两句是什么关系','并列递进用 and，转折用 but，原因用 because','because 回答 why，不能和 so 同时出现'],
+ modal:['看到 can 就先想"后面跟原形"','can 本身不随主语变形，不加 s','否定用 can\'t，疑问把 can 提到句首'],
+ ordinal:['判断要表达的是"第几"还是"几个"','"第几"用序数词：first / second / third 特殊','注意 fifth / eighth / ninth / twelfth 的拼写；具体某天用 on'],
+ be:['先找主语','I 用 am，he / she / it 和单数用 is，you / we / they 和复数用 are','疑问把 be 提前，否定在 be 后加 not，答语末尾不缩写'],
+ grammar:['先判断这道题考的是哪个语法点','回忆这个语法点的判断依据','把选项逐一代入句子，读一遍看是否通顺']
+};
+function stepsOf(kp){return STEPS[kp]||STEPS.grammar}
 
+var EXTRA_GRAMMAR={
+ '7a-u1':[{t:'人称代词主格：谁在做动作',d:'人称代词主格表示“动作的发出者”，一律放在动词前面。七个词必须一次记全：I（我）、you（你/你们）、he（他）、she（她）、it（它）、we（我们）、they（他们/她们/它们）。两个最容易错的地方：英语的 you 不分“你”和“你们”，都写 you；they 不分性别，三种“他们/她们/它们”都是 they。',points:['I am a student. 我是学生。','He is my brother. 他是我哥哥。','They are my friends. 他们是我的朋友。','主格放在动词前：I like music，不能写 Me like music。'],e:'I am Li Hua. / You are my friend. / She is Anna. / They are in Class One.',wrong:['✗ Me am a student. → ✓ I am a student.','✗ Him is my brother. → ✓ He is my brother.','✗ He and I am friends. → ✓ He and I are friends.（两个人是复数）']}],
+ '7a-u2':[{t:'物主代词：形容词性 vs 名词性',d:'物主代词表示“谁的”，分两类，这是零基础最容易混的地方。形容词性物主代词后面必须跟名词（my book）；名词性物主代词单独用，后面什么也不跟（mine = my book）。判断只看一件事：空格后面有没有名词。',points:['后面有名词用形容词性：my、your、his、her、its、our、their','后面没有名词用名词性：mine、yours、his、hers、its、ours、theirs','一句话区分：This is my book. = This book is mine.','注意 his 和 its 两种形式拼写一样，靠位置区分'],e:'This is my pen. That one is hers. / Their classroom is big. Ours is small.',wrong:['✗ This is mine pen. → ✓ This is my pen.（后面有 pen）','✗ That pen is her. → ✓ That pen is hers.（后面没名词）','✗ This is my. → ✓ This is mine.']}],
+ '7a-u3':[{t:'there be 的就近原则',d:'there be 表示“某地存在某物”，核心是“存在”，不是“拥有”——拥有用 have / has。be 用 is 还是 are，看紧跟在 be 后面的那个名词，这叫就近原则，不能看整句话里所有名词。',points:['There is a pen and two books on the desk.（紧跟 a pen，单数用 is）','There are two books and a pen on the desk.（紧跟 two books，复数用 are）','不可数名词当单数：There is some milk in the fridge.','不能混用：There have a book. 是错的'],e:'—Is there a library in your school? —Yes, there is.',wrong:['✗ There have many trees in the park. → ✓ There are','✗ There is two apples on the table. → ✓ are','✗ There are a book on the desk. → ✓ is']}],
+ '7a-u6':[{t:'一般现在时的标志词与频度副词位置',d:'一般现在时表示经常发生的事、现在的状态或客观事实。看到 always、usually、often、sometimes、every day 这些标志词，就用一般现在时。频度副词的位置有两条规则：放在实义动词前，放在 be 动词、助动词、情态动词后。',points:['频率从高到低：always（100%）> usually（80%）> often（60%）> sometimes（30%）> seldom（10%）> never（0%）','实义动词前：She always gets up early.','be 动词后：He is often late.','情态动词后：I can never understand this.','never 和 seldom 本身已含否定，不能再加 not'],e:'My father usually reads newspapers after dinner. / He is never late for school.',wrong:['✗ I get up usually at seven. → ✓ I usually get up at seven.','✗ He always is busy. → ✓ He is always busy.','✗ He doesn\'t never watch TV.（双重否定）→ ✓ He never watches TV.']}]
+};
+var EXTRA_QUIZ={
+ '7a-s1':[
+  {type:'句子',kp:'be',q:'I ______ a student.（我是一名学生）',o:['am','is','are'],a:0,why:'主语 I 只能配 am。口诀：我用 am，你用 are，is 连着他她它。',steps:['先找主语：I（我）','套口诀：我用 am','填 am，再读一遍：I am a student.']},
+  {type:'句子',kp:'be',q:'She is my English teacher. 改为否定句。',o:['She is not my English teacher.','She not is my English teacher.'],a:0,why:'be 动词的否定，直接在 is 后面加 not，也可以缩写成 isn’t。',steps:['找到 be 动词：is','在 is 后加 not：is not（= isn’t）','其余部分照抄，句号不变']},
+  {type:'单词',kp:'be',q:'He is my brother. 中的 He 是什么词？',o:['人称代词主格','物主代词','名词'],a:0,why:'He 是“他”，在句中作主语、放在动词 is 前面，属于人称代词主格。',steps:['看位置：在动词 is 前面 → 作主语','作主语的人称代词叫主格：I / you / he / she / it / we / they']}
+ ],
+ '7a-u2':[
+  {type:'单词',kp:'poss',q:'This is ______ (I) pen.（这是我的钢笔）',o:['my','mine','I'],a:0,why:'空格后面有名词 pen，要用形容词性物主代词 my；mine 后面不能再跟名词。',steps:['先看空格后面：有名词 pen','有名词 → 用形容词性：my / your / his / her / its / our / their','填 my，读一遍：This is my pen.']},
+  {type:'单词',kp:'poss',q:'That one is ______ (she).（那支是她的）',o:['hers','her','she'],a:0,why:'空格后面没有名词，要用名词性物主代词 hers，等于 her pen。',steps:['看空格后面：没有名词','没有名词 → 用名词性：mine / yours / his / hers / its / ours / theirs','填 hers，意思是 her pen']},
+  {type:'单词',kp:'poss',q:'This is ______ (Tom) bike.（这是汤姆的自行车）',o:["Tom's",'Tom',"Toms'"],a:0,why:'表示“某人的”，单数名词后加 ’s：Tom’s bike。',steps:['判断是不是“谁的” → 是，用所有格','Tom 是单数人名 → 加 ’s','写成 Tom’s bike']},
+  {type:'单词',kp:'poss',q:'Those are ______ (the students) desks.（那些是学生们的课桌）',o:["the students'",'the student\'s','students'],a:0,why:'students 是以 s 结尾的复数名词，所有格只加一个撇号：the students’ desks。',steps:['先判断：students 是复数且以 s 结尾','规则：复数以 s 结尾只加 ’，不再加 s','写成 the students’ desks']}
+ ],
+ '7a-u3':[
+  {type:'单词',kp:'there',q:'There ______ a pen and two books on the desk.',o:['is','are'],a:0,why:'there be 用 is 还是 are 看紧跟其后的名词。这里紧跟 a pen（单数），所以用 is，这叫就近原则。',steps:['找到 be 后面第一个名词：a pen','a pen 是单数 → 用 is','后面虽然有 two books，但不影响，因为离 be 远']},
+  {type:'单词',kp:'there',q:'There ______ some milk in the fridge.',o:['is','are'],a:0,why:'milk 是不可数名词，不可数在 there be 里当单数处理，用 is。',steps:['看 be 后面的名词：milk','milk 不可数，不能加 s','不可数用 is：There is some milk.']},
+  {type:'句子',kp:'there',q:'改错：There have many trees in the park.',o:['There are many trees in the park.','原句正确，不用改'],a:0,why:'there be 表示“存在”，have 表示“拥有”，两者不能混用。表示“公园里有许多树”只能用 There are。',steps:['句意是“某地有某物” → 用 there be','trees 是复数 → be 用 are','改成 There are many trees in the park.']}
+ ],
+ '7a-u5':[
+  {type:'单词',kp:'modal',q:'A bird ______ fly, but a fish ______.',o:['can; can\'t','can; can','can\'t; can'],a:0,why:'鸟会飞、鱼不会飞。can 表“会”，否定是 can’t；can 后面永远跟动词原形 fly。',steps:['第一空：鸟会飞 → can','第二空：but 表示转折 → 鱼不会 → can’t','两空后面的动词都用原形 fly']},
+  {type:'句子',kp:'modal',q:'—______ you play the guitar? —Yes, I ______.',o:['Can; can','Do; do','Are; am'],a:0,why:'问能力用 Can you…?；回答也用 can，不能用 do 或 am。',steps:['问“会不会” → 把 can 提前','答语：Yes, I can. / No, I can’t.','注意 can 后动词 play 保持原形']},
+  {type:'句子',kp:'qword',q:'My bag is on the desk. 对划线部分提问。',o:['Where is your bag?','What is your bag?'],a:0,why:'划线部分是 on the desk（地点），问地点用 where；原句有 be 动词 is，提问时把 is 提前，my 换成 your。',steps:['看划线部分：on the desk 是地点 → 用 Where','原句有 be 动词 is → 把 is 提到主语前','my 改为 your：Where is your bag?']},
+  {type:'句子',kp:'qword',q:'I get up at six o’clock. 对划线部分提问。',o:['What time do you get up?','Where do you get up?'],a:0,why:'划线部分是 at six o’clock（时间点），问几点用 what time；句中没有 be，要借 do。',steps:['看划线部分：时间点 → What time','原句没有 be → 借助动词 do','I 改成 you，动词 get up 用原形']}
+ ],
+ '7a-u6':[
+  {type:'单词',kp:'third',q:'My father usually ______ (read) newspapers after dinner.',o:['reads','read','reading'],a:0,why:'主语 My father 是一个人，属于第三人称单数；usually 是一般现在时标志词，所以动词加 s：reads。',steps:['找标志词 usually → 一般现在时','找主语 My father → 第三人称单数','动词 read 加 s → reads']},
+  {type:'单词',kp:'does',q:'She ______ (not like) apples.',o:['doesn\'t like','doesn\'t likes','don\'t like'],a:0,why:'主语 She 是第三人称单数，否定借 doesn’t；doesn’t 后面的动词必须还原成 like，不能写 likes。',steps:['主语 She → 用 doesn’t，不用 don’t','doesn’t 后面动词用原形 → like','完整句：She doesn’t like apples.']},
+  {type:'句子',kp:'phrase',q:'She is happy. 把 always 放到正确位置。',o:['She is always happy.','She always is happy.'],a:0,why:'always 是频度副词。规则：放在实义动词前，放在 be 动词后。这里 is 是 be 动词，所以 always 放在 is 后面。',steps:['先找动词：is 是 be 动词','be 动词后 → always 放在 is 后面','写成 She is always happy.']}
+ ],
+ '7a-u7':[
+  {type:'单词',kp:'plural',q:'There are some ______ (tomato) and ______ (bread) on the table.',o:['tomatoes; bread','tomatos; breads','tomato; bread'],a:0,why:'some 后面可数名词用复数：tomato 以 o 结尾加 es → tomatoes；bread 是不可数名词，永远不加 s。',steps:['some 后面 → 可数用复数','tomato → tomatoes（加 es）','bread 不可数 → 保持 bread']},
+  {type:'单词',kp:'phrase',q:'I need two ______ (piece) of ______ (advice).',o:['pieces; advice','piece; advices','pieces; advices'],a:0,why:'two 后面 piece 用复数 pieces；advice 是不可数名词，不能加 s，用 a piece of advice 计量。',steps:['two 后面 → piece 变复数 pieces','advice 不可数 → 不加 s','短语：two pieces of advice']}
+ ]
+};
 var state={view:'book',grade:'7上',unit:null,tab:'课文',openDetail:{},openQ:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
 var playing={id:null,timer:null,pos:0,dur:0};
 var LSN={};
@@ -1360,33 +1434,63 @@ function pickVoice(){
   for(var p=0;p<tries.length;p++){for(var i=0;i<VOICES.length;i++){var v=VOICES[i];if(tries[p].test(v.lang||'')||tries[p].test(v.name||''))return v}}
   return null;
 }
-function speak(t,onEnd,onFail){
-  if(!('speechSynthesis' in window)){toast('当前浏览器不支持朗读');return false}
-  var txt=String(t||'').replace(/\s+/g,' ').trim();
-  if(!txt)return false;
-  try{window.speechSynthesis.cancel()}catch(e){}
+var TTS_SOURCES=[
+  function(t){return 'https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(t)+'&spd=3&source=web'},
+  function(t){return 'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(t)+'&type=2'}
+];
+var curAudio=null;
+function stopAudio(){
+  if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){};try{curAudio.src=''}catch(e){};curAudio=null}
+}
+function sysSpeak(txt,onEnd,onFail){
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return false;
+  var syn=window.speechSynthesis,done=false;
+  try{if(syn.speaking||syn.pending)syn.cancel()}catch(e){}
+  try{syn.resume()}catch(e){}
   var u=new SpeechSynthesisUtterance(txt);
   var v=pickVoice();
   u.lang=v?(v.lang||'en-US'):'en-US';
   if(v)u.voice=v;
   u.rate=.82;u.pitch=1;u.volume=1;
-  var started=false,done=false;
+  var started=false;
   u.onstart=function(){started=true};
   u.onend=function(){if(done)return;done=true;if(onEnd)onEnd()};
   u.onerror=function(e){
     if(done)return;done=true;
     var err=e&&e.error;
     if(err==='interrupted'||err==='canceled'){if(onEnd)onEnd();return}
-    if(!voiceWarned){voiceWarned=true;toast('设备缺少英文语音包，请在系统设置里添加英语语音')}
     if(onFail)onFail();else if(onEnd)onEnd();
   };
-  try{window.speechSynthesis.speak(u)}catch(e){return false}
+  try{syn.speak(u)}catch(e){return false}
   setTimeout(function(){
-    if(!started&&!done&&!voiceWarned&&!(window.speechSynthesis.speaking||window.speechSynthesis.pending)){
-      voiceWarned=true;
-      toast('设备缺少英文语音包，请在系统设置里添加英语语音');
+    if(!done&&!started){try{syn.cancel();syn.resume()}catch(e){}}
+  },1400);
+  return true;
+}
+function speak(t,onEnd,onFail){
+  var txt=String(t||'').replace(/\s+/g,' ').trim();
+  if(!txt)return false;
+  stopAudio();
+  var idx=0,done=false,guard=null;
+  function finishOk(){if(done)return;done=true;if(guard)clearTimeout(guard);curAudio=null;if(onEnd)onEnd()}
+  function next(){
+    if(done)return;
+    if(idx<TTS_SOURCES.length){
+      var url=TTS_SOURCES[idx++](txt),a=new Audio();
+      a.preload='auto';curAudio=a;
+      var settled=false;
+      guard=setTimeout(function(){if(!settled){try{a.pause()}catch(e){};next()}},3000);
+      a.onended=function(){if(settled)return;settled=true;finishOk()};
+      a.onerror=function(){if(settled)return;settled=true;if(guard)clearTimeout(guard);next()};
+      try{a.src=url;a.load();var p=a.play();if(p&&p.catch)p.catch(a.onerror)}catch(e){if(!settled){settled=true;next()}}
+      return;
     }
-  },1500);
+    done=true;if(guard)clearTimeout(guard);
+    if(sysSpeak(txt,onEnd,onFail))return;
+    if(!voiceWarned){voiceWarned=true;toast('当前设备无法播放英文发音，请检查网络或系统语音包')}
+    if(onFail)onFail();else if(onEnd)onEnd();
+  }
+  next();
   return true;
 }
 function isAcc(isP,en){var a=isP?S.phrases:S.words;return !!(a&&a.some(function(v){return v.en===en}))}
@@ -1473,13 +1577,40 @@ function markText(txt,unitId){
   return s;
 }
 function unitMeta(id){for(var g in BOOKS){for(var i=0;i<BOOKS[g].units.length;i++){if(BOOKS[g].units[i].id===id)return{g:g,u:BOOKS[g].units[i]}}}return null}
+function extraQuiz(uid,lid){
+  var c=CT[uid]||{},ls=c.lessons||[];
+  if(!ls.length||ls[ls.length-1].id!==lid)return [];
+  return EXTRA_QUIZ[uid]||[];
+}
+function packQ(uid,lid,q){return{unit:uid,lesson:lid,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why,steps:q.steps}}
 function allQuiz(unitId){
   var c=CT[unitId];if(!c||!c.lessons)return[];
-  var out=[];c.lessons.forEach(function(l){l.quiz.forEach(function(q){out.push({unit:unitId,lesson:l.id,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why})})});return out;
+  var out=[];c.lessons.forEach(function(l){
+    l.quiz.concat(extraQuiz(unitId,l.id)).forEach(function(q){out.push(packQ(unitId,l.id,q))});
+  });return out;
 }
-function quizOfLesson(unitId,lid){var c=CT[unitId];if(!c)return[];var l=(c.lessons||[]).filter(function(x){return x.id===lid})[0];if(!l)return[];return l.quiz.map(function(q){return{unit:unitId,lesson:lid,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why}})}
+function quizOfLesson(unitId,lid){var c=CT[unitId];if(!c)return[];var l=(c.lessons||[]).filter(function(x){return x.id===lid})[0];if(!l)return[];return l.quiz.concat(extraQuiz(unitId,l.id)).map(function(q){return packQ(unitId,l.id,q)})}
 
-function render(){renderInner();updateTip()}
+var _lastCtx=null;
+function navContext(){return [state.view,state.unit,state.tab,state.quiz?'quiz':'',state.wrongTab||'',state.pracTab||'',state.showRules?'rules':''].join('|')}
+function render(){
+  var sc=$('scroller'),prev=sc?sc.scrollTop:0;
+  var ctx=navContext(),same=(ctx===_lastCtx);
+  renderInner();
+  if(sc&&same)sc.scrollTop=prev;
+  _lastCtx=ctx;
+  updateTip();scrollAfterRender();
+}
+function scrollAfterRender(){
+  var body=$('scroller');if(!body)return;
+  if(state.quiz){
+    var q=body.querySelector('.q');
+    if(q){
+      var d=q.getBoundingClientRect().top-body.getBoundingClientRect().top;
+      body.scrollTop=Math.max(0,body.scrollTop+d-8);
+    }
+  }
+}
 var TIPS={
  sent:'点任意一句即可朗读，正在读的句子会高亮；黄色标记单词，淡红标记短语。',
  word:'点「朗读」听标准发音；点「跟读」自己录一遍，录完点「播放」对比。',
@@ -1549,8 +1680,9 @@ function renderInner(){
     body.innerHTML=renderPractice();body.scrollTop=0;bindPractice();return;
   }
   if(state.view==='wrong'){
+    var keepTop=body.scrollTop,tabChanged=(state._wtab!==state.wrongTab);
     hd.innerHTML='<h1>错项本</h1><span class="tag" id="ruleBtn" style="cursor:pointer;color:var(--blue)">归集规则 ›</span>';
-    body.innerHTML=renderWrong();body.scrollTop=0;bindWrong();
+    body.innerHTML=renderWrong();body.scrollTop=tabChanged?0:keepTop;state._wtab=state.wrongTab;bindWrong();
     var rb=$('ruleBtn');if(rb)rb.onclick=function(){state.showRules=!state.showRules;render()};
     return}
   if(state.view==='report'){hd.innerHTML='<h1>学情</h1><span class="tag">掌握度与薄弱项</span>';body.innerHTML=renderReport();body.scrollTop=0;bindReport();return}
@@ -1596,7 +1728,7 @@ function renderUnit(u){
       '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">朗读</button><button class="mini" data-rec="1" data-reckey="'+rk+'">跟读</button>'+(REC[rk]?'<button class="mini" data-playrec="'+rk+'">播放</button>':'')+'<button class="mini g'+(acc?' done':'')+'" data-acc="1|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">'+(acc?'✓ 已在积累本':'加入积累本')+'</button></div></div>'
     }).join(''):'<div class="empty">本单元短语待导入</div>';
   } else if(state.tab==='语法'){
-    var gs=c.grammar||[];
+    var gs=(c.grammar||[]).concat(EXTRA_GRAMMAR[u.id]||[]);
     h+=gs.length?gs.map(function(g){
       var s='<div class="gc"><div class="gt">'+esc(g.t)+'</div><div class="gd">'+esc(g.d)+'</div>';
       if(g.points&&g.points.length){
@@ -1679,6 +1811,7 @@ var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/><
 function stopSeq(){
   if(seq){seq.stopped=true;if(seq.timer){clearInterval(seq.timer);seq.timer=null}}
   try{window.speechSynthesis.cancel()}catch(e){}
+  stopAudio();
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
   seq=null;
 }
@@ -1867,8 +2000,17 @@ function renderQuiz(){
   }).join('');
   if(sel!==undefined){
     var ok=sel===q.a;
-    var head=ok?'答对了。':('答错了。你选了 '+String.fromCharCode(65+sel)+'，正确答案是 '+String.fromCharCode(65+q.a)+'。');
-    h+='<div class="fb'+(ok?'':' bad')+'">'+head+esc(q.why)+'</div><button class="mini b" data-next="1" style="width:100%;padding:10px;margin-top:9px">'+(state.qi===qs.length-1?'查看结果':'下一题')+'</button>';
+    var rightTxt=String.fromCharCode(65+q.a)+'. '+q.o[q.a];
+    var mineTxt=String.fromCharCode(65+sel)+'. '+q.o[sel];
+    var steps=(q.steps&&q.steps.length)?q.steps:stepsOf(q.kp);
+    h+='<div class="fbx'+(ok?' ok':' wrong')+'">'+
+        '<div class="fh">'+(ok?'✓ 答对了':'✗ 答错了')+'<span class="kp">'+esc(KP[q.kp]?KP[q.kp].name:q.kp)+'</span></div>'+
+        '<div class="fl"><b>正确答案</b><span>'+esc(rightTxt)+'</span></div>'+
+        (ok?'':'<div class="fl"><b>你选的</b><span>'+esc(mineTxt)+'</span></div>')+
+        '<div class="fl"><b>为什么</b><span>'+esc(q.why||'')+'</span></div>'+
+        '<div class="fstep"><div class="fsh">这类题怎么做</div><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>'+
+      '</div>'+
+      '<button class="mini b" data-next="1" style="width:100%;padding:10px;margin-top:9px">'+(state.qi===qs.length-1?'查看结果':'下一题')+'</button>';
   }
   h+='</div>';
   return h;
