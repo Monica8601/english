@@ -1570,7 +1570,7 @@ function renderUnit(u){
       LSN[u.id+'_'+i]=l;
       var open=state.openDetail[u.id+'_'+i];
       var zhHide=state.openDetail[u.id+'_'+i+'_zh'];
-      h+='<div class="audioitem" id="ai'+i+'"><div class="top"><div class="lb"><i>'+('0'+(i+1)).slice(-2)+'</i>'+esc(l.lb)+'</div><button class="dbtn'+(open?' on':'')+'" data-det="'+i+'">详情</button></div>'+
+      h+='<div class="audioitem" id="ai'+i+'"><div class="top"><div class="lb"><i>'+('0'+(i+1)).slice(-2)+'</i>'+esc(l.lb)+'</div><button class="dbtn'+(open?' on':'')+'" data-det="'+i+'">'+(open?'收起':'详情')+'</button></div>'+
         '<div class="pl"><div class="pbtn" data-play="'+i+'" data-dur="'+l.dur+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="tm" id="tm'+i+'">0:00 / '+fmt(l.dur)+'</div><div class="track" data-track="'+i+'"><div class="fill" id="fl'+i+'"></div><div class="knob" id="kb'+i+'"></div></div><div class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg></div></div>';
       if(open){
         h+='<div class="detail'+(zhHide?' hidezh':'')+'"><div class="legend"><span><i class="lw"></i>单词</span><span><i class="lp"></i>短语</span><span class="tgl" data-zh="'+i+'">'+(zhHide?'显示翻译':'隐藏翻译')+'</span></div>';
