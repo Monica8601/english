@@ -28,6 +28,13 @@ nav{height:58px;flex:0 0 58px;background:#fff;border-top:1px solid var(--line);d
 nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#9AA4B2;cursor:pointer;padding-bottom:2px}
 nav button.on{color:var(--blue)}
 nav button svg{width:21px;height:21px}
+nav button{position:relative}
+nav button[data-badge]::after{content:attr(data-badge);position:absolute;top:3px;left:50%;margin-left:7px;min-width:15px;height:15px;line-height:15px;padding:0 4px;border-radius:999px;background:#E5484D;color:#fff;font-size:9.5px;font-weight:600;text-align:center;box-shadow:0 1px 3px rgba(229,72,77,.35)}
+.mini.done{color:#1F8A4C;background:#E8F6EC;border-color:#BFE6CB}
+.mini.rec{color:#C0392B;background:#FDECE9;border-color:#F3C6C0}
+.mini.tap{transform:scale(.96)}
+.sent.rd{background:#FFF6D8;border-radius:7px}
+.sent.rd .se{color:#8A5A0B}
 
 .grades{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
 .grades::-webkit-scrollbar{display:none}
@@ -196,13 +203,13 @@ var GRADES=['7上','7下','8上','8下','9上','9下'];
 var BOOKS={
  '7上':{name:'七年级上册',units:[
   {id:'7a-s1',title:'Starter Unit 1  Hello!',zh:'你好',sum:'问候与自我介绍：Hello / Hi / Good morning 等交际用语，认识字母 Aa–Hh，学会用 What\x27s your name? 询问姓名。'},
-  {id:'7a-s2',title:'Starter Unit 2  Keep Tidy!',zh:'保持整洁',sum:'教室与个人物品：学习 pen / ruler / schoolbag 等词汇，掌握 What\x27s this in English? 及应答，认识字母 Ii–Rr。'},
-  {id:'7a-s3',title:'Starter Unit 3  Welcome!',zh:'欢迎',sum:'颜色与简单指令：学习 red / blue / yellow 等颜色词，掌握 stand up / sit down 等课堂指令，认识字母 Ss–Zz。'},
+  {id:'7a-s2',title:'Starter Unit 2  Keep Tidy!',zh:'保持整洁',sum:'个人物品与书包：学习 bottle / eraser / key / cap 等词，掌握 What do you have? 的问答和 a/an 的选择，认识字母 Ii–Rr。'},
+  {id:'7a-s3',title:'Starter Unit 3  Welcome!',zh:'欢迎',sum:'院子里的动植物：学习 carrot / goose / rabbit 等词，掌握 this-these 与 that-those 的区别，认识字母 Ss–Zz。'},
   {id:'7a-u1',title:'Unit 1  You and Me',zh:'你和我',sum:'自我介绍与家庭：be 动词的一般现在时，学会介绍姓名、年龄、来自哪里，掌握 my / your / his / her 的用法。'},
-  {id:'7a-u2',title:'Unit 2  We\x27re Family!',zh:'我们一家人',sum:'家庭成员与关系：学习 family / parents / cousin 等词汇，掌握名词复数和 This is... 介绍家人的句型。'},
-  {id:'7a-u3',title:'Unit 3  My School',zh:'我的学校',sum:'校园场所与设施：学习 classroom / library / playground，掌握 There be 句型描述学校。'},
-  {id:'7a-u4',title:'Unit 4  My Favourite Subject',zh:'我最喜欢的科目',sum:'学科与课程安排：学习 subject / English / maths，掌握 What\x27s your favourite subject? 及原因表达 because...'},
-  {id:'7a-u5',title:'Unit 5  Fun Clubs',zh:'趣味社团',sum:'社团活动与兴趣：学习 club / join / sing / draw，掌握 Can you...? 询问能力及情态动词 can 的用法。'},
+  {id:'7a-u2',title:'Unit 2  We\x27re Family!',zh:'我们一家人',sum:'家庭成员与日常：学习 family / cousin / grandparent 等词，掌握一般现在时三单、do/does 疑问句和名词所有格。'},
+  {id:'7a-u3',title:'Unit 3  My School',zh:'我的学校',sum:'校园场所与设施：学习 dining hall / gym / library 等词，掌握 There be 句型和方位介词短语。'},
+  {id:'7a-u4',title:'Unit 4  My Favourite Subject',zh:'我最喜欢的科目',sum:'学科与喜好：学习 subject / biology / geography 等词，掌握 and/but/because 连词和 Why…Because… 问答。'},
+  {id:'7a-u5',title:'Unit 5  Fun Clubs',zh:'趣味社团',sum:'社团活动与能力：学习 club / join / ability 等词，掌握情态动词 can 的肯定、否定与疑问句式。'},
   {id:'7a-u6',title:'Unit 6  A Day in the Life',zh:'一天的生活',sum:'日常作息与时间表达：一般现在时第三人称单数，掌握 What time / When 问时间、how long 问时长，学会描述一天的安排。'},
   {id:'7a-u7',title:'Unit 7  Happy Birthday!',zh:'生日快乐',sum:'生日与日期：学习月份、序数词和生日祝福语，掌握 When is your birthday? 及日期的读法写法。'}
  ]},
@@ -539,6 +546,26 @@ var CT={
    {en:'take a shower',ph:'',zh:'洗澡',ex:'My mother takes a shower.',forms:['takes a shower']},
    {en:'have breakfast',ph:'',zh:'吃早饭',ex:'have breakfast at 7:00',forms:['has breakfast','having breakfast']},
    {en:'on duty',ph:'',zh:'值日',ex:'Who is on duty today?'},
+   {en:"o'clock",ph:'/əˈklɒk/',zh:'……点钟',ex:"at seven o'clock"},
+   {en:'half',ph:'/hɑːf/',zh:'一半；半',ex:'half past seven'},
+   {en:'shower',ph:'/ˈʃaʊə(r)/',zh:'淋浴；洗澡',ex:'take a shower'},
+   {en:'dress',ph:'/dres/',zh:'穿衣；连衣裙',ex:'get dressed'},
+   {en:'breakfast',ph:'/ˈbrekfəst/',zh:'早餐',ex:'have breakfast at seven'},
+   {en:'lunch',ph:'/lʌntʃ/',zh:'午餐',ex:'have lunch at school'},
+   {en:'dinner',ph:'/ˈdɪnə(r)/',zh:'正餐；晚餐',ex:'have dinner at six'},
+   {en:'before',ph:'/bɪˈfɔː(r)/',zh:'在……以前',ex:'before breakfast'},
+   {en:'begin',ph:'/bɪˈɡɪn/',zh:'开始',ex:'Our class begins at eight.',forms:['begins','beginning','began']},
+   {en:'early',ph:'/ˈɜːli/',zh:'早的；早地',ex:'He gets up early.'},
+   {en:'ask',ph:'/ɑːsk/',zh:'询问；请求',ex:'ask a question'},
+   {en:'film',ph:'/fɪlm/',zh:'电影',ex:'watch a film'},
+   {en:'lesson',ph:'/ˈlesn/',zh:'课；一节课',ex:'have four lessons in the morning'},
+   {en:'ice',ph:'/aɪs/',zh:'冰',ex:'ice cream'},
+   {en:'homework',ph:'/ˈhəʊmwɜːk/',zh:'作业',ex:'do homework'},
+   {en:'exercise',ph:'/ˈeksəsaɪz/',zh:'锻炼；练习',ex:'do morning exercises'},
+   {en:'rest',ph:'/rest/',zh:'休息',ex:'take a rest'},
+   {en:'busy',ph:'/ˈbɪzi/',zh:'忙碌的',ex:'I am busy in the morning.'},
+   {en:'life',ph:'/laɪf/',zh:'生活；生命',ex:'a day in the life'},
+   {en:'time',ph:'/taɪm/',zh:'时间；次',ex:'What time is it?'},
    {en:'make full use of',ph:'',zh:'充分利用',ex:'make full use of time',forms:['makes full use of','making full use of']}
   ],
   phrases:[
@@ -552,10 +579,12 @@ var CT={
    {en:'go to work',zh:'上班',ex:'go to work at 7:30'}
   ],
   grammar:[
-   {t:'一般现在时 · 第三人称单数',d:'主语是 he / she / it 或一个人（Bob、My mother）时，动词加 -s / -es。',e:'Bob gets up. / My mother takes a shower.'},
-   {t:'does 后面动词用原形',d:'句中出现 does / doesn\x27t，后面动词一律还原成原形。',e:"doesn't have / What does Lisa have?"},
-   {t:'疑问句三条路',d:'有 be 提 be；没有 be 借 do / does；对画线动作提问用 do 代替。',e:'When are you busy? / What does he usually do?'},
-   {t:'名词复数',d:'three / some 后用复数；以 s/x/ch/sh 结尾加 -es；tooth→teeth。',e:'three quarters / some brushes / teeth'}
+   {t:'一般现在时 · 第三人称单数',d:'一般现在时表示经常发生的动作。主语是 he / she / it 或一个人（Bob、My mother）时，动词要加 -s 或 -es，这是英语里最基础也最容易漏的一条。判断方法只有两步：先找主语，再看主语是不是"一个人或一个东西"。',points:['一般加 -s：get→gets，take→takes，play→plays','以 s/x/ch/sh/o 结尾加 -es：brush→brushes，go→goes，watch→watches','特殊：have→has，do→does','辅音字母 + y：study→studies，fly→flies','主语是 I / you / we / they 或两个人以上时，动词用原形'],e:'Bob gets up at seven. / My mother takes a shower in the morning. / My parents get up early.',wrong:['✗ My mother take a shower. → ✓ takes','✗ He brush his teeth. → ✓ brushes','✗ Bob and Tom gets up at seven. → ✓ get（两个人用原形）']},
+   {t:'does 后面动词必须还原',d:'一般现在时的疑问句和否定句要借助 does（第三人称单数）或 do。最关键的一条：does 一旦出现，后面的动词必须回到原形，原来的 -s 要"交给" does。',points:['肯定：He has breakfast at seven.','否定：He doesn\'t have breakfast at seven.（has → have）','疑问：Does he have breakfast at seven? —Yes, he does.','does 后面出现 has / goes / takes 一律算错'],e:"—Does Lisa have a new bike? —Yes, she does. / He doesn't have lunch at school.",wrong:["✗ He doesn't has breakfast. → ✓ have","✗ Does Lisa has a bike? → ✓ Does Lisa have a bike?","✗ She doesn't goes to school. → ✓ go"]},
+   {t:'对画线部分提问：三条路',d:'句型转换的核心是判断原句有没有 be 动词。有 be 就把 be 提到主语前；没有 be 就借 do / does；如果画线的是动作本身，用 do 代替那个动作。',points:['有 be 提 be：I am busy. → Are you busy? / When are you busy?','无 be 借 does：He has lunch at 12. → When does he have lunch?','画线是动作，用 do 代替：He plays chess after school. → What does he do after school?'],e:'When are you busy? / What does he usually do after dinner?',wrong:['✗ When do you are busy? → ✓ When are you busy?','✗ What does he usually? → ✓ What does he usually do?','✗ What time does he has lunch? → ✓ have']},
+   {t:'时间表达与 how long',d:'整点用 o\'clock；半点用 half past + 小时；一刻钟用 a quarter past / to。问"多久"用 how long，回答用 for + 时间段，或用结束时间减开始时间算出来。',points:["at seven o'clock 在七点整","half past seven 七点半；a quarter past seven 七点一刻","How long does he swim? —For an hour.","计算：10:30 − 9:30 = 60 minutes"],e:'He swims from 9:30 to 10:30, so he swims for an hour.',wrong:['✗ at seven oclock → ✓ at seven o\'clock（要有撇号）','✗ How long does he swims? → ✓ swim','✗ half past seven o\'clock → ✓ 二选一，不能叠加']},
+   {t:'频度副词的位置',d:'always / usually / often / sometimes / never 表示动作发生的频率。它们的位置规律是：放在实义动词前，放在 be 动词后。',points:['I usually get up at seven.（在实义动词 get 前）','He is always busy.（在 be 动词 is 后）','提问频率用 How often'],e:'My father usually goes to work at 7:30. / He is never late.',wrong:['✗ I get up usually at seven. → ✓ I usually get up at seven.','✗ He always is busy. → ✓ He is always busy.']},
+   {t:'名词复数与量词搭配',d:'three、some、many 后面必须用可数名词复数；表示"四分之三"时 quarter 也要用复数。',points:['three quarters 四分之三（不是 three quarter）','some brushes 一些刷子（sh 结尾加 es）','tooth→teeth，foot→feet'],e:'About three quarters of the students walk to school. / I need some brushes.',wrong:['✗ three quarter → ✓ three quarters','✗ some brushs → ✓ some brushes','✗ two tooths → ✓ two teeth']}
   ],
   lessons:[
    {id:'l1',lb:'Unit 6  Section A, 1b',dur:104,name:'Section A 1b–2d · 作息问答',
@@ -605,7 +634,629 @@ var CT={
     ]}
   ],
   passage:{title:"Mike's Saturday",text:'Mike gets up at 7:00 a.m. He has breakfast from 7:20 to 7:40. He plays tennis at the gym from 8:00 to 9:00. He swims from 9:30 to 10:30. He has lunch at home at 12:10. In the afternoon he takes a rest and has fun in the park. He does his homework from 7:00 to 8:00 in the evening.'}
+ },
+'7a-s2':{
+  words:[
+   {en:'bottle',ph:'/ˈbɒtl/',zh:'瓶子',ex:'I have a bottle.'},
+   {en:'eraser',ph:'/ɪˈreɪzə(r)/',zh:'橡皮',ex:'I have an eraser.'},
+   {en:'key',ph:'/kiː/',zh:'钥匙；关键',ex:'I have three keys.'},
+   {en:'thing',ph:'/θɪŋ/',zh:'东西；事情',ex:'Where do you put your things?'},
+   {en:'tidy',ph:'/ˈtaɪdi/',zh:'整洁的',ex:'Keep your room tidy.'},
+   {en:'schoolbag',ph:'/ˈskuːlbæɡ/',zh:'书包',ex:'What do you have in your schoolbag?'},
+   {en:'cap',ph:'/kæp/',zh:'帽子（有帽舌的）',ex:"I can't find my new cap."},
+   {en:'ruler',ph:'/ˈruːlə(r)/',zh:'尺子',ex:'I have a ruler.'},
+   {en:'pencil',ph:'/ˈpensl/',zh:'铅笔',ex:'I have two pencils.'},
+   {en:'colour',ph:'/ˈkʌlə(r)/',zh:'颜色',ex:'What colour is it?'},
+   {en:'trousers',ph:'/ˈtraʊzəz/',zh:'裤子（复数）',ex:'a pair of trousers'},
+   {en:'bicycle',ph:'/ˈbaɪsɪkl/',zh:'自行车',ex:'My bicycle is new.'},
+   {en:'shoe',ph:'/ʃuː/',zh:'鞋',ex:'a pair of shoes'},
+   {en:'sock',ph:'/sɒk/',zh:'短袜',ex:'A pair of socks is under the bed.'},
+   {en:'glasses',ph:'/ˈɡlɑːsɪz/',zh:'眼镜（复数）',ex:'Where are my glasses?'},
+   {en:'bed',ph:'/bed/',zh:'床',ex:'under the bed'},
+   {en:'desk',ph:'/desk/',zh:'书桌',ex:'on the desk'},
+   {en:'chair',ph:'/tʃeə(r)/',zh:'椅子',ex:'The chair is next to the desk.'},
+   {en:'box',ph:'/bɒks/',zh:'箱子；盒子',ex:'Some books are in the box.'},
+   {en:'pair',ph:'/peə(r)/',zh:'一双；一对',ex:'a pair of socks'},
+   {en:'find',ph:'/faɪnd/',zh:'找到',ex:"I can't find my cap."},
+   {en:'put',ph:'/pʊt/',zh:'放',ex:'Where do you put your things?'},
+   {en:'need',ph:'/niːd/',zh:'需要',ex:'You need to keep your room tidy.'},
+   {en:'welcome',ph:'/ˈwelkəm/',zh:'欢迎；受欢迎的',ex:"You're welcome."},
+   {en:'room',ph:'/ruːm/',zh:'房间',ex:'my room'}
+  ],
+  phrases:[
+   {en:"You're welcome.",zh:'不用谢。',ex:'—Thank you. —You\'re welcome.'},
+   {en:'a pair of',zh:'一双；一对',ex:'a pair of socks 一双袜子'},
+   {en:'in English',zh:'用英语',ex:"What's this in English?"},
+   {en:'on the desk',zh:'在书桌上',ex:'A schoolbag is on the desk.'},
+   {en:'under the bed',zh:'在床下',ex:'A pair of socks is under the bed.'},
+   {en:'in the box',zh:'在盒子里',ex:'Some books are in the box.'},
+   {en:'keep your room tidy',zh:'保持房间整洁',ex:'You need to keep your room tidy.'},
+   {en:'What colour is it?',zh:'它是什么颜色？',ex:'—What colour is it? —It\'s red.'}
+  ],
+  grammar:[
+   {t:'a 和 an 怎么选',d:'a 和 an 都表示"一个"，区别只看后面那个词的第一个读音，不看第一个字母：读音以元音音素开头的用 an，其余用 a。',points:['an eraser / an apple / an orange（元音开头）','a book / a ruler / a key（辅音开头）','an hour（h 不发音，读 /aʊ/，所以用 an）','a university（u 读 /juː/，不是元音，用 a）'],e:'an eraser　a ruler　an egg　a key',wrong:['✗ a eraser → ✓ an eraser','✗ an book → ✓ a book','✗ a hour → ✓ an hour']},
+   {t:'What do you have? / I have...',d:'问"你有什么"用 What do you have?，答语用 I have + 名词。have 是实义动词，所以疑问句必须借助 do，不能把 have 提前。',points:['问句：What do you have in your schoolbag?','答句：I have a bottle. / I have two pencils.','问第三个人：What does he have? 用 does，have 保持原形'],e:'—What do you have in your schoolbag? —I have a bottle and two keys.',wrong:['✗ What have you? → ✓ What do you have?','✗ What does he has? → ✓ What does he have?']},
+   {t:'this / these / that / those',d:'四个指示代词按"近远"和"单复"两个维度交叉：this 近处单数，these 近处复数，that 远处单数，those 远处复数。变成复数时，后面的名词和 be 动词都要跟着变。',points:['this pencil → these pencils','that box → those boxes','回答时 this/that 用 it，these/those 用 they'],e:'—What are these? —They are carrot plants.',wrong:['✗ What are this? → ✓ What are these?','✗ They are carrot. → ✓ They are carrots.','✗ Those is my books. → ✓ Those are my books.']},
+   {t:'in / on / under 的用法',d:'in 表示"在……里面"，on 表示"在……上面（接触表面）"，under 表示"在……下面"。这三个是介词，后面必须跟名词，不能单独使用。',points:['in the box 在盒子里','on the desk 在桌面上','under the bed 在床下'],e:'A schoolbag is on the desk. Some books are in the box. A pair of socks is under the bed.',wrong:['✗ The book is in the desk.（书在桌面上）→ ✓ on the desk','✗ It is under desk. → ✓ under the desk']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Starter Unit 2  Section A, 1a',dur:104,name:'Section A 1a–1b · 书包里有什么',
+    text:[
+     {en:'What do you have in your schoolbag?',zh:'你的书包里有什么？'},
+     {en:'I have a bottle.',zh:'我有一个水杯。'},
+     {en:'I have a cap. What do you have in your schoolbag?',zh:'我有一顶帽子。你的书包里有什么？'},
+     {en:'I have a ruler and two pencils.',zh:'我有一把尺子和两支铅笔。'},
+     {en:'I have an eraser and three keys.',zh:'我有一块橡皮和三把钥匙。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'article',q:'I have ______ eraser.（一块橡皮）',o:['a','an'],a:1,why:'eraser 读音以元音 /ɪ/ 开头，用 an。'},
+     {type:'单词',kp:'plural',q:'I have two ______.（两支铅笔）',o:['pencil','pencils'],a:1,why:'two 后面可数名词用复数 pencils。'},
+     {type:'句子',kp:'dialogue',q:'—What do you have in your schoolbag?　—______',o:['I have a bottle.','Yes, I do.'],a:0,why:'问"有什么"要回答具体物品，不能用 Yes/No 作答。'}
+    ]},
+   {id:'l2',lb:'Starter Unit 2  Pronunciation, 1',dur:96,name:'Pronunciation · 字母 Ii–Rr 与元音',
+    text:[
+     {en:'Ii  Jj  Kk  Ll  Mm  Nn  Oo  Pp  Qq  Rr',zh:'字母 I 到 R 的大小写。'},
+     {en:'A  E  I  O  U',zh:'五个元音字母。'},
+     {en:'a cap, an eraser, a key',zh:'注意 a 和 an 的选择由读音决定。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'article',q:'字母 Ii 后面紧跟的字母是 ______',o:['Jj','Hh'],a:0,why:'字母表顺序是 Hh, Ii, Jj。'},
+     {type:'单词',kp:'article',q:'五个元音字母是 A, E, I, O, ______',o:['U','Y'],a:0,why:'元音字母是 A E I O U 五个。'}
+    ]},
+   {id:'l3',lb:'Starter Unit 2  Section B, 1b',dur:142,name:'Section B 1b · 东西放在哪里',
+    text:[
+     {en:"Mum, I can't find my new cap.",zh:'妈妈，我找不到我的新帽子了。'},
+     {en:'Your new cap? What colour is it?',zh:'你的新帽子？它是什么颜色的？'},
+     {en:"It's red.",zh:'是红色的。'},
+     {en:'Is it in your schoolbag?',zh:'它在你的书包里吗？'},
+     {en:"No, it isn't.",zh:'不，不在。'},
+     {en:"Oh, here it is. It's under your desk. You need to keep your room tidy.",zh:'哦，在这里。在你的书桌下面。你需要保持房间整洁。'},
+     {en:'OK. Sorry, Mum.',zh:'好的。对不起，妈妈。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'dialogue',q:"I can't ______ my new cap.",o:['find','look'],a:0,why:'find 强调"找到"这个结果，look 只表示"看"的动作。'},
+     {type:'句子',kp:'be',q:'—Is it in your schoolbag?　—______',o:["No, it isn't.","No, it is."],a:0,why:'否定答语要用 No, it isn\'t.，不能说 No, it is。'},
+     {type:'短语',kp:'phrase',q:'You need to ______ your room tidy.',o:['keep','put'],a:0,why:'keep + 宾语 + 形容词，表示"保持……的状态"。'},
+     {type:'语篇填空',kp:'prep',q:'A pair of socks is (1)______ the bed.',o:['under','on'],a:0,why:'图中袜子在床下面，用 under。'}
+    ]}
+  ]
+ },
+'7a-s3':{
+  words:[
+   {en:'fun',ph:'/fʌn/',zh:'乐趣；有趣的',ex:'What is fun in a yard?'},
+   {en:'yard',ph:'/jɑːd/',zh:'院子',ex:'What is fun in a yard?'},
+   {en:'carrot',ph:'/ˈkærət/',zh:'胡萝卜',ex:'They are carrot plants.'},
+   {en:'tomato',ph:'/təˈmɑːtəʊ/',zh:'西红柿（复数 tomatoes）',ex:'some tomato plants'},
+   {en:'potato',ph:'/pəˈteɪtəʊ/',zh:'土豆（复数 potatoes）',ex:'two potatoes'},
+   {en:'goose',ph:'/ɡuːs/',zh:'鹅（复数 geese）',ex:'Two geese are near the fence.'},
+   {en:'chicken',ph:'/ˈtʃɪkɪn/',zh:'鸡；鸡肉',ex:'baby chickens 小鸡'},
+   {en:'duck',ph:'/dʌk/',zh:'鸭子',ex:'a yellow duck'},
+   {en:'rabbit',ph:'/ˈræbɪt/',zh:'兔子',ex:'Five rabbits are in the yard.'},
+   {en:'cat',ph:'/kæt/',zh:'猫',ex:"It's a cat."},
+   {en:'dog',ph:'/dɒɡ/',zh:'狗',ex:'My dog is big.'},
+   {en:'animal',ph:'/ˈænɪml/',zh:'动物',ex:'There are many animals here.'},
+   {en:'plant',ph:'/plɑːnt/',zh:'植物；种植',ex:'carrot plants'},
+   {en:'flower',ph:'/ˈflaʊə(r)/',zh:'花',ex:'red flowers'},
+   {en:'apple',ph:'/ˈæpl/',zh:'苹果',ex:'apple trees'},
+   {en:'tree',ph:'/triː/',zh:'树',ex:'an apple tree'},
+   {en:'these',ph:'/ðiːz/',zh:'这些',ex:'What are these?'},
+   {en:'those',ph:'/ðəʊz/',zh:'那些',ex:'What are those?'},
+   {en:'count',ph:'/kaʊnt/',zh:'数；计数',ex:'Count the animals.'},
+   {en:'another',ph:'/əˈnʌðə(r)/',zh:'另一个',ex:'Can you see another one?'},
+   {en:'else',ph:'/els/',zh:'其他的',ex:'What else is in the yard?'},
+   {en:'circle',ph:'/ˈsɜːkl/',zh:'圆圈；圈出',ex:'Circle the right answer.'},
+   {en:'big',ph:'/bɪɡ/',zh:'大的',ex:'a big tree'},
+   {en:'small',ph:'/smɔːl/',zh:'小的',ex:'a small rabbit'}
+  ],
+  phrases:[
+   {en:'look at',zh:'看……',ex:'Look at the picture.'},
+   {en:'how many',zh:'多少（后接可数名词复数）',ex:'How many rabbits are there?'},
+   {en:'what else',zh:'还有什么',ex:'What else is in the yard?'},
+   {en:'in the yard',zh:'在院子里',ex:'What is fun in a yard?'},
+   {en:'apple trees',zh:'苹果树',ex:'There are apple trees in the yard.'},
+   {en:'baby chickens',zh:'小鸡',ex:'The baby chickens are small.'},
+   {en:'carrot plants',zh:'胡萝卜苗',ex:'They are carrot plants.'}
+  ],
+  grammar:[
+   {t:'this / these / that / those 四个指示代词',d:'这四个词按"近远 × 单复"交叉：this 近处单数，these 近处复数，that 远处单数，those 远处复数。回答时 this/that 用 it 代替，these/those 用 they 代替，be 动词也要跟着变。',points:['近处：this book / these books','远处：that tree / those trees','回答：It is a cat. / They are apples.'],e:'—What is that? —It is a cat.　—What are those? —They are apples.',wrong:['✗ What are this? → ✓ What are these?','✗ They are apple. → ✓ They are apples.','✗ Those is my books. → ✓ Those are my books.']},
+   {t:'名词复数的四条基本规则',d:'可数名词表示"多个"时要变复数。四条规则覆盖初中绝大部分词，遇到新词先按这四条套一遍。',points:['一般加 -s：cat→cats，tree→trees','以 s/x/ch/sh 结尾加 -es：box→boxes，watch→watches','辅音字母 + y 结尾，变 y 为 i 再加 es：baby→babies','部分以 o 结尾加 -es：tomato→tomatoes，potato→potatoes'],e:'two cats / three boxes / two babies / some tomatoes',wrong:['✗ two babys → ✓ two babies','✗ some tomatos → ✓ some tomatoes','✗ three boxs → ✓ three boxes']},
+   {t:'How many + 可数名词复数',d:'问数量用 How many，后面必须跟可数名词的复数形式；不可数名词（water, milk, juice）用 How much。',points:['How many apples? 不能说 How many apple','How many rabbits are there? —There are two.','How much water? 水不可数，用 how much'],e:'—How many rabbits are there? —There are two.',wrong:['✗ How many apple? → ✓ How many apples?','✗ How many water? → ✓ How much water?']},
+   {t:'不规则复数与单复同形',d:'少数名词的复数形式不规则，必须单独记忆，考试常考。',points:['goose→geese 鹅','tooth→teeth 牙齿；foot→feet 脚','man→men，woman→women','sheep→sheep，fish→fish（单复同形）'],e:'two geese / three sheep / many teeth',wrong:['✗ two gooses → ✓ two geese','✗ three sheeps → ✓ three sheep']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Starter Unit 3  Section A, 1a',dur:112,name:'Section A 1a–1b · 院子里有什么',
+    text:[
+     {en:"What's that?",zh:'那是什么？'},
+     {en:"It's a cat.",zh:'是一只猫。'},
+     {en:'What are these?',zh:'这些是什么？'},
+     {en:"They're carrot plants.",zh:'它们是胡萝卜苗。'},
+     {en:'What else is in the yard?',zh:'院子里还有什么？'},
+     {en:'There are rabbits, ducks and baby chickens.',zh:'有兔子、鸭子和鸡崽。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'demon',q:"—What's that?　—______ a cat.",o:["It's","They're"],a:0,why:'问单数 that，答语用 It\'s。'},
+     {type:'单词',kp:'demon',q:'—What are these?　—______ carrot plants.',o:["It's","They're"],a:1,why:'问复数 these，答语用 They\'re。'},
+     {type:'句子',kp:'plural',q:'How many ______ are there?（兔子）',o:['rabbit','rabbits'],a:1,why:'How many 后面必须用可数名词复数。'}
+    ]},
+   {id:'l2',lb:'Starter Unit 3  Pronunciation, 1',dur:92,name:'Pronunciation · 字母 Ss–Zz',
+    text:[
+     {en:'Ss  Tt  Uu  Vv  Ww  Xx  Yy  Zz',zh:'字母 S 到 Z 的大小写。'},
+     {en:'A  E  I  O  U, and sometimes Y',zh:'五个元音字母，Y 有时也作元音。'},
+     {en:'cat, dog, rabbit, duck',zh:'读一读这些动物词。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'article',q:'字母表中最后一个字母是 ______',o:['Zz','Yy'],a:0,why:'26 个字母的最后一个是 Zz。'},
+     {type:'单词',kp:'phrase',q:'duck 的意思是 ______',o:['鸭子','兔子'],a:0,why:'duck 鸭子，rabbit 兔子。'}
+    ]},
+   {id:'l3',lb:'Starter Unit 3  Section B, 1b',dur:136,name:'Section B 1b · 数一数院子里的东西',
+    text:[
+     {en:"Welcome to my grandpa's yard!",zh:'欢迎来到我爷爷的院子！'},
+     {en:'There are many animals here.',zh:'这里有很多动物。'},
+     {en:'Two geese and some ducks are near the fence.',zh:'两只鹅和几只鸭子在栅栏旁边。'},
+     {en:'My grandpa has five rabbits and one dog.',zh:'我爷爷养了五只兔子和一条狗。'},
+     {en:'There are also tomato plants and apple trees.',zh:'还有西红柿苗和苹果树。'},
+     {en:'What else can you see?',zh:'你还能看到什么？'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'How many rabbits does the grandpa have?',o:['Three.','Five.'],a:1,why:'原文说 five rabbits。'},
+     {type:'语篇填空',kp:'plural',q:'Two ______ are near the fence.（鹅）',o:['geese','goose'],a:0,why:'goose 的复数是 geese，属于不规则变化。'},
+     {type:'单词',kp:'plural',q:'There are some ______ plants in the yard.（西红柿）',o:['tomato','tomatoes'],a:0,why:'这里 tomato 作定语修饰 plants，修饰语用单数，即 tomato plants。'}
+    ]}
+  ]
  }
+,
+'7a-u2':{
+  words:[
+   {en:'mean',ph:'/miːn/',zh:'意思是；打算',ex:'What does this word mean?'},
+   {en:'husband',ph:'/ˈhʌzbənd/',zh:'丈夫',ex:'My mother and her husband...'},
+   {en:'member',ph:'/ˈmembə(r)/',zh:'成员',ex:'He is a member of the ping-pong club.'},
+   {en:'grandparent',ph:'/ˈɡrænpeərənt/',zh:'祖父（母）；外祖父（母）',ex:'My grandparents live in the countryside.'},
+   {en:'grandchild',ph:'/ˈɡræntʃaɪld/',zh:'孙子；孙女（复数 grandchildren）',ex:'She has three grandchildren.'},
+   {en:'son',ph:'/sʌn/',zh:'儿子',ex:'Their son is a student.'},
+   {en:'mother',ph:'/ˈmʌðə(r)/',zh:'母亲',ex:'My mother likes music.'},
+   {en:'father',ph:'/ˈfɑːðə(r)/',zh:'父亲',ex:'His father has a fishing rod.'},
+   {en:'sister',ph:'/ˈsɪstə(r)/',zh:'姐；妹',ex:'My sister is very different.'},
+   {en:'brother',ph:'/ˈbrʌðə(r)/',zh:'哥；弟',ex:'My brother is tall.'},
+   {en:'cousin',ph:'/ˈkʌzn/',zh:'堂（表）兄弟姐妹',ex:'I have two cousins.'},
+   {en:'aunt',ph:'/ɑːnt/',zh:'姑母；姨母；舅母',ex:'My aunt is a nurse.'},
+   {en:'funny',ph:'/ˈfʌni/',zh:'有趣的；好笑的',ex:'He is really funny.'},
+   {en:'different',ph:'/ˈdɪfrənt/',zh:'不同的',ex:'My sister is very different.'},
+   {en:'handsome',ph:'/ˈhænsəm/',zh:'英俊的',ex:'My father is handsome.'},
+   {en:'violin',ph:'/ˈvaɪəlɪn/',zh:'小提琴',ex:'play the violin'},
+   {en:'chess',ph:'/tʃes/',zh:'国际象棋',ex:'play Chinese chess'},
+   {en:'activity',ph:'/ækˈtɪvəti/',zh:'活动',ex:'family activities'},
+   {en:'spend',ph:'/spend/',zh:'花费（时间、钱）',ex:'He spends a lot of time fishing.'},
+   {en:'parent',ph:'/ˈpeərənt/',zh:'父亲（或母亲）',ex:'my parents'},
+   {en:'really',ph:'/ˈriːəli/',zh:'非常；确实',ex:'He is really funny.'},
+   {en:'laugh',ph:'/lɑːf/',zh:'笑；笑声',ex:'He often makes us laugh.'},
+   {en:'hike',ph:'/haɪk/',zh:'徒步；远足',ex:'go hiking'},
+   {en:'together',ph:'/təˈɡeðə(r)/',zh:'一起',ex:'We have a lot of fun together.'},
+   {en:'bat',ph:'/bæt/',zh:'球棒；球拍',ex:'a ping-pong bat'},
+   {en:'knee',ph:'/niː/',zh:'膝盖',ex:'He hurt his knee.'}
+  ],
+  phrases:[
+   {en:'play ping-pong',zh:'打乒乓球',ex:'They play ping-pong every week.'},
+   {en:'every day',zh:'每天',ex:'I read English every day.'},
+   {en:'a lot of',zh:'许多（= lots of）',ex:'We have a lot of fun.'},
+   {en:'have fun',zh:'玩得开心',ex:'We have a lot of fun together.'},
+   {en:'go hiking',zh:'去徒步；去远足',ex:'We often go hiking on Sunday.'},
+   {en:'next to',zh:'紧挨着；在……旁边',ex:'The chair is next to the desk.'},
+   {en:'at night',zh:'在夜里',ex:'He reads at night.'},
+   {en:'in the middle',zh:'在中间',ex:'The table is in the middle.'},
+   {en:'Chinese chess',zh:'中国象棋',ex:'My grandpa plays Chinese chess.'},
+   {en:'play the violin',zh:'拉小提琴',ex:'She plays the violin well.'}
+  ],
+  grammar:[
+   {t:'一般现在时与第三人称单数',d:'一般现在时表示经常发生的动作或长期的状态。主语是 I / you / we / they 时动词用原形；主语是 he / she / it 或某一个人、某一件东西时，动词要加 -s 或 -es，这叫第三人称单数。',points:['一般加 -s：play→plays，like→likes，love→loves','特殊变化：have→has，do→does，go→goes','以 s/x/ch/sh 结尾加 -es：watch→watches，brush→brushes','辅音字母 + y：study→studies，fly→flies'],e:"Teng Fei and his grandpa play ping-pong every week. / Teng Fei's grandpa loves sport.",wrong:['✗ My father play basketball. → ✓ plays','✗ He have a fishing rod. → ✓ has','✗ She studys English. → ✓ studies']},
+   {t:'do / does 构成疑问句和否定句',d:'一般现在时的疑问句和否定句要借助助动词：主语是 I/you/we/they 用 do；主语是第三人称单数用 does。最关键的一条：does 一旦出现，后面的动词必须回到原形。',points:['Do you play the piano? —Yes, I do. / No, I don\'t.','Does your father spend a lot of time fishing? —Yes, he does.','否定：don\'t / doesn\'t + 动词原形','does 后面不能再用 has / goes / plays'],e:'—Does your father play any sport? —Yes, he does.',wrong:['✗ Does he plays football? → ✓ play','✗ He doesn\'t has a bike. → ✓ have','✗ Do she like music? → ✓ Does she like music?']},
+   {t:"名词所有格 's",d:'表示"谁的"，在名词后面加 \'s。单数名词直接加 \'s；以 s 结尾的复数名词只加撇号；表示两人共有时只在最后一个名字后加 \'s。',points:["Kate's cat 凯特的猫","Peter and Emma's classroom 两人共用的教室","my grandparents' caps 祖父母（复数）的帽子","the students' books 学生们的书"],e:"—Whose piano is this? —It's my mother's.",wrong:["✗ It's Li Xin. → ✓ It's Li Xin's.","✗ the students's books → ✓ the students' books"]},
+   {t:'Whose 提问所属',d:'Whose 意思是"谁的"，后面直接跟名词。问句语序是 Whose + 名词 + be 动词 + 主语？名词是单数用 is，复数用 are。',points:['Whose piano is this?','Whose caps are these?（复数用 are）','答语可以用名词所有格：They\'re my grandparents\'.'],e:"—Whose caps are these? —They're my grandparents'.",wrong:["✗ Whose caps is these? → ✓ are","✗ Whose is this piano?（语序不自然）→ ✓ Whose piano is this?"]}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 2  Section A, 1a',dur:118,name:'Section A 1a–1d · 我的家人',
+    text:[
+     {en:'How many people are there in your family?',zh:'你家有几口人？'},
+     {en:'There are five people in my family.',zh:'我家有五口人。'},
+     {en:'They are my grandparents, my parents and me.',zh:'他们是我的祖父母、我的父母和我。'},
+     {en:'Do you have any brothers or sisters?',zh:'你有兄弟姐妹吗？'},
+     {en:"No, I don't. But I have two cousins.",zh:'没有。但我有两个表兄弟。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'plural',q:'brother 的复数形式是 ______',o:['brothers','brother'],a:0,why:'普通可数名词变复数直接加 -s。'},
+     {type:'句子',kp:'does',q:'—Do you have any sisters?　—______',o:["No, I don't.","No, I haven't."],a:0,why:'实义动词 have 的否定疑问句用 do 提问，答语用 don\'t。'},
+     {type:'单词',kp:'phrase',q:"My ______ is my mother's mother.（外婆）",o:['grandmother','aunt'],a:0,why:'grandmother 祖母/外婆，aunt 是姑姨。'}
+    ]},
+   {id:'l2',lb:'Unit 2  Section A, 2b',dur:148,name:'Section A 2b–2e · 滕飞的家庭',
+    text:[
+     {en:'Teng Fei and his grandpa play ping-pong every week.',zh:'滕飞和爷爷每周都打乒乓球。'},
+     {en:'His father has a fishing rod.',zh:'他爸爸有一根钓鱼竿。'},
+     {en:'His mother loves sport, too.',zh:'他妈妈也热爱运动。'},
+     {en:"—Whose erhu is this? —It's Li Xin's erhu.",zh:'—这是谁的二胡？—是李欣的二胡。'},
+     {en:'—Does she play the erhu well? —Yes, she does.',zh:'—她二胡拉得好吗？—是的。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'third',q:'Teng Fei and his grandpa ______ ping-pong every week.',o:['play','plays'],a:0,why:'主语是两个人，属于复数主语，动词用原形。'},
+     {type:'单词',kp:'third',q:"Teng Fei's grandpa ______ sport.",o:['love','loves'],a:1,why:'grandpa 是一个人，第三人称单数，动词加 -s。'},
+     {type:'句子',kp:'does',q:'—Does she play the erhu well?　—______',o:['Yes, she does.','Yes, she is.'],a:0,why:'Does 提问要用 does 回答，不能用 is。'},
+     {type:'单词',kp:'poss',q:"—Whose erhu is this?　—It's ______.",o:['Li Xin','Li Xin\u0027s'],a:1,why:'表示"李欣的"要用名词所有格 Li Xin\'s。'}
+    ]},
+   {id:'l3',lb:'Unit 2  Section B, 1b',dur:132,name:'Section B 1b · 家人各不同',
+    text:[
+     {en:'My brother is tall, and he has short hair.',zh:'我哥哥很高，留着短发。'},
+     {en:'He is really funny, and he often makes us laugh.',zh:'他很有趣，经常逗我们笑。'},
+     {en:'My sister is very different.',zh:'我妹妹很不一样。'},
+     {en:'She is short and she has long brown hair.',zh:'她个子矮，留着棕色长发。'},
+     {en:'She really likes reading.',zh:'她真的很喜欢读书。'},
+     {en:'We are all different, but we have a lot of fun together.',zh:'我们各不相同，但在一起很开心。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'third',q:'He often ______ us laugh.',o:['make','makes'],a:1,why:'he 是第三人称单数，make→makes。'},
+     {type:'语篇填空',kp:'reading',q:'My sister is very (1)______. She is short.（与哥哥不同）',o:['different','funny'],a:0,why:'原文说 My sister is very different。'},
+     {type:'阅读理解',kp:'reading',q:'What do we know about the brother?',o:['He is tall and funny.','He is short and quiet.'],a:0,why:'原文说他 tall、really funny。'}
+    ]}
+  ]
+ },
+'7a-u3':{
+  words:[
+   {en:'hall',ph:'/hɔːl/',zh:'大厅；礼堂',ex:'the school hall'},
+   {en:'dining hall',ph:'/ˈdaɪnɪŋ hɔːl/',zh:'食堂',ex:"The dining hall is in front of the art building."},
+   {en:'building',ph:'/ˈbɪldɪŋ/',zh:'建筑物；楼房',ex:'the classroom building'},
+   {en:'gym',ph:'/dʒɪm/',zh:'体育馆',ex:'The gym is across from the library.'},
+   {en:'field',ph:'/fiːld/',zh:'场地；运动场',ex:'the sports field'},
+   {en:'office',ph:'/ˈɒfɪs/',zh:'办公室',ex:"Ms Gao's office"},
+   {en:'library',ph:'/ˈlaɪbrəri/',zh:'图书馆',ex:'The library is next to the gym.'},
+   {en:'blackboard',ph:'/ˈblækbɔːd/',zh:'黑板',ex:'two blackboards'},
+   {en:'whiteboard',ph:'/ˈwaɪtbɔːd/',zh:'白板',ex:'a smart whiteboard'},
+   {en:'locker',ph:'/ˈlɒkə(r)/',zh:'储物柜',ex:'Are there any lockers?'},
+   {en:'drawer',ph:'/drɔː(r)/',zh:'抽屉',ex:'in the drawer'},
+   {en:'corner',ph:'/ˈkɔːnə(r)/',zh:'角落',ex:'in the corner of the classroom'},
+   {en:'bookcase',ph:'/ˈbʊkkeɪs/',zh:'书架',ex:'a new bookcase'},
+   {en:'screen',ph:'/skriːn/',zh:'屏幕',ex:'on the screen'},
+   {en:'notice',ph:'/ˈnəʊtɪs/',zh:'通知；注意到',ex:'put up notices'},
+   {en:'map',ph:'/mæp/',zh:'地图',ex:'a map of China'},
+   {en:'clock',ph:'/klɒk/',zh:'钟',ex:'a clock on the wall'},
+   {en:'window',ph:'/ˈwɪndəʊ/',zh:'窗户',ex:'next to the window'},
+   {en:'computer',ph:'/kəmˈpjuːtə(r)/',zh:'电脑',ex:'a computer on the desk'},
+   {en:'large',ph:'/lɑːdʒ/',zh:'大的',ex:'a large sports field'},
+   {en:'special',ph:'/ˈspeʃl/',zh:'特别的',ex:'a special classroom'},
+   {en:'smart',ph:'/smɑːt/',zh:'智能的；聪明的',ex:'a smart whiteboard'},
+   {en:'important',ph:'/ɪmˈpɔːtnt/',zh:'重要的',ex:'important notices'},
+   {en:'between',ph:'/bɪˈtwiːn/',zh:'在……之间',ex:'between the library and the gym'},
+   {en:'behind',ph:'/bɪˈhaɪnd/',zh:'在……后面',ex:'behind the sports field'}
+  ],
+  phrases:[
+   {en:'dining hall',zh:'食堂',ex:"The dining hall is in front of the art building."},
+   {en:'in front of',zh:'在……前面',ex:'It is in front of the blackboard.'},
+   {en:'across from',zh:'在……对面',ex:'The gym is across from the library.'},
+   {en:'next to',zh:'紧挨着；在……旁边',ex:'The library is next to the gym.'},
+   {en:'at the back of',zh:'在……后面（内部）',ex:'at the back of the classroom'},
+   {en:'sports field',zh:'运动场',ex:'a large sports field'},
+   {en:'put up',zh:'张贴；搭建',ex:'put up notices'},
+   {en:'at school',zh:'在学校',ex:'We have lunch at school.'}
+  ],
+  grammar:[
+   {t:'There be 句型：be 由后面的名词决定',d:'There be 表示"某处有某物"。be 用 is 还是 are，只看紧跟其后的名词：单数或不可数用 is，复数用 are。这一点和汉语习惯不同，是最高频的失分点。',points:['There is a library in my school.（单数用 is）','There are two blackboards in the classroom.（复数用 are）','否定：There isn\'t / There aren\'t','疑问：Is there...? —Yes, there is. / Are there any...? —Yes, there are.'],e:'—Is there a smart whiteboard in the classroom? —Yes, there is.',wrong:['✗ There are a library. → ✓ There is a library.','✗ There is two blackboards. → ✓ There are','✗ Is there any lockers? → ✓ Are there any lockers?']},
+   {t:'There be 与 have 的区别',d:'There be 强调"某处存在某物"，have 强调"某人拥有某物"。一句话里不能两个都用，这是初学最常见的错误。',points:['There is a book on the desk.（桌上有本书——存在）','I have a book.（我有一本书——拥有）','我的学校有一个图书馆 → My school has a library.'],e:'There is a map on the wall. I have a map, too.',wrong:['✗ There have a book on the desk. → ✓ There is','✗ My school has there a library. → ✓ My school has a library.']},
+   {t:'方位介词短语',d:'描述位置靠介词短语，结构是"介词 + the + 名词"。这几个短语必须整体记，不能拆开直译。',points:['in front of 在……前面（外部）','behind 在……后面','next to 紧挨着','between A and B 在 A 和 B 之间','across from 在……对面'],e:"—Where's the dining hall? —It's in front of the art building.",wrong:['✗ It is front of the building. → ✓ in front of','✗ between the library and gym → ✓ between the library and the gym']},
+   {t:'冠词 the 的特指用法',d:'第一次提到某人某物用 a/an，第二次提到（双方都知道指哪一个）就用 the。表示独一无二的事物也用 the。',points:['I have a map. The map is on the wall.','特指：the smart whiteboard in our classroom','固定搭配：at the back of, in the middle of'],e:'There is a clock on the wall. The clock is new.',wrong:['✗ I have a map. A map is on the wall.（第二次提到）→ ✓ The map','✗ at back of the classroom → ✓ at the back of']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 3  Section A, 1a',dur:126,name:'Section A 1a–1d · 校园场所',
+    text:[
+     {en:'What is your school like?',zh:'你的学校是什么样子的？'},
+     {en:'It is big and beautiful.',zh:'它又大又漂亮。'},
+     {en:"—Where's the dining hall? —It's in front of the art building.",zh:'—食堂在哪里？—在美术楼前面。'},
+     {en:'—Is there a gym in this school? —Yes, there is.',zh:'—这所学校有体育馆吗？—有。'},
+     {en:"—Where is it? —It's across from the library.",zh:'—它在哪里？—在图书馆对面。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'there',q:'There ______ a library in my school.',o:['is','are'],a:0,why:'a library 是单数，用 is。'},
+     {type:'单词',kp:'there',q:'There ______ two blackboards in the classroom.',o:['is','are'],a:1,why:'two blackboards 是复数，用 are。'},
+     {type:'句子',kp:'there',q:'—Is there a gym?　—______',o:['Yes, there is.','Yes, it is.'],a:0,why:'There be 句型的答语用 there，不能用 it。'},
+     {type:'短语',kp:'prep',q:'The dining hall is ______ front of the art building.',o:['in','on'],a:0,why:'固定搭配 in front of 在……前面。'}
+    ]},
+   {id:'l2',lb:'Unit 3  Section A, 2b',dur:154,name:'Section A 2b–2f · 我们的教室',
+    text:[
+     {en:"What's Peter's classroom like?",zh:'彼得的教室是什么样子的？'},
+     {en:"It's very big.",zh:'它很大。'},
+     {en:'There are 41 desks in his classroom.',zh:'他的教室里有 41 张课桌。'},
+     {en:'Is there a smart whiteboard in the classroom?',zh:'教室里有智能白板吗？'},
+     {en:"Yes, there is. It's in front of the blackboard.",zh:'有。它在黑板前面。'},
+     {en:'Are there any lockers in the classroom?',zh:'教室里有储物柜吗？'},
+     {en:"No, there aren't.",zh:'不，没有。'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:"How many desks are there in Peter's classroom?",o:['41.','14.'],a:0,why:'原文是 41 desks。'},
+     {type:'单词',kp:'there',q:'Are there ______ lockers in the classroom?',o:['any','some'],a:0,why:'疑问句中一般用 any，some 多用于肯定句。'},
+     {type:'句子',kp:'there',q:'—Are there any lockers?　—______',o:["No, there aren't.","No, they aren't."],a:0,why:'There be 的否定答语用 there。'},
+     {type:'短语',kp:'prep',q:'The smart whiteboard is ______ front of the blackboard.',o:['in','at'],a:0,why:'in front of 在……前面。'}
+    ]},
+   {id:'l3',lb:'Unit 3  Section B, 1b',dur:138,name:'Section B 1b · 介绍我的学校',
+    text:[
+     {en:'Welcome to our school!',zh:'欢迎来到我们学校！'},
+     {en:'There is a large sports field in the middle of the school.',zh:'学校中间有一个大运动场。'},
+     {en:'The library is next to the classroom building.',zh:'图书馆在教室楼旁边。'},
+     {en:'Our classroom is on the second floor.',zh:'我们的教室在二楼。'},
+     {en:'There are 41 desks and a smart whiteboard in it.',zh:'里面有 41 张课桌和一块智能白板。'},
+     {en:'We put up notices on the wall at the back of the classroom.',zh:'我们把通知贴在教室后面的墙上。'},
+     {en:'I love my school very much.',zh:'我很爱我的学校。'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'Where is the library?',o:['Next to the classroom building.','In front of the gate.'],a:0,why:'原文说 next to the classroom building。'},
+     {type:'短语',kp:'phrase',q:'We put (1)______ notices on the wall.（张贴）',o:['up','on'],a:0,why:'put up 是"张贴"的固定搭配。'},
+     {type:'单词',kp:'there',q:'There ______ a large sports field in the middle of the school.',o:['is','are'],a:0,why:'a large sports field 是单数，用 is。'}
+    ]}
+  ]
+ }
+,
+'7a-u4':{
+  words:[
+   {en:'subject',ph:'/ˈsʌbdʒɪkt/',zh:'科目；主题',ex:"What's your favourite subject?"},
+   {en:'biology',ph:'/baɪˈɒlədʒi/',zh:'生物；生物学',ex:'Biology helps us understand life.'},
+   {en:'geography',ph:'/dʒiˈɒɡrəfi/',zh:'地理',ex:'I also like geography.'},
+   {en:'history',ph:'/ˈhɪstri/',zh:'历史',ex:'History is full of stories.'},
+   {en:'maths',ph:'/mæθs/',zh:'数学',ex:'Maths is difficult but useful.'},
+   {en:'PE',ph:'/ˌpiː ˈiː/',zh:'体育（physical education）',ex:'My favourite subject is PE.'},
+   {en:'IT',ph:'/ˌaɪ ˈtiː/',zh:'信息技术',ex:'We have an IT class on Friday.'},
+   {en:'boring',ph:'/ˈbɔːrɪŋ/',zh:'无聊的；乏味的',ex:'History is not boring.'},
+   {en:'modern',ph:'/ˈmɒdn/',zh:'现代的',ex:'a modern school'},
+   {en:'amazing',ph:'/əˈmeɪzɪŋ/',zh:'令人惊奇的',ex:'The story is amazing.'},
+   {en:'raise',ph:'/reɪz/',zh:'举起；提高',ex:'We raise the flag on Monday.'},
+   {en:'flag',ph:'/flæɡ/',zh:'旗；旗帜',ex:'the national flag'},
+   {en:'delicious',ph:'/dɪˈlɪʃəs/',zh:'美味的',ex:'The cake is delicious.'},
+   {en:'useful',ph:'/ˈjuːsfl/',zh:'有用的',ex:'English is very useful.'},
+   {en:'exciting',ph:'/ɪkˈsaɪtɪŋ/',zh:'令人兴奋的',ex:'PE is exciting.'},
+   {en:'excellent',ph:'/ˈeksələnt/',zh:'优秀的；极好的',ex:'You are excellent at maths.'},
+   {en:'instrument',ph:'/ˈɪnstrəmənt/',zh:'乐器；工具',ex:'a musical instrument'},
+   {en:'singer',ph:'/ˈsɪŋə(r)/',zh:'歌手',ex:'I want to be a singer.'},
+   {en:'future',ph:'/ˈfjuːtʃə(r)/',zh:'未来',ex:'in the future'},
+   {en:'term',ph:'/tɜːm/',zh:'学期',ex:'this term'},
+   {en:'problem',ph:'/ˈprɒbləm/',zh:'问题；难题',ex:'work out the problem'},
+   {en:'magic',ph:'/ˈmædʒɪk/',zh:'魔法；魔术',ex:'a magic show'},
+   {en:'remember',ph:'/rɪˈmembə(r)/',zh:'记得',ex:'I remember his name.'},
+   {en:'reason',ph:'/ˈriːzn/',zh:'原因；理由',ex:'Tell me the reason.'},
+   {en:'difficult',ph:'/ˈdɪfɪkəlt/',zh:'困难的',ex:'Maths is difficult for me.'},
+   {en:'easy',ph:'/ˈiːzi/',zh:'容易的',ex:'Art is easy and fun.'}
+  ],
+  phrases:[
+   {en:'favourite subject',zh:'最喜欢的科目',ex:"My favourite subject is English."},
+   {en:'do exercises',zh:'做操',ex:'We do exercises every morning.'},
+   {en:'work out',zh:'算出；解决',ex:'work out a maths problem'},
+   {en:'listen to',zh:'听……',ex:'listen to music'},
+   {en:'be good at',zh:'擅长',ex:'He is good at drawing.'},
+   {en:'help sb with sth',zh:'帮助某人做某事',ex:'She helps me with my English.'},
+   {en:'in the future',zh:'在未来',ex:'I want to be a singer in the future.'},
+   {en:'how about',zh:'……怎么样',ex:'How about you?'}
+  ],
+  grammar:[
+   {t:'连词 and / but / because',d:'and 连接并列或递进的内容（"和、而且"）；but 表示转折（"但是"）；because 表示原因（"因为"），专门用来回答 why。',points:['I like English and Chinese.（并列）','Maths is difficult, but I like it.（转折）','I like PE because it is fun.（原因）'],e:'—Why do you like it? —Because it\'s exciting.',wrong:['✗ Because it is fun, so I like it. → ✓ Because it is fun, I like it.（because 和 so 不能同时用）','✗ I like it, and it is boring. → ✓ but']},
+   {t:'Why 与 Because 的问答配对',d:'Why 问原因，Because 答原因。Because 引导的从句可以单独作为回答，但不能和 so 连用。注意 Why 引导的特殊疑问句要借助 do/does。',points:['Why do you like art? —Because it\'s relaxing.','Why does he like history? —Because it\'s interesting.','Because 后面必须跟完整句子'],e:'—Why do you like PE? —Because it is exciting.',wrong:['✗ Why you like it? → ✓ Why do you like it?','✗ Because it is fun. So I like it. → ✓ Because it is fun, I like it.']},
+   {t:'like / love / enjoy 后面接什么',d:'表示长期的喜好用 like / love / enjoy。三个词都可以接名词，也可以接动词 -ing 形式；但 enjoy 后面不能接 to do。',points:['I like music. / I like listening to music.','She enjoys reading.','love 语气最强，like 最常用','enjoy 后只能接动名词'],e:'He loves playing the guitar.',wrong:['✗ She enjoys to read. → ✓ enjoys reading','✗ He like music. → ✓ likes']},
+   {t:'形容词描述科目：-ing 与 -ed 的区别',d:'描述事物"令人……的"用 -ing 形容词（interesting, boring, exciting）；描述人"感到……的"用 -ed 形容词（interested, bored, excited）。主语是科目、事物时用 -ing。',points:['English is interesting. 英语很有趣','I am interested in English. 我对英语感兴趣','The film is boring. / I am bored.'],e:'Maths is difficult but useful.',wrong:['✗ I am boring in class. → ✓ bored','✗ English is interested. → ✓ interesting']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 4  Section A, 1a',dur:120,name:'Section A 1a–1d · 今天有什么课',
+    text:[
+     {en:'What classes do you have today?',zh:'你今天有什么课？'},
+     {en:'I have English, maths and PE.',zh:'我有英语、数学和体育。'},
+     {en:"What's your favourite subject?",zh:'你最喜欢的科目是什么？'},
+     {en:'My favourite subject is PE.',zh:'我最喜欢的科目是体育。'},
+     {en:'Why do you like it?',zh:'你为什么喜欢它？'},
+     {en:"Because it's exciting and I can play with my friends.",zh:'因为它很刺激，而且我能和朋友一起玩。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'phrase',q:"—What's your favourite ______? —It's PE.",o:['subject','class'],a:0,why:'favourite subject 是"最喜欢的科目"的固定说法。'},
+     {type:'句子',kp:'qword',q:'—______ do you like PE? —Because it is fun.',o:['Why','What'],a:0,why:'答语 because 说明问的是原因，用 Why。'},
+     {type:'单词',kp:'conj',q:'I like PE ______ it is exciting.',o:['because','but'],a:0,why:'表示原因用 because。'}
+    ]},
+   {id:'l2',lb:'Unit 4  Section A, 2b',dur:146,name:'Section A 2b–2f · 采访同学的喜好',
+    text:[
+     {en:"—What's your favourite subject? —My favourite subject is English.",zh:'—你最喜欢的科目是什么？—我最喜欢的科目是英语。'},
+     {en:'Why do you like it?',zh:'你为什么喜欢它？'},
+     {en:"Because it's useful and the teacher is nice.",zh:'因为它有用，而且老师很好。'},
+     {en:'What other subjects do you like?',zh:'你还喜欢哪些科目？'},
+     {en:'I also like geography and history.',zh:'我还喜欢地理和历史。'}
+    ],
+    quiz:[
+     {type:'句子',kp:'conj',q:'—Why do you like it?　—______ it is useful.',o:['Because','So'],a:0,why:'回答 why 要用 because，不能用 so。'},
+     {type:'单词',kp:'qword',q:'What ______ subjects do you like?',o:['other','another'],a:0,why:'other 后面接复数名词；another 后接单数名词。'},
+     {type:'单词',kp:'phrase',q:'English is ______. It helps me read books.（有用的）',o:['useful','boring'],a:0,why:'useful 意思是有用的。'}
+    ]},
+   {id:'l3',lb:'Unit 4  Section B, 1b',dur:142,name:'Section B 1b · 学科的意义',
+    text:[
+     {en:'We learn many subjects at school.',zh:'我们在学校学很多科目。'},
+     {en:'Biology helps us understand life.',zh:'生物帮助我们理解生命。'},
+     {en:'Geography tells us about the world.',zh:'地理告诉我们关于世界的知识。'},
+     {en:'History is not boring. It is full of stories.',zh:'历史并不无聊，它充满了故事。'},
+     {en:'Maths is difficult, but it is very useful.',zh:'数学很难，但非常有用。'},
+     {en:'I want to be a singer in the future, so I study music hard.',zh:'我将来想当歌手，所以我努力学习音乐。'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'Why is history not boring?',o:['Because it is full of stories.','Because it is very easy.'],a:0,why:'原文说 It is full of stories。'},
+     {type:'单词',kp:'conj',q:'Maths is difficult, ______ it is very useful.',o:['but','and'],a:0,why:'前后意思是转折关系，用 but。'},
+     {type:'语篇填空',kp:'reading',q:'I want to be a (1)______ in the future.（歌手）',o:['singer','song'],a:0,why:'singer 是"歌手"，song 是"歌曲"。'}
+    ]}
+  ]
+ },
+'7a-u5':{
+  words:[
+   {en:'club',ph:'/klʌb/',zh:'俱乐部；社团',ex:'What club do you want to join?'},
+   {en:'join',ph:'/dʒɔɪn/',zh:'参加；加入',ex:'I want to join the music club.'},
+   {en:'choose',ph:'/tʃuːz/',zh:'选择；挑选',ex:'You can choose one club.'},
+   {en:'drama',ph:'/ˈdrɑːmə/',zh:'戏剧',ex:'the drama club'},
+   {en:'feeling',ph:'/ˈfiːlɪŋ/',zh:'感觉；情感',ex:'I have a good feeling about it.'},
+   {en:'news',ph:'/njuːz/',zh:'新闻；消息',ex:'good news'},
+   {en:'musical',ph:'/ˈmjuːzɪkl/',zh:'音乐的；有音乐天赋的',ex:'a musical instrument'},
+   {en:'exactly',ph:'/ɪɡˈzæktli/',zh:'正是如此；准确地',ex:'—You like music? —Exactly!'},
+   {en:'drum',ph:'/drʌm/',zh:'鼓',ex:'play the drums'},
+   {en:'ability',ph:'/əˈbɪləti/',zh:'能力；才能',ex:'He has the ability to draw well.'},
+   {en:'paint',ph:'/peɪnt/',zh:'画；颜料',ex:'She can paint very well.'},
+   {en:'climb',ph:'/klaɪm/',zh:'攀登；爬',ex:'Can you climb a tree?'},
+   {en:'nature',ph:'/ˈneɪtʃə(r)/',zh:'自然；自然界',ex:'I am interested in nature.'},
+   {en:'collect',ph:'/kəˈlekt/',zh:'收集',ex:'collect stamps'},
+   {en:'insect',ph:'/ˈɪnsekt/',zh:'昆虫',ex:'take photos of insects'},
+   {en:'discover',ph:'/dɪˈskʌvə(r)/',zh:'发现',ex:'We discovered a new bird.'},
+   {en:'wildlife',ph:'/ˈwaɪldlaɪf/',zh:'野生动物',ex:'the wildlife club'},
+   {en:'sing',ph:'/sɪŋ/',zh:'唱歌',ex:'Can you sing?'},
+   {en:'dance',ph:'/dɑːns/',zh:'跳舞；舞蹈',ex:"I can't dance."},
+   {en:'swim',ph:'/swɪm/',zh:'游泳',ex:'He can swim fast.'},
+   {en:'draw',ph:'/drɔː/',zh:'画画',ex:'She can draw animals.'},
+   {en:'cook',ph:'/kʊk/',zh:'烹饪；厨师',ex:'The cooking club teaches you to cook.'},
+   {en:'act',ph:'/ækt/',zh:'表演；行动',ex:'act out a story'},
+   {en:'more',ph:'/mɔː(r)/',zh:'更多（的）',ex:'more than twenty kinds'}
+  ],
+  phrases:[
+   {en:'join a club',zh:'加入社团',ex:'I want to join a club.'},
+   {en:'play Chinese chess',zh:'下中国象棋',ex:'You can play Chinese chess with your classmates.'},
+   {en:'musical instrument',zh:'乐器',ex:'Can you play a musical instrument?'},
+   {en:'act out',zh:'表演出来',ex:'We act out stories.'},
+   {en:'be interested in',zh:'对……感兴趣',ex:'I am interested in nature.'},
+   {en:'fall in love with',zh:'爱上……',ex:'I fell in love with the club.'},
+   {en:'take photos',zh:'拍照',ex:'take photos of insects'},
+   {en:'more than',zh:'多于；超过',ex:'more than twenty kinds'},
+   {en:'at home',zh:'在家',ex:'I often cook at home.'}
+  ],
+  grammar:[
+   {t:'情态动词 can 表能力',d:'can 表示"能、会"。它是情态动词，最大的特点是后面永远跟动词原形——不管主语是谁，can 都不加 -s，后面的动词也不加 -s 或 -ed。',points:['I can swim. / She can swim.（不是 cans，也不是 swims）','否定：cannot（一个词）或 can\'t + 动词原形','疑问：Can you...? —Yes, I can. / No, I can\'t.','过去能力用 could'],e:'—Can you play the guitar? —Yes, I can.',wrong:['✗ She cans dance. → ✓ She can dance.','✗ He can plays chess. → ✓ He can play chess.','✗ Can you to swim? → ✓ Can you swim?']},
+   {t:'Can 引导的问答',d:'问能力时把 can 提到句首，主语后跟动词原形；答语用 can / can\'t，主语要换成对应的人称代词。',points:['Can he cook? —Yes, he can.','Can they paint? —No, they can\'t.','Can your sister draw? —Yes, she can.（your sister → she）'],e:'—Can your sister draw? —Yes, she can.',wrong:['✗ Can he cooks? → ✓ Can he cook?','✗ Yes, he can do. → ✓ Yes, he can.']},
+   {t:'What club do you want to join?',d:'问"想加入什么社团"用 What club do you want to join?。want 后面接 to do，所以 to join 不能省。',points:['What club do you want to join?','I want to join the music club.','want to do sth 想要做某事'],e:'—What club do you want to join? —I want to join the chess club.',wrong:['✗ What club do you want join? → ✓ want to join','✗ I want join the club. → ✓ want to join']},
+   {t:'表达兴趣的三种句式',d:'be interested in + 名词/doing；like / love + doing；enjoy + doing。注意介词 in 后面接动名词，不要接动词原形。',points:['I am interested in music.','She likes singing.','He enjoys cooking.','interested 修饰人，interesting 修饰物'],e:'I am interested in wildlife and I like taking photos.',wrong:['✗ I am interested in play football. → ✓ playing','✗ He enjoys to cook. → ✓ cooking']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 5  Section A, 1a',dur:124,name:'Section A 1a–1d · 有哪些社团',
+    text:[
+     {en:'What club do you want to join?',zh:'你想加入什么社团？'},
+     {en:'I want to join the music club.',zh:'我想加入音乐社团。'},
+     {en:'Can you sing or dance?',zh:'你会唱歌或跳舞吗？'},
+     {en:"I can sing, but I can't dance.",zh:'我会唱歌，但不会跳舞。'},
+     {en:"That's OK. We need singers.",zh:'没关系，我们需要歌手。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'modal',q:'She ______ play the guitar.',o:['can','cans'],a:0,why:'can 是情态动词，没有人称和数的变化。'},
+     {type:'单词',kp:'modal',q:'He can ______ chess.',o:['play','plays'],a:0,why:'can 后面的动词一律用原形。'},
+     {type:'句子',kp:'modal',q:'—Can you swim?　—______',o:['Yes, I can.','Yes, I do.'],a:0,why:'Can 提问要用 can 回答，不能用 do。'},
+     {type:'单词',kp:'phrase',q:'I want ______ the art club.',o:['to join','join'],a:0,why:'want to do sth，to 不能省略。'}
+    ]},
+   {id:'l2',lb:'Unit 5  Section A, 2b',dur:152,name:'Section A 2b–2e · 社团活动',
+    text:[
+     {en:'The drama club meets on Tuesday afternoon.',zh:'戏剧社周二下午活动。'},
+     {en:'We act out stories and learn to speak in front of people.',zh:'我们表演故事，学习在人前讲话。'},
+     {en:'The chess club is quiet, but it is fun.',zh:'棋社很安静，但很有趣。'},
+     {en:'You can play Chinese chess with your classmates.',zh:'你可以和同学下中国象棋。'},
+     {en:'The cooking club teaches you to make cakes.',zh:'烹饪社教你做蛋糕。'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'When does the drama club meet?',o:['On Tuesday afternoon.','On Monday morning.'],a:0,why:'原文是 on Tuesday afternoon。'},
+     {type:'单词',kp:'phrase',q:'You can play Chinese chess ______ your classmates.',o:['with','and'],a:0,why:'play with sb 表示"和某人一起玩"。'},
+     {type:'单词',kp:'third',q:'The cooking club ______ you to make cakes.',o:['teach','teaches'],a:1,why:'club 是单数主语，第三人称单数用 teaches。'}
+    ]},
+   {id:'l3',lb:'Unit 5  Section B, 1b',dur:140,name:'Section B 1b · 野生动物社团',
+    text:[
+     {en:'Our wildlife club is interesting.',zh:'我们的野生动物社团很有趣。'},
+     {en:'We go to the park and take photos of insects.',zh:'我们去公园给昆虫拍照。'},
+     {en:'Last week we discovered a new bird.',zh:'上周我们发现了一种新鸟。'},
+     {en:'I am interested in nature, so I joined this club.',zh:'我对自然感兴趣，所以我加入了这个社团。'},
+     {en:'Now I can tell more than twenty kinds of birds.',zh:'现在我能说出二十多种鸟。'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'What do they do in the park?',o:['They take photos of insects.','They play football.'],a:0,why:'原文是 take photos of insects。'},
+     {type:'短语',kp:'phrase',q:'I am interested ______ nature.',o:['in','on'],a:0,why:'固定搭配 be interested in。'},
+     {type:'语篇填空',kp:'phrase',q:'We can tell ______ than twenty kinds of birds.',o:['more','most'],a:0,why:'more than 表示"多于"。'}
+    ]}
+  ]
+ },
+'7a-u7':{
+  words:[
+   {en:'birthday',ph:'/ˈbɜːθdeɪ/',zh:'生日',ex:'When is your birthday?'},
+   {en:'month',ph:'/mʌnθ/',zh:'月；月份',ex:'the twelfth month'},
+   {en:'gift',ph:'/ɡɪft/',zh:'礼物',ex:'a birthday gift'},
+   {en:'party',ph:'/ˈpɑːti/',zh:'聚会；派对',ex:'a birthday party'},
+   {en:'buy',ph:'/baɪ/',zh:'买',ex:'I want to buy a gift.'},
+   {en:'candle',ph:'/ˈkændl/',zh:'蜡烛',ex:'blow out the candles'},
+   {en:'balloon',ph:'/bəˈluːn/',zh:'气球',ex:'a lot of balloons'},
+   {en:'card',ph:'/kɑːd/',zh:'卡片',ex:'a birthday card'},
+   {en:'cake',ph:'/keɪk/',zh:'蛋糕',ex:'a birthday cake'},
+   {en:'doll',ph:'/dɒl/',zh:'玩偶；洋娃娃',ex:'She wants a doll.'},
+   {en:'egg',ph:'/eɡ/',zh:'蛋',ex:'two eggs'},
+   {en:'juice',ph:'/dʒuːs/',zh:'果汁',ex:'a glass of juice'},
+   {en:'milk',ph:'/mɪlk/',zh:'牛奶',ex:'a bottle of milk'},
+   {en:'candy',ph:'/ˈkændi/',zh:'糖果',ex:'a box of candy'},
+   {en:'drink',ph:'/drɪŋk/',zh:'饮料；喝',ex:'Would you like a drink?'},
+   {en:'wish',ph:'/wɪʃ/',zh:'祝愿；愿望',ex:'make a wish'},
+   {en:'celebrate',ph:'/ˈselɪbreɪt/',zh:'庆祝',ex:'Why do we celebrate birthdays?'},
+   {en:'celebration',ph:'/ˌselɪˈbreɪʃn/',zh:'庆祝活动',ex:'a birthday celebration'},
+   {en:'nurse',ph:'/nɜːs/',zh:'护士',ex:'My aunt is a nurse.'},
+   {en:'hear',ph:'/hɪə(r)/',zh:'听见',ex:'Can you hear me?'},
+   {en:'door',ph:'/dɔː(r)/',zh:'门',ex:'Open the door, please.'},
+   {en:'shop',ph:'/ʃɒp/',zh:'商店；购物',ex:'go shopping'},
+   {en:'woman',ph:'/ˈwʊmən/',zh:'女人（复数 women）',ex:'The woman is my teacher.'},
+   {en:'eat',ph:'/iːt/',zh:'吃',ex:'eat a big cake'},
+   {en:'date',ph:'/deɪt/',zh:'日期',ex:"What's the date today?"}
+  ],
+  phrases:[
+   {en:'Happy birthday!',zh:'生日快乐！',ex:'Happy birthday to you!'},
+   {en:'birthday party',zh:'生日聚会',ex:'We have a birthday party.'},
+   {en:'birthday cake',zh:'生日蛋糕',ex:'a big birthday cake'},
+   {en:'how much',zh:'多少钱（问价格）',ex:'How much is the cake?'},
+   {en:'how many',zh:'多少（问可数数量）',ex:'How many candles do we need?'},
+   {en:'a box of',zh:'一盒……',ex:'a box of candy'},
+   {en:'blow out',zh:'吹灭',ex:'blow out the candles'},
+   {en:'make a wish',zh:'许愿',ex:'You make a wish and blow out the candles.'},
+   {en:'in May',zh:'在五月',ex:"My birthday is in May."}
+  ],
+  grammar:[
+   {t:'序数词的构成',d:'序数词表示"第几"。大多数在基数词后加 -th，但有几个特殊形式和拼写变化必须单独记牢，这是七年级的高频考点。',points:['特殊三个：one→first，two→second，three→third','拼写变化：five→fifth，eight→eighth，nine→ninth，twelve→twelfth','整十变 y 为 ie 加 th：twenty→twentieth，thirty→thirtieth','几十几只变个位：twenty-one→twenty-first'],e:'My birthday is on the twelfth of May.',wrong:['✗ the twelveth → ✓ twelfth','✗ the twenty-oneth → ✓ twenty-first','✗ the fiveth → ✓ fifth']},
+   {t:'日期怎么说、怎么写',d:'英语日期用序数词。英式写法 12 May 或 12th May，读作 the twelfth of May；美式写法 May 12th，读作 May twelfth。表示"在某一天"用介词 on。',points:['on + 具体某天：on 12th May','in + 月份或年份：in May，in 2026','问日期：What\'s the date today? —It\'s 12th May.','问星期：What day is it today?'],e:"—What's the date today? —It's 12th May.",wrong:['✗ in 12th May → ✓ on 12th May','✗ It is May twelve. → ✓ May twelfth']},
+   {t:'When 引导的特殊疑问句',d:'When is your birthday? 问"生日在什么时候"。回答可以用 in + 月份（只知道月份）或 on + 具体日期。When 问时间，How old 问年龄，两者不能混。',points:['When is your birthday? —It\'s in May.','When is his birthday? —It\'s on 3rd June.','When is your mother\'s birthday? 注意用所有格','How old are you? —I am thirteen.'],e:"—When is your birthday? —It's on 15th October.",wrong:['✗ When is your birthday? —It is 12 years old. → ✓ It is in May.','✗ What time is your birthday? → ✓ When is your birthday?']},
+   {t:'购物用语：How much 与 How many',d:'How much 问价格（多少钱），也可以问不可数名词的数量；How many 问可数名词的数量，后面必须接复数。be 动词要和后面的名词一致。',points:['How much is this card? —It\'s five yuan.','How much are these balloons? —They\'re ten yuan.','How many candles do we need? —Nine.','yuan 没有复数形式，不加 s'],e:"—How much is the birthday cake? —It's 68 yuan.",wrong:['✗ How much is these balloons? → ✓ are','✗ How many money? → ✓ How much money?','✗ It is 68 yuans. → ✓ 68 yuan']}
+  ],
+  lessons:[
+   {id:'l1',lb:'Unit 7  Section A, 1a',dur:122,name:'Section A 1a–1d · 生日在什么时候',
+    text:[
+     {en:'When is your birthday?',zh:'你的生日是什么时候？'},
+     {en:"It's on 12th May.",zh:'在五月十二日。'},
+     {en:"And when is your mother's birthday?",zh:'那你妈妈的生日呢？'},
+     {en:"It's in October.",zh:'在十月。'},
+     {en:'Do you have a birthday party every year?',zh:'你每年都办生日聚会吗？'},
+     {en:'Yes, we do. We eat a big cake and take photos.',zh:'是的。我们吃大蛋糕还拍照。'}
+    ],
+    quiz:[
+     {type:'句子',kp:'qword',q:'—______ is your birthday? —It is in May.',o:['When','What'],a:0,why:'问时间（什么时候）用 When。'},
+     {type:'单词',kp:'ordinal',q:'My birthday is ______ 12th May.',o:['on','in'],a:0,why:'具体到某一天用 on。'},
+     {type:'单词',kp:'ordinal',q:'It is ______ October.（只说到月份）',o:['in','on'],a:0,why:'只说月份用 in。'},
+     {type:'单词',kp:'ordinal',q:'The ______ month of the year is February.',o:['second','two'],a:0,why:'"第二"要用序数词 second。'}
+    ]},
+   {id:'l2',lb:'Unit 7  Section A, 2b',dur:150,name:'Section A 2b–2e · 准备生日聚会',
+    text:[
+     {en:'We are going to have a birthday party for my sister.',zh:'我们要给我妹妹办生日聚会。'},
+     {en:'We need a cake, some juice and a lot of balloons.',zh:'我们需要一个蛋糕、一些果汁和很多气球。'},
+     {en:'How much is the cake?',zh:'这个蛋糕多少钱？'},
+     {en:"It's 68 yuan.",zh:'68 元。'},
+     {en:'How many candles do we need?',zh:'我们需要多少根蜡烛？'},
+     {en:'Nine. She is nine years old.',zh:'九根。她九岁。'}
+    ],
+    quiz:[
+     {type:'单词',kp:'ordinal',q:'How ______ is the cake?',o:['much','many'],a:0,why:'问价格用 how much。'},
+     {type:'单词',kp:'ordinal',q:'How ______ candles do we need?',o:['many','much'],a:0,why:'candles 是可数名词，用 how many。'},
+     {type:'阅读理解',kp:'reading',q:'How old is the sister?',o:['Nine.','Ten.'],a:0,why:'原文说 She is nine years old。'}
+    ]},
+   {id:'l3',lb:'Unit 7  Section B, 1b',dur:144,name:'Section B 1b · 不同国家的生日习俗',
+    text:[
+     {en:'In China, people often eat noodles on their birthday.',zh:'在中国，人们生日时常吃面条。'},
+     {en:'Long noodles mean a long life.',zh:'长长的面条寓意长寿。'},
+     {en:'In many countries, people have a birthday cake with candles.',zh:'在很多国家，人们会准备插着蜡烛的生日蛋糕。'},
+     {en:'You make a wish and blow out the candles.',zh:'你许个愿，然后吹灭蜡烛。'},
+     {en:'Friends and family sing Happy Birthday to you.',zh:'朋友和家人为你唱《生日快乐》。'},
+     {en:'Birthdays are a time to say thank you to the people we love.',zh:'生日是我们向所爱之人说谢谢的时刻。'}
+    ],
+    quiz:[
+     {type:'阅读理解',kp:'reading',q:'What do people in China often eat on their birthday?',o:['Noodles.','Cakes.'],a:0,why:'原文说人们生日时常吃面条。'},
+     {type:'单词',kp:'third',q:'Long noodles ______ a long life.',o:['mean','means'],a:0,why:'主语 noodles 是复数，动词用原形。'},
+     {type:'语篇填空',kp:'phrase',q:'You make a (1)______ and blow out the candles.',o:['wish','card'],a:0,why:'make a wish 是"许愿"的固定搭配。'}
+    ]}
+  ]
+ }
+
 };
 
 var KP={
@@ -618,11 +1269,20 @@ var KP={
  qword:{name:'疑问词选择',m:'答时间用 when/what time；答方式用 how；答东西用 what；答多久用 how long。'},
  time:{name:'时间表达',m:'at + 时间点；half past seven 七点半；how long 问多久，用结束时间减开始时间。'},
  reading:{name:'语篇与阅读',m:'先读题干圈关键词，再回原文定位；问多久用结束减开始；问主旨看整篇讲什么。'},
- dialogue:{name:'补全对话',m:'先判断填问句还是答句；从答语倒推问句；Yes/No 要看后文是否一致；填完通读一遍。'}
+ dialogue:{name:'补全对话',m:'先判断填问句还是答句；从答语倒推问句；Yes/No 要看后文是否一致；填完通读一遍。'},
+ article:{name:'冠词 a / an',m:'只看后一个词的第一个读音：元音音素开头用 an（an eraser, an hour），辅音开头用 a（a book, a university）。'},
+ demon:{name:'指示代词',m:'this 近单、these 近复、that 远单、those 远复；答语中 this/that 用 it，these/those 用 they。'},
+ prep:{name:'方位介词',m:'in front of 前面、behind 后面、next to 旁边、between A and B 之间、across from 对面、on/in/under 表接触位置。'},
+ there:{name:'There be 句型',m:'be 用 is 还是 are 只看紧跟其后的名词：单数用 is，复数用 are；疑问句把 be 提前，答语用 there。'},
+ poss:{name:'名词所有格',m:"表示谁的加 's；以 s 结尾的复数只加撇号；两人共有只在最后一个名字后加 's。"},
+ conj:{name:'连词 and/but/because',m:'and 并列、but 转折、because 原因；because 回答 why，且不能与 so 同时使用。'},
+ modal:{name:'情态动词 can',m:"can 后永远跟动词原形，不随主语变形（不加 s）；否定 can't，疑问把 can 提前，答语用 can / can't。"},
+ ordinal:{name:'序数词与日期',m:'第几用序数词：first/second/third 特殊，fifth/eighth/ninth/twelfth 变形，整十变 ie 加 th；具体某天用 on，只到月份用 in。'}
 };
 
 var state={view:'book',grade:'7上',unit:null,tab:'课文',openDetail:{},openQ:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
 var playing={id:null,timer:null,pos:0,dur:0};
+var LSN={};
 var S={stats:{},wrong:[],words:[],phrases:[],lastTab:{}};
 try{var r=localStorage.getItem('protoEng2');if(r)S=JSON.parse(r)}catch(e){}
 if(!S.stats)S.stats={};if(!S.wrong)S.wrong=[];if(!S.words)S.words=[];if(!S.phrases)S.phrases=[];if(!S.lastTab)S.lastTab={};
@@ -632,7 +1292,68 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function reEsc(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1700)}
 function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-function speak(t){if(!('speechSynthesis'in window)){toast('浏览器不支持发音');return}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;var v=window.speechSynthesis.getVoices();for(var i=0;i<v.length;i++){if(/en-US/i.test(v[i].lang)){u.voice=v[i];break}}window.speechSynthesis.speak(u)}
+var VOICES=[],voiceWarned=false;
+function loadVoices(){try{VOICES=window.speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+if('speechSynthesis' in window){loadVoices();try{window.speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+function pickVoice(){
+  if(!VOICES.length)loadVoices();
+  var tries=[/en[-_]US/i,/en[-_]GB/i,/^en/i];
+  for(var p=0;p<tries.length;p++){for(var i=0;i<VOICES.length;i++){var v=VOICES[i];if(tries[p].test(v.lang||'')||tries[p].test(v.name||''))return v}}
+  return null;
+}
+function speak(t,onEnd,onFail){
+  if(!('speechSynthesis' in window)){toast('当前浏览器不支持朗读');return false}
+  var txt=String(t||'').replace(/\s+/g,' ').trim();
+  if(!txt)return false;
+  try{window.speechSynthesis.cancel()}catch(e){}
+  var u=new SpeechSynthesisUtterance(txt);
+  var v=pickVoice();
+  u.lang=v?(v.lang||'en-US'):'en-US';
+  if(v)u.voice=v;
+  u.rate=.82;u.pitch=1;u.volume=1;
+  var started=false,done=false;
+  u.onstart=function(){started=true};
+  u.onend=function(){if(done)return;done=true;if(onEnd)onEnd()};
+  u.onerror=function(e){
+    if(done)return;done=true;
+    var err=e&&e.error;
+    if(err==='interrupted'||err==='canceled'){if(onEnd)onEnd();return}
+    if(!voiceWarned){voiceWarned=true;toast('设备缺少英文语音包，请在系统设置里添加英语语音')}
+    if(onFail)onFail();else if(onEnd)onEnd();
+  };
+  try{window.speechSynthesis.speak(u)}catch(e){return false}
+  setTimeout(function(){
+    if(!started&&!done&&!voiceWarned&&!(window.speechSynthesis.speaking||window.speechSynthesis.pending)){
+      voiceWarned=true;
+      toast('设备缺少英文语音包，请在系统设置里添加英语语音');
+    }
+  },1500);
+  return true;
+}
+function isAcc(isP,en){var a=isP?S.phrases:S.words;return !!(a&&a.some(function(v){return v.en===en}))}
+var recState={mr:null,chunks:[]};
+function toggleRec(btn){
+  if(!window.isSecureContext){toast('当前不是 HTTPS，浏览器禁用录音；用 https 地址打开即可');return}
+  if(recState.mr&&recState.mr.state==='recording'){try{recState.mr.stop()}catch(e){};return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('当前浏览器不支持录音');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    var mr=new MediaRecorder(st);recState.mr=mr;recState.chunks=[];
+    mr.ondataavailable=function(e){if(e.data&&e.data.size)recState.chunks.push(e.data)};
+    mr.onstop=function(){
+      st.getTracks().forEach(function(t){t.stop()});
+      btn.textContent='跟读录音';btn.classList.remove('rec');
+      var blob=new Blob(recState.chunks,{type:(recState.chunks[0]&&recState.chunks[0].type)||'audio/webm'});
+      var url=URL.createObjectURL(blob);
+      var a=new Audio(url);
+      a.onended=function(){try{URL.revokeObjectURL(url)}catch(e){}};
+      a.play().catch(function(){toast('录音已完成，但自动回放被浏览器阻止')});
+      toast('录音结束，正在回放你的读音，请和原音对比');
+    };
+    mr.start();
+    btn.textContent='点击停止';btn.classList.add('rec');
+    toast('正在录音，读完点一次「点击停止」');
+  }).catch(function(){toast('麦克风未授权，请在浏览器地址栏的权限设置里允许麦克风')});
+}
 
 function forms(e,list){
   if(list&&list.length)return [e].concat(list);
@@ -683,7 +1404,14 @@ function allQuiz(unitId){
 }
 function quizOfLesson(unitId,lid){var c=CT[unitId];if(!c)return[];var l=(c.lessons||[]).filter(function(x){return x.id===lid})[0];if(!l)return[];return l.quiz.map(function(q){return{unit:unitId,lesson:lid,type:q.type,kp:q.kp,q:q.q,o:q.o,a:q.a,why:q.why}})}
 
-function render(){
+function paintNav(){
+  var n=document.querySelector('nav [data-nav="wrong"]');
+  if(!n)return;
+  var c=(S.words||[]).length+(S.phrases||[]).length+(S.wrong||[]).length;
+  if(c>0)n.setAttribute('data-badge',c>99?'99+':String(c));else n.removeAttribute('data-badge');
+}
+function render(){renderInner();paintNav()}
+function renderInner(){
   var hd=$('hdr'),body=$('scroller');
   if(state.view==='book'&&!state.unit){
     hd.innerHTML='<h1>初中英语</h1><span class="tag">人教版 2024</span>';
@@ -728,6 +1456,7 @@ function renderUnit(u){
     var ls=c.lessons||[];
     if(!ls.length){h+='<div class="empty">本单元课文音频待导入</div>'}
     else ls.forEach(function(l,i){
+      LSN[u.id+'_'+i]=l;
       var open=state.openDetail[u.id+'_'+i];
       var zhHide=state.openDetail[u.id+'_'+i+'_zh'];
       h+='<div class="audioitem" id="ai'+i+'"><div class="top"><div class="lb"><i>'+('0'+(i+1)).slice(-2)+'</i>'+esc(l.lb)+'</div><button class="dbtn'+(open?' on':'')+'" data-det="'+i+'">详情</button></div>'+
@@ -735,23 +1464,25 @@ function renderUnit(u){
       if(open){
         h+='<div class="detail'+(zhHide?' hidezh':'')+'"><div class="legend"><span><i class="lw"></i>单词</span><span><i class="lp"></i>短语</span><span class="tgl" data-zh="'+i+'">'+(zhHide?'显示翻译':'隐藏翻译')+'</span></div>';
         l.text.forEach(function(s,j){
-          h+='<div class="sent" data-say="'+esc(s.en).replace(/"/g,'&quot;')+'"><div class="se">'+markText(s.en,u.id)+'</div><div class="sz">'+esc(s.zh)+'</div></div>';
+          h+='<div class="sent" data-si="'+j+'" data-say="'+esc(s.en).replace(/"/g,'&quot;')+'"><div class="se">'+markText(s.en,u.id)+'</div><div class="sz">'+esc(s.zh)+'</div></div>';
         });
-        h+='<div class="note" style="margin-top:8px">点任意一句朗读该句；黄色为单词、淡红为短语。</div></div>';
+        h+='<div class="note" style="margin-top:8px">点任意一句直接朗读，正在读的句子会高亮；黄色为单词、淡红为短语。</div></div>';
       }
       h+='</div>';
     });
   } else if(state.tab==='单词'){
     var ws=c.words||[];
     h+=ws.length?ws.map(function(w){
+      var acc=isAcc(0,w.en);
       return '<div class="word"><div class="w1"><span class="en">'+esc(w.en)+'</span>'+(w.ph?'<span class="ph">'+esc(w.ph)+'</span>':'')+'</div><div class="zh">'+esc(w.zh)+'</div>'+(w.ex?'<div class="ex">'+esc(w.ex)+'</div>':'')+
-      '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec="1">跟读录音</button><button class="mini g" data-acc="0|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">加入积累本</button></div></div>'
+      '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec="1">跟读录音</button><button class="mini g'+(acc?' done':'')+'" data-acc="0|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">'+(acc?'✓ 已在积累本':'加入积累本')+'</button></div></div>'
     }).join(''):'<div class="empty">本单元单词待导入</div>';
   } else if(state.tab==='短语'){
     var ps=c.phrases||[];
     h+=ps.length?ps.map(function(w){
+      var acc=isAcc(1,w.en);
       return '<div class="word"><div class="w1"><span class="en" style="font-size:14.5px">'+esc(w.en)+'</span></div><div class="zh">'+esc(w.zh)+'</div>'+(w.ex?'<div class="ex">'+esc(w.ex)+'</div>':'')+
-      '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec="1">跟读录音</button><button class="mini g" data-acc="1|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">加入积累本</button></div></div>'
+      '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec="1">跟读录音</button><button class="mini g'+(acc?' done':'')+'" data-acc="1|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">'+(acc?'✓ 已在积累本':'加入积累本')+'</button></div></div>'
     }).join(''):'<div class="empty">本单元短语待导入</div>';
   } else if(state.tab==='语法'){
     var gs=c.grammar||[];
@@ -794,12 +1525,25 @@ function bindUnit(){
     var el=$('ai'+i);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-zh]'),function(b){b.onclick=function(){var i=b.getAttribute('data-zh');state.openDetail[state.unit+'_'+i+'_zh']=!state.openDetail[state.unit+'_'+i+'_zh'];render()}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-say]'),function(b){b.onclick=function(e){e.stopPropagation();speak(b.getAttribute('data-say'));toast('朗读该句')}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-rec]'),function(b){b.onclick=function(){if(!recGuard())return;toast('开始录音（原型演示）')}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-say]'),function(b){b.onclick=function(e){
+    e.stopPropagation();
+    if(b.classList.contains('sent')){speakSentence(b);return}
+    if(seq)stopSeq();
+    speak(b.getAttribute('data-say'));
+    b.classList.add('tap');setTimeout(function(){b.classList.remove('tap')},400);
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rec]'),function(b){b.onclick=function(){toggleRec(b)}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-acc]'),function(b){b.onclick=function(){
     var p=b.getAttribute('data-acc').split('|'),isPhrase=p[0]==='1',arr=isPhrase?S.phrases:S.words;
-    if(arr.some(function(v){return v.en===p[1]})){toast('已在积累本中');return}
-    arr.push({en:p[1],zh:p[2],t:'词条添加'});save();toast('已加入'+(isPhrase?'短语':'单词')+'积累本');
+    if(arr.some(function(v){return v.en===p[1]})){
+      b.textContent='✓ 已在积累本';b.classList.add('done');
+      toast('这一条已经在积累本里了');
+      return;
+    }
+    arr.push({en:p[1],zh:p[2],t:'词条添加',at:Date.now()});save();
+    b.textContent='✓ 已在积累本';b.classList.add('done');
+    toast('已加入'+(isPhrase?'短语':'单词')+'积累本 · 共 '+arr.length+' 条');
+    paintNav();
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-play]'),function(b){b.onclick=function(){togglePlay(b)}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-track]'),function(b){b.onclick=function(e){
@@ -811,20 +1555,76 @@ function bindUnit(){
     var k=b.getAttribute('data-q');if(state.openQ[k]!==undefined)return;state.openQ[k]=parseInt(b.getAttribute('data-o'));render();
   }});
 }
+var seq=null;
+var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+function stopSeq(){
+  if(seq){seq.stopped=true;if(seq.timer){clearInterval(seq.timer);seq.timer=null}}
+  try{window.speechSynthesis.cancel()}catch(e){}
+  Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
+  seq=null;
+}
 function togglePlay(btn){
-  var i=btn.getAttribute('data-play'),dur=parseInt(btn.getAttribute('data-dur'));
-  if(playing.id===i&&playing.timer){clearInterval(playing.timer);playing.timer=null;btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';var c0=btn.closest('.audioitem');if(c0)c0.classList.remove('playing');return}
-  if(playing.timer){clearInterval(playing.timer);playing.timer=null}
+  var i=btn.getAttribute('data-play'),dur=parseInt(btn.getAttribute('data-dur'))||60;
+  var card=btn.closest('.audioitem');
+  if(seq&&seq.id===i&&!seq.stopped){
+    stopSeq();btn.innerHTML=ICON_PLAY;if(card)card.classList.remove('playing');
+    playing.id=null;drawProgress(i,dur);return;
+  }
+  stopSeq();
   Array.prototype.forEach.call(document.querySelectorAll('.audioitem.playing'),function(x){x.classList.remove('playing')});
-  var card=btn.closest('.audioitem');if(card)card.classList.add('playing');
+  if(card)card.classList.add('playing');
+  btn.innerHTML=ICON_PAUSE;
+  startSeq(i,dur,card,btn);
+}
+function startSeq(i,dur,card,btn){
+  var rec=LSN[state.unit+'_'+i];
+  var items=(rec&&rec.text?rec.text:[]).filter(function(x){return x&&x.en});
   playing.id=i;playing.dur=dur;playing.pos=0;
-  btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
-  playing.timer=setInterval(function(){
-    playing.pos+=1;
-    if(playing.pos>=dur){clearInterval(playing.timer);playing.timer=null;playing.pos=dur;btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';if(card)card.classList.remove('playing');drawProgress(i,dur);return}
+  if(!items.length){toast('本课时暂无文本可朗读');btn.innerHTML=ICON_PLAY;if(card)card.classList.remove('playing');return}
+  var total=0;items.forEach(function(x){total+=Math.max(1,x.en.split(/\s+/).length)});
+  var acc=0;var bases=items.map(function(x){var b=acc/total*dur;acc+=Math.max(1,x.en.split(/\s+/).length);return b});
+  seq={id:i,idx:0,items:items,bases:bases,dur:dur,card:card,btn:btn,stopped:false,timer:null};
+  seq.timer=setInterval(function(){
+    if(!seq)return;
+    playing.pos=Math.min(dur,playing.pos+1);
     drawProgress(i,dur);
   },1000);
   drawProgress(i,dur);
+  readNext();
+}
+function readNext(){
+  if(!seq||seq.stopped)return;
+  if(seq.idx>=seq.items.length){finishSeq();return}
+  var s=seq.items[seq.idx];
+  playing.pos=Math.min(seq.dur-1,seq.bases[seq.idx]);
+  Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
+  var el=document.querySelector('.sent[data-si="'+seq.idx+'"]');
+  if(el)el.classList.add('rd');
+  speak(s.en,function(){
+    if(!seq||seq.stopped)return;
+    seq.idx++;readNext();
+  },function(){
+    if(!seq||seq.stopped)return;
+    finishSeq();
+  });
+}
+function finishSeq(){
+  if(!seq)return;
+  var i=seq.id,s=seq;
+  s.stopped=true;
+  if(s.timer){clearInterval(s.timer);s.timer=null}
+  if(s.btn)s.btn.innerHTML=ICON_PLAY;
+  if(s.card)s.card.classList.remove('playing');
+  Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
+  playing.pos=s.dur;drawProgress(i,s.dur);
+  seq=null;
+}
+function speakSentence(el){
+  var t=el.getAttribute('data-say');
+  Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
+  el.classList.add('rd');
+  speak(t);
 }
 function drawProgress(i,dur){
   var fl=$('fl'+i),kb=$('kb'+i),tm=$('tm'+i);if(!fl)return;
@@ -989,7 +1789,7 @@ function bindWrong(){
   var body=$('scroller');
   Array.prototype.forEach.call(body.querySelectorAll('[data-wt]'),function(b){b.onclick=function(){state.wrongTab=b.getAttribute('data-wt');render()}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-say2]'),function(b){b.onclick=function(){speak(b.getAttribute('data-say2'))}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-rec2]'),function(b){b.onclick=function(){if(!recGuard())return;toast('开始录音（原型演示）')}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rec2]'),function(b){b.onclick=function(){toggleRec(b)}});
 }
 function renderMidterm(){
   var h='';
