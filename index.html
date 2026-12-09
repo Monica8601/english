@@ -29,6 +29,10 @@ nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;al
 nav button.on{color:var(--blue)}
 nav button svg{width:21px;height:21px}
 .mini.done{color:#1F8A4C;background:#E8F6EC;border-color:#BFE6CB}
+.mini.ghost{color:#8A94A3;background:transparent;border-color:#E1E6EE}
+.mini.ghost:active{background:#F2F5F9}
+.actrow{display:flex;gap:7px;margin-top:9px;padding-top:9px;border-top:1px dashed #EDF0F5}
+.actrow .sp{flex:1}
 .mini.rec{color:#C0392B;background:#FDECE9;border-color:#F3C6C0}
 .mini.tap{transform:scale(.96)}
 .sent.rd{background:#FFF6D8;border-radius:7px}
@@ -1269,6 +1273,7 @@ var KP={
  reading:{name:'语篇与阅读',m:'先读题干圈关键词，再回原文定位；问多久用结束减开始；问主旨看整篇讲什么。'},
  dialogue:{name:'补全对话',m:'先判断填问句还是答句；从答语倒推问句；Yes/No 要看后文是否一致；填完通读一遍。'},
  article:{name:'冠词 a / an',m:'只看后一个词的第一个读音：元音音素开头用 an（an eraser, an hour），辅音开头用 a（a book, a university）。'},
+ vocab:{name:'词汇认读',m:'看中文选英文：先确认词性，再排除拼写相近的干扰项，最后读一遍整词确认。'},
  demon:{name:'指示代词',m:'this 近单、these 近复、that 远单、those 远复；答语中 this/that 用 it，these/those 用 they。'},
  prep:{name:'方位介词',m:'in front of 前面、behind 后面、next to 旁边、between A and B 之间、across from 对面、on/in/under 表接触位置。'},
  there:{name:'There be 句型',m:'be 用 is 还是 are 只看紧跟其后的名词：单数用 is，复数用 are；疑问句把 be 提前，答语用 there。'},
@@ -1288,7 +1293,20 @@ function save(){try{localStorage.setItem('protoEng2',JSON.stringify(S))}catch(e)
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function reEsc(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1700)}
+function toast(m){var t=$('toast');t.style.pointerEvents='none';t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1700)}
+function toastAction(msg,label,fn){
+  var t=$('toast');
+  t.innerHTML=esc(msg)+'<b id="tAct" style="margin-left:10px;text-decoration:underline;cursor:pointer;font-weight:600">'+esc(label)+'</b>';
+  t.style.pointerEvents='auto';t.classList.add('on');
+  clearTimeout(t._t);
+  var b=$('tAct');
+  if(b)b.onclick=function(ev){
+    ev.stopPropagation();
+    try{fn()}catch(e){}
+    t.classList.remove('on');t.style.pointerEvents='none';
+  };
+  t._t=setTimeout(function(){t.classList.remove('on');t.style.pointerEvents='none'},4500);
+}
 function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 var VOICES=[],voiceWarned=false;
 function loadVoices(){try{VOICES=window.speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
@@ -1405,6 +1423,13 @@ function quizOfLesson(unitId,lid){var c=CT[unitId];if(!c)return[];var l=(c.lesso
 function render(){renderInner()}
 function renderInner(){
   var hd=$('hdr'),body=$('scroller');
+  if(state.quiz){
+    hd.innerHTML='<div class="back" id="backQ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">练习中</span></div><span class="tag">'+esc(state.quizTitle||'')+'</span>';
+    body.innerHTML=renderQuiz();body.scrollTop=0;bindQuiz();
+    var bq=$('backQ');
+    if(bq)bq.onclick=function(){state.quiz=null;state.view=state.quizFrom||'practice';render()};
+    return;
+  }
   if(state.view==='book'&&!state.unit){
     hd.innerHTML='<h1>初中英语</h1><span class="tag">人教版 2024</span>';
     var h='<div class="grades">'+GRADES.map(function(g){return '<button class="'+(g===state.grade?'on':'')+'" data-g="'+g+'">'+g+'</button>'}).join('')+'</div>';
@@ -1424,8 +1449,6 @@ function renderInner(){
     return;
   }
   if(state.view==='practice'){
-    if(state.quiz){hd.innerHTML='<div class="back" id="backQ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">练习中</span></div><span class="tag">'+esc(state.quizTitle||'')+'</span>';body.innerHTML=renderQuiz();body.scrollTop=0;bindQuiz();
-      $('backQ').onclick=function(){state.quiz=null;render()};return}
     hd.innerHTML='<h1>练习</h1><span class="tag">单元练习 / 专项练习</span>';
     body.innerHTML=renderPractice();body.scrollTop=0;bindPractice();return;
   }
@@ -1697,7 +1720,7 @@ function bindPractice(){
     startQuiz(list,'专项 · '+KP[k].name);
   }});
 }
-function startQuiz(list,title){state.quiz=list;state.quizTitle=title;state.qi=0;state.qa={};render()}
+function startQuiz(list,title){state.quiz=list;state.quizTitle=title;state.quizFrom=state.view;state.qi=0;state.qa={};render()}
 function renderQuiz(){
   var qs=state.quiz,q=qs[state.qi];
   if(!q)return finishQuizHTML();
@@ -1763,24 +1786,80 @@ function renderWrong(){
       '<div class="rr"><b>错题</b><span>单元练习或专项练习答错，自动记录，并按知识点归档（如名词复数、三单）。同一题只记一次。</span></div>'+
       '<div class="rr"><b>单词</b><span>在单词页点「加入积累本」自动收录；以后做单词听写写错也会自动进来。</span></div>'+
       '<div class="rr"><b>短语</b><span>在短语页点「加入积累本」自动收录。</span></div>'+
-      '<div class="rr"><b>移出规则</b><span>重练同一考点连续答对 2 次后，自动标记为已掌握并移出错题。</span></div>'+
+      '<div class="rr"><b>移除与重做</b><span>任意一条都可以点「移除」删除，删错了点提示条上的「撤销」就能恢复；点「重做一道同类题」会立刻给你出一道同考点的题。</span></div>'+
       '<div class="rtip">你不用手动抄写，练完就会攒在这里。</div></div>';
   }
   h+='<div class="tabs">'+t.map(function(x){return '<button class="'+(state.wrongTab===x[0]||(!state.wrongTab&&x[0]==='wrong')?'on':'')+'" data-wt="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   var key=state.wrongTab||'wrong',arr=S[key]||[];
   if(!arr.length){h+='<div class="empty">还没有记录<br>'+(key==='wrong'?'练习答错会自动出现在这里':'在'+(key==='words'?'单词':'短语')+'页点「加入积累本」后会出现在这里')+'</div>'}
   else if(key==='wrong'){
-    h+=arr.map(function(v,i){return '<div class="word"><div class="w1"><span class="pic">'+esc(KP[v.kp]?KP[v.kp].name:v.kp)+'</span><span class="pic">'+esc(v.type||'')+'</span></div><div class="zh" style="margin-top:6px">'+esc(v.en)+'</div><div class="ex" style="color:var(--green)">正确：'+esc(v.zh)+'</div><div class="wm" style="font-size:11.5px;color:#5B4A1E;background:var(--amber-soft);border-radius:8px;padding:8px 9px;margin-top:7px;line-height:1.6">'+esc(v.why||'')+'</div></div>'}).join('');
+    h+=arr.map(function(v,i){
+      return '<div class="word"><div class="w1"><span class="pic">'+esc(KP[v.kp]?KP[v.kp].name:v.kp)+'</span><span class="pic">'+esc(v.type||'')+'</span></div>'+
+        '<div class="zh" style="margin-top:6px">'+esc(v.en)+'</div>'+
+        '<div class="ex" style="color:var(--green)">正确：'+esc(v.zh)+'</div>'+
+        '<div class="wm" style="font-size:11.5px;color:#5B4A1E;background:var(--amber-soft);border-radius:8px;padding:8px 9px;margin-top:7px;line-height:1.6">'+esc(v.why||'')+'</div>'+
+        '<div class="actrow"><button class="mini b" data-rt="wrong|'+i+'">重做一道同类题</button><span class="sp"></span><button class="mini ghost" data-rm="wrong|'+i+'">移除</button></div>'+
+      '</div>';
+    }).join('');
   } else {
-    h+=arr.map(function(v){return '<div class="word"><div class="w1"><span class="en">'+esc(v.en)+'</span></div><div class="zh">'+esc(v.zh)+'</div><div class="ops"><button class="mini b" data-say2="'+esc(v.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec2="1">跟读录音</button></div></div>'}).join('');
+    h+=arr.map(function(v,i){
+      return '<div class="word"><div class="w1"><span class="en">'+esc(v.en)+'</span></div><div class="zh">'+esc(v.zh)+'</div>'+
+        '<div class="ops"><button class="mini b" data-say2="'+esc(v.en).replace(/"/g,'&quot;')+'">听发音</button><button class="mini" data-rec2="1">跟读录音</button></div>'+
+        '<div class="actrow"><button class="mini b" data-rt="'+key+'|'+i+'">重做一道同类题</button><span class="sp"></span><button class="mini ghost" data-rm="'+key+'|'+i+'">移除</button></div>'+
+      '</div>';
+    }).join('');
   }
   return h;
+}
+function allVocabOf(kind){
+  var out=[];
+  Object.keys(CT).forEach(function(u){
+    (CT[u][kind]||[]).forEach(function(x){if(x&&x.en&&x.zh)out.push(x)});
+  });
+  return out;
+}
+function shuffleIn(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function retrySame(kind,idx){
+  var item=(S[kind]||[])[idx];
+  if(!item){toast('这条记录已经不在了');return}
+  if(kind==='wrong'){
+    var kp=item.kp,pool=[],same=[];
+    Object.keys(CT).forEach(function(u){
+      allQuiz(u).forEach(function(q){
+        if(q.kp!==kp)return;
+        if(q.q!==item.en)pool.push(q);else same.push(q);
+      });
+    });
+    if(!pool.length)pool=same;
+    if(!pool.length){toast('这个考点暂时没有其他题目，可先做同类专项');return}
+    startQuiz([shuffleIn(pool.slice())[0]],'重做 · '+(KP[kp]?KP[kp].name:kp));
+    return;
+  }
+  var others=shuffleIn(allVocabOf(kind).filter(function(x){return x.en!==item.en&&x.zh!==item.zh}));
+  var opts=[item.en].concat(others.slice(0,3).map(function(x){return x.en}));
+  shuffleIn(opts);
+  var q={type:(kind==='words'?'单词':'短语'),kp:(kind==='words'?'vocab':'phrase'),
+    q:'“'+item.zh+'”对应的英文是？',o:opts,a:opts.indexOf(item.en),why:item.zh+' 就是 '+item.en};
+  startQuiz([q],'重做 · '+(kind==='words'?'单词':'短语'));
+}
+function removeItem(kind,idx){
+  var arr=S[kind];
+  if(!arr||!arr[idx])return;
+  var it=arr.splice(idx,1)[0];
+  save();render();
+  toastAction('已移除 1 条','撤销',function(){arr.splice(idx,0,it);save();render()});
 }
 function bindWrong(){
   var body=$('scroller');
   Array.prototype.forEach.call(body.querySelectorAll('[data-wt]'),function(b){b.onclick=function(){state.wrongTab=b.getAttribute('data-wt');render()}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-say2]'),function(b){b.onclick=function(){speak(b.getAttribute('data-say2'))}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-rec2]'),function(b){b.onclick=function(){toggleRec(b)}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rt]'),function(b){b.onclick=function(){
+    var p=b.getAttribute('data-rt').split('|');retrySame(p[0],parseInt(p[1],10));
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rm]'),function(b){b.onclick=function(){
+    var p=b.getAttribute('data-rm').split('|');removeItem(p[0],parseInt(p[1],10));
+  }});
 }
 function renderMidterm(){
   var h='';
