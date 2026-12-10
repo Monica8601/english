@@ -1768,7 +1768,7 @@ function showWordPop(el,word,ev){
   p.querySelector('.wp-ph').textContent=(d&&d.ph)?d.ph:'';
   var zh=p.querySelector('.wp-zh');
   if(d){zh.className='wp-zh';zh.textContent=d.zh}
-  else{zh.className='wp-zh wp-none';zh.textContent='词典暂无收录，可点喇叭听读音'}
+  else{zh.className='wp-zh wp-none';zh.textContent=/^[A-Z]/.test(word)?'人名或专有名词，词典未收录 · 可点喇叭听读音':'词典暂未收录 · 可点喇叭听读音'}
   p.classList.add('on');
   Array.prototype.forEach.call(document.querySelectorAll('.cw.act'),function(x){x.classList.remove('act')});
   el.classList.add('act');
