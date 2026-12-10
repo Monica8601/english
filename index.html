@@ -370,6 +370,44 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 .wxdeep summary:before{content:'\203A  ';font-weight:700}
 .wxdeep[open] summary:before{content:'\2039  '}
 .wxdeep .fdeep{margin-top:4px;border-top:1px dashed #EEE3CB;padding-top:7px}
+/* ===== 方法速查 ===== */
+.mrefhead{background:linear-gradient(135deg,#EAF2FF,#F7FAFF);border:1px solid #DCE7FA;border-radius:12px;padding:12px 13px;margin-bottom:12px}
+.mrefhead b{display:block;font-size:14px;color:#1E3A6E}
+.mrefhead span{display:block;font-size:11px;color:#5B6B85;margin-top:4px;line-height:1.6}
+.mref{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;overflow:hidden}
+.mref>summary{display:flex;align-items:center;gap:8px;padding:12px 12px;cursor:pointer;list-style:none;line-height:1.5}
+.mref>summary::-webkit-details-marker{display:none}
+.mrtag{flex:0 0 auto;font-size:9.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:5px;padding:2px 6px;letter-spacing:.5px}
+.mrt{flex:1;font-size:12.5px;font-weight:600;color:var(--ink)}
+.mrarr{font-size:13px;color:#9AA4B2;transition:transform .16s}
+.mref[open]>summary{border-bottom:1px solid var(--line);background:#FAFCFF}
+.mref[open]>summary .mrarr{transform:rotate(180deg)}
+.mrb{padding:11px 12px 13px}
+.mrnote{font-size:11.5px;color:#5B6B85;line-height:1.7;background:#F6F8FC;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.mrh{font-size:12px;font-weight:700;color:#2C4B7C;margin:12px 0 7px;padding-left:8px;border-left:3px solid var(--blue)}
+.mrgrid{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.mrr{display:grid;grid-template-columns:minmax(84px,28%) 1fr;gap:2px 8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:11.5px;line-height:1.6}
+.mrr:last-child{border-bottom:0}
+.mrr:nth-child(odd){background:#FAFCFF}
+.mrr b{color:#1E3A6E;font-weight:600}
+.mrr span{color:#374151}
+.mrr em{grid-column:1/-1;color:#5B6B85;font-style:normal;font-size:11px}
+.mrol{margin:4px 0 8px;padding-left:19px;font-size:11.5px;color:#374151;line-height:1.8}
+.mrol li{margin-bottom:3px}
+.mrul{margin:4px 0 8px;padding-left:19px;font-size:11.5px;color:#374151;line-height:1.8}
+.mrtipbox{font-size:11.5px;color:#1F6B45;background:#EDF9F2;border-radius:8px;padding:8px 10px;line-height:1.7;margin-top:8px}
+.mrwarn{font-size:11.5px;color:#8A5A0B;background:#FFF6E5;border-radius:8px;padding:8px 10px;line-height:1.7;margin-top:8px}
+.mrq{font-size:11.5px;color:#2C4B7C;background:#F7FAFF;border-radius:8px;padding:7px 10px;margin-bottom:8px;line-height:1.6}
+.mrend{font-size:11px;color:#9AA4B2;text-align:center;line-height:1.7;padding:10px 6px}
+/* 高频搭配 */
+.cwrow{border-bottom:1px solid var(--line);padding:9px 0}
+.cwrow:last-child{border-bottom:0}
+.cwen{font-size:12.5px;font-weight:600;color:#1E3A6E;line-height:1.5}
+.cwzh{font-size:11.5px;color:#374151;margin-top:2px}
+.cwex{font-size:11px;color:#5B6B85;line-height:1.65;margin-top:4px}
+.cwops{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+.cwops .mini.done{background:#EDF9F2;color:#1F6B45;border-color:#BFE6D2}
+
 @media(max-width:480px){
   body{padding:0;background:var(--bg)}
   .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
@@ -2397,6 +2435,144 @@ var WRITING={
    七上起步单元（Starter 1~3 与 Unit 1~3）先按不少于 80 词达标，Unit 4 起按 100 词左右要求。 */
 var WMIN={'7a-s1':80,'7a-s2':80,'7a-s3':80,'7a-u1':80,'7a-u2':80,'7a-u3':80,'7a-u4':100,'7a-u5':100,'7a-u6':100,'7a-u7':100};
 (function(){for(var k in WMIN){if(WRITING[k])WRITING[k].wmin=WMIN[k]}})();
+/* ============ 参考资料补充：高频搭配 / 语法底座 / 答题方法 / 中考写作框架 ============ */
+/* 来源：用户自制《英语高频固定搭配》《英语自学提分完整教程》《河南中考英语备考深度分析》
+   只抽取知识点，不塞题目；全部作为"查漏补缺"的参考，放在练习页的"方法速查"里 */
+var COLLOC_G7=[
+["be afraid of","害怕","She is afraid of snakes. 她害怕蛇。"],
+["be busy with","忙于","My mom is busy with housework. 妈妈忙于家务。"],
+["be from","来自","He is from Canada. 他来自加拿大。"],
+["be good at","擅长","Tom is good at playing basketball. 汤姆擅长打篮球。"],
+["be good for","对……有益","Milk is good for our health. 牛奶对我们的健康有益。"],
+["be good with","善于应付；和……相处融洽","The teacher is good with kids. 这位老师很擅长和孩子相处。"],
+["be interested in","对……感兴趣","I am interested in history. 我对历史感兴趣。"],
+["be late for","迟到","Don't be late for school. 上学不要迟到。"],
+["be ready for","为……做好准备","We are ready for the exam. 我们已经为考试做好准备。"],
+["be ready to do sth.","准备好做某事；乐意做某事","She is ready to help others. 她乐意帮助别人。"],
+["borrow ... from","从……借入","I borrow books from the library. 我从图书馆借书。"],
+["enjoy doing sth.","喜欢做某事","They enjoy swimming in summer. 他们喜欢在夏天游泳。"],
+["finish doing sth.","完成做某事","I finish doing my homework at 8. 我八点完成作业。"],
+["help sb. (to) do sth. / help sb. with sth.","帮助某人做某事","He helps me learn English. / He helps me with my English. 他帮助我学习英语。"],
+["How about doing sth. / What about doing sth.","做某事怎么样？","What about going for a walk? 出去散步怎么样？"],
+["It takes sb. some time to do sth.","做某事花费某人多长时间","It takes me 30 minutes to go to school. 我上学要花30分钟。"],
+["It's time to do sth. / It's time for sth.","到做某事的时间了","It's time to have class. / It's time for class. 该上课了。"],
+["let sb. do sth.","让某人做某事","Let him clean the room. 让他打扫房间。"],
+["lend ... to","把……借给某人","I lend my pen to Lily. 我把钢笔借给莉莉。"],
+["like doing sth. / like to do sth.","喜欢做某事","She likes reading books. / She likes to read books. 她喜欢看书。"],
+["look forward to doing sth.","期待做某事（to是介词，后接doing）","We look forward to meeting you. 我们期待见到你。"],
+["mind doing sth.","介意做某事","Do you mind opening the window? 你介意打开窗户吗？"],
+["pay ... for ...","为……支付多少钱","I paid 20 yuan for the bag. 我花20元买了这个包。"],
+["practice doing sth.","练习做某事","He practices speaking English every day. 他每天练习说英语。"],
+["provide sb. with sth. / provide sth. for sb.","向某人提供某物","The school provides students with books. = The school provides books for students. 学校为学生提供书籍。"],
+["spend ... on sth. / spend ... (in) doing sth.","花费时间或金钱在某事上","I spend one hour on homework. / I spend one hour doing homework. 我花一个小时做作业。"],
+["thanks for doing sth.","感谢做某事","Thanks for helping me. 谢谢你帮助我。"],
+["want to do sth.","想要做某事","They want to visit the museum. 他们想去参观博物馆。"],
+["would like to do sth.","想要做某事","I would like to drink some water. 我想喝点水。"]
+];
+/* 语法底座：词性 → 句子成分 → 五种基本句型，零基础按顺序看 */
+var GRAM_BASE=[
+{t:'第一步：词性——这个词在句子里干什么',
+ d:'词性就是"分工"。同一个词放在不同位置，词性可能变；先认出词性，才能看懂句子。',
+ rows:[['名词 n.','人、东西、地方、想法','Tom, apple, school, happiness'],
+       ['动词 v.','动作或状态','eat, run, be, like'],
+       ['形容词 adj.','描述"什么样的"','good, tall, beautiful'],
+       ['副词 adv.','修饰动词/形容词，多问"怎样、多"','quickly, very, often'],
+       ['代词 pron.','代替名词','I, you, he, it, they'],
+       ['介词 prep.','放在名词前，表示时间/地点/方式','in, on, at, with'],
+       ['连词 conj.','连接词或句子','and, but, because'],
+       ['冠词 art.','放在名词前','a, an, the']],
+ tip:'记法：名词是"东西"，动词是"动作"，形容词是"什么样"，副词是"怎么样地"。'},
+{t:'第二步：句子成分——谁、做什么、做到谁',
+ d:'拿中文打比方最好懂：小明 吃 苹果 → 谁 / 做什么 / 什么东西，对应英语的主语、谓语、宾语。',
+ rows:[['主语','"谁"或"什么东西"，一般在句子最前面','I like music.'],
+       ['谓语','"做什么"或"是什么"，一定是动词','Birds fly.'],
+       ['宾语','动作的对象，跟在及物动词后','I like music.'],
+       ['表语','说明主语"是什么/什么样"，跟在 be 后','He is a teacher.'],
+       ['定语','修饰名词，说明"哪一个/什么样的"','a good book'],
+       ['状语','修饰动词，说明时间地点方式','He runs fast.']],
+ tip:'找主干三步：先找谓语动词（会随时间变化的那个词）→ 再找"谁做这个动作"→ 再看"动作给谁"。剩下都是修饰，先用括号括起来不看。'},
+{t:'第三步：五种基本句型——所有长句子的骨架',
+ d:'英语再长的句子，也是从这五种句型长出来的。认准这五个，长难句就拆得动。',
+ rows:[['① 主 + 系 + 表','主语 + be + 说明主语的成分','He is a teacher. 他是一名老师。'],
+       ['② 主 + 谓（不及物）','动词后面不直接跟宾语','Birds fly. 鸟会飞。'],
+       ['③ 主 + 谓 + 宾','动作直接作用在对象上','I like music. 我喜欢音乐。'],
+       ['④ 主 + 谓 + 间宾 + 直宾','"给谁"在前，"给什么"在后','She gave me a book. 她给了我一本书。'],
+       ['⑤ 主 + 谓 + 宾 + 宾补','宾补补充说明宾语怎么样','We made him captain. 我们让他当队长。']],
+ tip:'七上最常用的是 ① 和 ③：be 动词句 + 主语+动词+宾语。写作文时先把这两种写对，再学加连接词。'}
+];
+/* 答题方法：阅读五大题型 + 完形三步 + 语篇填空规则 */
+var METHOD_READ=[
+{t:'细节理解题',q:'What / When / Where / Who / How much ...',
+ steps:['读题干，圈定关键词（人名、数字、专有名词、时间地点）。','回到原文定位原句，多为同词复现或同义替换。','比对选项：答案多与原文"长得像"但有细微改写。'],
+ warn:'凭常识选最容易错；警惕偷换概念、张冠李戴、扩大缩小范围。数字题要回原文逐项核对。'},
+{t:'推理判断题',q:'What can we learn from ...? / How would sb. feel?',
+ steps:['找依据：回原文找能支撑推断的事实句（动作、语言、心理描写）。','不越界：推断必须基于原文 + 合乎逻辑，不能主观臆断。','用排除法：去掉原文照搬项、无中生有项、过度引申项。'],
+ warn:'正确项常是含蓄表达的同义转述；人物情感题抓形容词、副词和动作描写。'},
+{t:'词义猜测题',q:'What does the underlined word "..." mean?',
+ steps:['看上下文：优先找该词所在句及前后一句的解释、并列、转折、因果线索。','看构词或常识：拆词缀、结合生活经验。','把选项意思代入原句，通顺且合逻辑的才是答案。'],
+ warn:'常考熟词僻义（spare、stand 等）；代词指代要向前找最近的、性别数一致的名词。'},
+{t:'主旨大意 / 标题题',q:'What is the text mainly about? / What\'s the best title?',
+ steps:['抓主题句：优先看首段末句、各段首句、末段总结句。','看高频词：全文反复出现的核心名词就是主题。','看范围：标题不能太大（以偏概全）也不能太小（以全概偏）。'],
+ warn:'堆砌细节的选项不是主旨；写作目的题答案多为 To encourage / To explain / To share 这类不定式。'},
+{t:'五选五句子还原',q:'从五个选项中选出能填入文中空缺处的句子',
+ steps:['通读全文，先弄清主题和行文顺序（时间、总分、递进）。','看空位：段首多总起或设问，段中多承上启下，段末多总结。','找衔接：代词 it/they/this、逻辑词 but/also/so、同词复现、句式一致。','代入通读一遍，检查全文是否连贯。'],
+ warn:'选项里的代词必须能在前文找到指代对象；两个选项都通时，看谁与上下文形成词汇链、逻辑链。'}
+];
+var METHOD_CLOZE={
+ steps:['通读全文，抓主线：忽略空格读一遍，弄清"谁、发生了什么、结果如何、心情怎样"。','逐空填词，先易后难：按"固定搭配 → 词义辨析 → 上下文逻辑"判断；拿不准的先跳过，常在后文找到提示。','代入复读，检查连贯：把答案带回去读一遍，查时态一致、代词指代、逻辑通顺、情感合理。'],
+ tip:'完形填空的答案往往"瞻前顾后"——约六成的空能在上下文找到直接线索。特别留意情感线：主人公心理变化常是串联好几个空的暗线。'}
+var METHOD_GAP={
+ changes:[['形容词 → 副词','加 -ly','careful → carefully, quick → quickly'],
+          ['名词 → 形容词','加 -ful / -less / -ous / -y','care → careful, hope → hopeless, rain → rainy'],
+          ['动词 → 名词','加 -ment / -tion / -er','develop → development, teach → teacher'],
+          ['形容词 → 名词','加 -ness / -ity','happy → happiness, able → ability'],
+          ['名词复数','some / many / one of the + 最高级 后面用复数','one of the easiest ways'],
+          ['动词时态','叙事语篇多用一般过去时','catch → caught, travel → travelled'],
+          ['动词 -ing','介词后、keep 后用动名词','by selling, keep working'],
+          ['比较级最高级','than 用比较级；one of the + 最高级','harder than, the greatest']],
+ pos:['前面是 a / an / the / 形容词 → 大概率填名词','前面是主语、后面没有宾语 → 填动词','修饰动词、或放在 be 后作表语 → 填形容词','修饰形容词或动词、表示程度方式 → 填副词'],
+ verse:'盲填口诀：冠词看泛指特指，介词靠固定搭配，连词依逻辑关系，定从先找先行词，there be / it 做主语要记牢。',
+ tip:'盲填高频答案就集中在 a/an/the、of/with/about/at/as、and/but/because/to、that/which/who、is/are/it/there 这几类，优先往这些上想。'}
+/* 中考写作：四类框架 + 加分句型 + 避坑清单 */
+var WRITE_FRAME=[
+{t:'模板 A · 应用文 / 征文',use:'校刊投稿、给专栏写稿、介绍类文章',
+ rows:[['开头','承接已给首句，点明写作目的','Reading plays an important role in my English learning. Here are some ways it helps.'],
+       ['主体','分点阐述，每点用连接词引出','Firstly, ... Secondly, ... Thirdly, ... What\'s more, ...'],
+       ['结尾','总结升华，呼应主题','In a word, reading brings me not only much joy but also great interest in English learning.']]},
+{t:'模板 B · 发言稿',use:'演讲稿、招募伙伴、活动发言',
+ rows:[['称呼','开头已给','Hello, everyone!'],
+       ['引入','承接已给首句','I\'m looking for a partner. Now let me tell you what I hope for.'],
+       ['主体','逐条回应提示，用 First/Second/Third 分层','First, ... Second, ... because ... Third, ... so that ...'],
+       ['互动邀请','发出号召','If you\'re interested, please talk to me after class!'],
+       ['结束语','已给','Thanks for listening!']]},
+{t:'模板 C · 记叙文',use:'记一次活动、一次经历、一天的生活',
+ rows:[['开头','交代时间、地点、人物','Last Saturday, our class went on a trip to ...'],
+       ['发展','按时间顺序叙述经过','At first, ... Then, ... After that, ... Finally, ...'],
+       ['结尾','谈感受、升华','What a wonderful day! I learned a lot from it.']]},
+{t:'模板 D · 观点类',use:'二选一、谈看法、说明选择理由',
+ rows:[['开头','承接首句，明确表态','Some students like to study alone. As for me, I like studying alone better.'],
+       ['主体','用 Firstly/Secondly 列理由，每点配细节','Firstly, studying alone helps me ... Secondly, when I study alone, I can ...'],
+       ['结尾','总结观点','I think studying alone is really a good way and it will benefit me a lot.']]}
+];
+var WRITE_PLUS=[
+['定语从句','先行词 + that/which/who + 从句','This is a wonderful story that everyone should know.'],
+['时间状语从句','when / whenever / as','When the bell rings, students walk out of the classroom.'],
+['原因/条件状语从句','because / if','If you\'re interested, please talk to me after class!'],
+['宾语从句','主句 + (that) + 陈述句','I really hope our school can organize more of them.'],
+['强调 / 程度','not only ... but also ... / so ... that ...','Reading brings me not only much joy but also great interest.'],
+['动名词作主语','Doing ... is ...','Studying alone helps me learn to solve problems on my own.'],
+['谚语引用','As the saying goes ...','As the saying goes, "Two heads are better than one."'],
+['比较级','more and more ...','I become more and more confident in my study.']
+];
+var WRITE_TRAPS=[
+['时态混乱','一般现在时和过去时混用','审题时先定时态，全文统一'],
+['逻辑断裂','段落之间没有连接','强制使用 Firstly / Secondly / Besides / In a word'],
+['要点遗漏','题目三个要点只写了两个','审题时列清单，写完逐条打勾'],
+['字数失误','少于 80 或多于 120 词','往 100 词左右写最稳'],
+['真实信息','出现真实姓名、校名','一律用 Li Hua 或化名'],
+['中式英语','I very like it / I am convenient','优先用背熟的句型，不确定就换简单说法']
+];
+
 var state={view:'book',grade:'7上',unit:null,tab:'课文',wsub:'guide',openDetail:{},openQ:{},openLex:{},qfb:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
 var playing={id:null,timer:null,pos:0,dur:0};
 var LSN={};
@@ -4128,9 +4304,67 @@ function drawProgress(i,dur){
 }
 </script>
 <script>
+/* ============ 方法速查：把参考资料里的知识点集中成可查手册 ============ */
+function refOpen(title,tag,body,open){
+  return '<details class="mref"'+(open?' open':'')+'><summary><span class="mrtag">'+tag+'</span><span class="mrt">'+esc(title)+'</span><span class="mrarr">▾</span></summary><div class="mrb">'+body+'</div></details>';
+}
+function refRows(rows){
+  return '<div class="mrgrid">'+rows.map(function(r){
+    return '<div class="mrr"><b>'+annotate(esc(r[0]))+'</b><span>'+annotate(esc(r[1]))+'</span><em>'+annotate(esc(r[2]))+'</em></div>';
+  }).join('')+'</div>';
+}
+function refSteps(steps){return '<ol class="mrol">'+steps.map(function(s){return '<li>'+annotate(esc(s))+'</li>'}).join('')+'</ol>'}
+function renderMethods(){
+  var h='<div class="mrefhead"><b>方法速查</b><span>从自学教程与中考备考资料里抽出来的知识点，按需要点开看，不用背</span></div>';
+
+  // 一、高频搭配
+  var col=COLLOC_G7.map(function(v,i){
+    return '<div class="cwrow"><div class="cwen">'+annotate(esc(v[0]))+'</div><div class="cwzh">'+esc(v[1])+'</div>'+
+      (v[2]?'<div class="cwex">'+annotate(esc(v[2]))+'</div>':'')+
+      '<div class="cwops"><button class="mini b" data-say="'+esc(v[0]).replace(/"/g,'&quot;')+'">朗读搭配</button>'+
+      '<button class="mini g" data-addcol="'+i+'">加入积累本</button></div></div>';
+  }).join('');
+  h+=refOpen('七年级必背固定搭配（29 条）','搭配',
+    '<div class="mrnote">这些是跨单元的高频搭配，课本短语表里不一定收全。看中文回想英文，想不起来就点开下一条。所有搭配都能点单词查音标和意思。</div>'+col,false);
+
+  // 二、语法底座
+  var gb=GRAM_BASE.map(function(g,i){
+    return refOpen(g.t,'语法 '+(i+1),'<div class="mrnote">'+esc(g.d)+'</div>'+refRows(g.rows)+
+      '<div class="mrtipbox">'+esc(g.tip)+'</div>',false);
+  }).join('');
+  h+=refOpen('零基础语法底座：词性 → 句子成分 → 五种基本句型','语法',gb,false);
+
+  // 三、阅读五大题型
+  var rd=METHOD_READ.map(function(m,i){
+    return refOpen(m.t,'题型 '+(i+1),'<div class="mrq">'+esc(m.q)+'</div>'+refSteps(m.steps)+
+      '<div class="mrwarn">易错：'+esc(m.warn)+'</div>',false);
+  }).join('');
+  h+=refOpen('阅读理解五大题型 · 每类都有固定解法','阅读',
+    '<div class="mrnote">先认出题目属于哪一类，再按那一条的步骤走。题干就是题型信号。</div>'+rd,false);
+
+  // 四、完形 + 语篇填空
+  var gap='<div class="mrh">完形填空三步法</div>'+refSteps(METHOD_CLOZE.steps)+'<div class="mrtipbox">'+esc(METHOD_CLOZE.tip)+'</div>'+
+    '<div class="mrh">语篇填空：给词变形怎么变</div>'+refRows(METHOD_GAP.changes)+
+    '<div class="mrh">怎么判断空格要什么词性</div><ul class="mrul">'+METHOD_GAP.pos.map(function(x){return '<li>'+annotate(esc(x))+'</li>'}).join('')+'</ul>'+
+    '<div class="mrtipbox">'+esc(METHOD_GAP.verse)+'</div><div class="mrwarn">'+esc(METHOD_GAP.tip)+'</div>';
+  h+=refOpen('完形填空与语篇填空 · 答题规则','填空',gap,false);
+
+  // 五、中考写作框架
+  var wf=WRITE_FRAME.map(function(f){
+    return refOpen(f.t,'框架','<div class="mrq">适用：'+esc(f.use)+'</div>'+refRows(f.rows),false);
+  }).join('');
+  var wp='<div class="mrh">加分句型（每段 1–2 个就够，不要堆）</div>'+refRows(WRITE_PLUS)+
+    '<div class="mrh">避坑清单</div>'+refRows(WRITE_TRAPS);
+  h+=refOpen('中考作文四类框架 + 加分句型','写作',
+    '<div class="mrnote">七上先把简单句写对；这套框架现在认识一下，到初二初三直接套用。四类分别是应用文/征文、发言稿、记叙文、观点类。</div>'+wf+wp,false);
+
+  h+='<div class="mrend">以上是从自学教程、高频搭配表和河南中考备考资料中摘出的知识点，按需要查阅即可，不必一次背完。</div>';
+  return h;
+}
+
 function renderPractice(){
-  var h='<div class="sect"><button class="'+(state.pracTab==='unit'?'on':'')+'" data-pt="unit">单元练习</button><button class="'+(state.pracTab==='special'?'on':'')+'" data-pt="special">专项练习</button></div>';
-  if(state.pracTab==='unit')h+=renderUnitPrac();else h+=renderSpecialPrac();
+  var h='<div class="sect"><button class="'+(state.pracTab==='unit'?'on':'')+'" data-pt="unit">单元练习</button><button class="'+(state.pracTab==='special'?'on':'')+'" data-pt="special">专项练习</button><button class="'+(state.pracTab==='method'?'on':'')+'" data-pt="method">方法速查</button></div>';
+  if(state.pracTab==='unit')h+=renderUnitPrac();else if(state.pracTab==='method')h+=renderMethods();else h+=renderSpecialPrac();
   return h;
 }
 function renderUnitPrac(){
@@ -4191,6 +4425,20 @@ function renderSpecialPrac(){
 function bindPractice(){
   var body=$('scroller');
   Array.prototype.forEach.call(body.querySelectorAll('[data-pt]'),function(b){b.onclick=function(){state.pracTab=b.getAttribute('data-pt');state.pracUnit=null;state.pracLesson=null;render()}});
+  // 方法速查：朗读搭配 + 加入短语积累本（与单元页共用同一份积累数据）
+  Array.prototype.forEach.call(body.querySelectorAll('[data-say]'),function(b){b.onclick=function(e){
+    e.stopPropagation();if(seq)stopSeq();speak(b.getAttribute('data-say'));
+    b.classList.add('tap');setTimeout(function(){b.classList.remove('tap')},400);
+  }});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-addcol]'),function(b){b.onclick=function(e){
+    e.stopPropagation();
+    var v=COLLOC_G7[parseInt(b.getAttribute('data-addcol'),10)];
+    if(!v)return;
+    if(S.phrases.some(function(x){return x.en===v[0]})){toast('这条搭配已经在积累本里了');return}
+    S.phrases.push({en:v[0],zh:v[1],t:'搭配速查添加',at:Date.now()});save();
+    b.textContent='✓ 已在积累本';b.classList.add('done');
+    toast('已加入短语积累本 · 共 '+S.phrases.length+' 条');
+  }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-unit]'),function(b){b.onclick=function(){
     var id=b.getAttribute('data-unit');
     if(state.pracUnit===id){state.pracUnit=null}else{state.pracUnit=id}
