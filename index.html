@@ -267,12 +267,37 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 .wtask{font-size:12px;color:var(--ink2);line-height:1.75;margin-top:8px;background:var(--blue-soft);border-radius:8px;padding:9px 10px}
 .wtask b{display:block;font-size:10.5px;color:var(--blue);margin-bottom:3px;font-weight:600}
 .waims{margin:8px 0 0;padding-left:16px;font-size:11.5px;color:#4B5563;line-height:1.7}
-.wmethod{background:#fff;border:1px solid #DCE7FA;border-radius:12px;margin-bottom:10px;overflow:hidden}
-.wmethod summary{font-size:12px;color:#2C4B7C;padding:11px 13px;cursor:pointer;list-style:none;line-height:1.5;background:#F7FAFF}
+.wmethod{background:#fff;border:1px solid #BFD3F5;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(47,111,237,.07)}
+.wmethod summary{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#1E3A6E;padding:12px 12px;cursor:pointer;list-style:none;line-height:1.5;background:linear-gradient(135deg,#EAF2FF,#F7FAFF)}
 .wmethod summary::-webkit-details-marker{display:none}
-.wmethod summary:before{content:'\203A  ';font-weight:700;color:var(--blue)}
-.wmethod[open] summary:before{content:'\2039  '}
-.wmethod[open] summary{border-bottom:1px solid #E3EBF8;font-weight:600}
+.wmethod summary:before{content:'4 步法';flex:0 0 auto;font-size:9.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:5px;padding:2px 5px;letter-spacing:.5px}
+.wmethod[open] summary{border-bottom:1px solid #D9E6FA}
+.wmt{flex:1;min-width:0}
+.wmt i{display:block;font-style:normal;font-size:10.5px;font-weight:400;color:#64748B;margin-top:1px}
+.wmv{flex:0 0 auto;font-size:10.5px;font-weight:600;color:var(--blue);background:#fff;border:1px solid #BFD3F5;border-radius:14px;padding:3px 8px;white-space:nowrap}
+.wvopen{display:none}
+.wvclose{display:inline}
+.wmethod[open] .wvopen{display:inline}
+.wmethod[open] .wvclose{display:none}
+.wsub{display:flex;gap:5px;margin-bottom:10px;background:#E9EFF9;border-radius:12px;padding:4px}
+.wsub button{flex:1;border:0;background:transparent;font:inherit;font-size:12.5px;color:#4B5563;padding:8px 4px;border-radius:9px;cursor:pointer;line-height:1.25;font-family:inherit}
+.wsub button em{display:block;font-style:normal;font-size:9.5px;color:#8A93A3;margin-top:2px;font-weight:400}
+.wsub button.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 5px rgba(47,111,237,.16)}
+.wsub button.on em{color:#5B86D8}
+.wstd{background:#FFF7E6;border:1px solid #F0DFB6;border-radius:12px;padding:11px 12px;margin-bottom:10px}
+.wstd h4{margin:0 0 6px;font-size:11.5px;color:#8A5A0B;font-weight:700}
+.wstd p{margin:0 0 6px;font-size:11.5px;line-height:1.75;color:#6B4A12}
+.wstd p:last-child{margin-bottom:0}
+.wstd b{color:#8A5A0B}
+.wstd .wn{background:#fff;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.7}
+.wremind{background:var(--blue-soft);border-radius:9px;padding:9px 10px;font-size:11.5px;line-height:1.75;color:#2C4B7C;margin-bottom:10px}
+.wremind b{color:var(--blue)}
+.ehd b{flex:1;min-width:0}
+.ewc{flex:0 0 auto;font-size:10px;font-weight:600;color:#1F6B45;background:#EAF7F0;border:1px solid #CFEBDD;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ewc.low{color:#A33A2A;background:#FDEDEA;border-color:#F5D2CB}
+.whow{background:#F8FAFD;border:1px solid #E7EDF6;border-radius:10px;padding:10px 11px}
+.whow .whh{font-size:11.5px;font-weight:600;color:#2C4B7C;margin-bottom:5px}
+.whow ol{margin:0;padding-left:17px;font-size:11.5px;line-height:1.8;color:var(--ink2)}
 .wmbody{padding:11px 13px}
 .wmstep{font-size:11.5px;line-height:1.75;color:var(--ink2);margin-bottom:7px}
 .wmstep b{display:inline-block;color:var(--blue);font-weight:600;margin-right:4px}
@@ -1551,33 +1576,55 @@ var EXTRA_QUIZ={
   {type:'单词',kp:'phrase',q:'I need two ______ (piece) of ______ (advice).',o:['pieces; advice','piece; advices','pieces; advices'],a:0,why:'two 后面 piece 用复数 pieces；advice 是不可数名词，不能加 s，用 a piece of advice 计量。',steps:['two 后面 → piece 变复数 pieces','advice 不可数 → 不加 s','短语：two pieces of advice']}
  ]
 };
-/* ============ 写作工坊渲染 ============ */
+/* ============ 写作工坊渲染（写作指导 / 范文精读 两个子标签） ============ */
 function wrSentRow(s){return '<div class="wsent"><span class="wen">'+annotate(esc(s[0]))+'</span><span class="wzh">'+esc(s[1])+'</span></div>'}
-function renderWriting(w){
-  var h='<div class="wtop"><div class="wtag">写作工坊</div><div class="wtt">'+esc(w.topic)+'</div><div class="wtask"><b>写作任务</b>'+esc(w.task)+'</div>';
+function wrWords(a){
+  return (a||[]).join(' ').replace(/[^A-Za-z'’\- ]+/g,' ').split(/\s+/).filter(function(x){return x&&/[A-Za-z]/.test(x)}).length;
+}
+function renderWriting(w,sub){
+  var s=(sub==='model')?'model':'guide',es=w.essays||[],need=w.wmin||80;
+  var h='<div class="wsub">'+
+    '<button class="'+(s==='guide'?'on':'')+'" data-wsub="guide">写作指导<em>思路 · 句式 · 易错</em></button>'+
+    '<button class="'+(s==='model'?'on':'')+'" data-wsub="model">范文精读<em>'+es.length+' 篇 · 字数达标</em></button>'+
+  '</div>';
+  if(s==='model'){
+    var wcs=es.map(function(e){return wrWords(e.en)});
+    h+='<div class="wstd"><h4>字数标准 · 河南（郑州）中考书面表达</h4>'+
+      '<p>河南中考书面表达从 2020 年起由「80 词左右」改为「<b>100 词左右</b>」，满分 20 分，已给出的开头句不计入词数。郑州市中招适应性测试的评分细则写得更直接：<b>词数少于 80 或多于 120，从总分中扣 2 分</b>。</p>'+
+      '<p class="wn">'+(need<=80
+        ? '本单元属七上起步阶段，先按「<b>不少于 80 词</b>」达标，练到 90 词以上更好。下面两篇分别为 <b>'+wcs.join(' 词、')+' 词</b>。'
+        : '本单元起按中考标准「<b>100 词左右</b>」练，下面两篇分别为 <b>'+wcs.join(' 词、')+' 词</b>，都落在 80–120 词的给分区间。')+'</p></div>';
+    h+='<div class="wremind"><b>本单元任务：</b>'+esc(w.task)+'</div>';
+    es.forEach(function(e,i){
+      var n=wrWords(e.en);
+      h+='<div class="essay"><div class="ehd"><span class="ebadge">范文 '+(i+1)+'</span><b>'+esc(e.t)+'</b><span class="ewc'+(n<need?' low':'')+'">'+n+' 词</span></div>';
+      if(e.src)h+='<div class="esrc">'+esc(e.src)+'</div>';
+      h+='<div class="ebody">'+(e.en||[]).map(function(p){return '<p>'+annotate(esc(p))+'</p>'}).join('')+'</div>';
+      if(e.zh&&e.zh.length)h+='<details class="ezh"><summary>看中文译文（对照着读一遍）</summary>'+(e.zh||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</details>';
+      if(e.cmt&&e.cmt.length)h+='<div class="ecmt"><div class="ecmth">文章点评 · 这篇为什么能拿分</div><ul>'+e.cmt.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+      h+='</div>';
+    });
+    h+='<div class="whow"><div class="whh">三遍法用范文（照着写，不用背）</div><ol>'+
+      '<li>只看结构：把每段第一句抄下来，就是你的提纲。</li>'+
+      '<li>换掉内容：人名、地点、活动、时间全换成你自己的，句子骨架不动。</li>'+
+      '<li>回头检查：先数词数够不够，再按「写作指导」最后一条逐项打勾。</li></ol></div>';
+    return h;
+  }
+  h+='<div class="wtop"><div class="wtag">写作任务</div><div class="wtt">'+esc(w.topic)+'</div><div class="wtask"><b>题目要求</b>'+esc(w.task)+'</div>';
   if(w.aims&&w.aims.length)h+='<ul class="waims">'+w.aims.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>';
   h+='</div>';
-  h+='<details class="wmethod"><summary>不会写？先看通用四步法（每个单元都适用）</summary><div class="wmbody">'+
+  h+='<details class="wmethod" open><summary><span class="wmt">不会写？先看通用四步法<i>每个单元都通用 · 点这里可收起</i></span><span class="wmv"><span class="wvopen">收起 ▲</span><span class="wvclose">展开 ▼</span></span></summary><div class="wmbody">'+
     '<div class="wmstep"><b>① 审题</b>圈出三件事：写什么内容、写几句话、用什么时态。初一上册的写作基本都用一般现在时。</div>'+
     '<div class="wmstep"><b>② 列提纲</b>在草稿上写 3 个中文关键词，就是三段：开头点题、中间给两个理由或细节、结尾写感受或打算。</div>'+
     '<div class="wmstep"><b>③ 写句子</b>先用"主语+动词+宾语"写短句，一句只写一件事；再用 and / but / because 把两句连起来，句子立刻变长。</div>'+
     '<div class="wmstep"><b>④ 检查</b>只看四样：be 动词有没有丢、三单加没加 s、名词复数对不对、首字母大写和拼写。</div>'+
-    '<div class="wmtip">写不出来时，回到第 3 部分"可以直接搬进作文的句子"，先抄结构，再换词，最后按第 6 部分自查。</div></div></details>';
+    '<div class="wmtip">写不出来时，回到第 3 部分"可以直接搬进作文的句子"，先抄结构，再换词，最后按第 5 部分自查。</div></div></details>';
   h+='<div class="wsec"><div class="wsh"><i>1</i>写作思路：先想清楚写什么</div><ol class="wol">'+(w.idea||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
   h+='<div class="wsec"><div class="wsh"><i>2</i>结构安排：每一段写什么</div><div class="wstruct">'+(w.struct||[]).map(function(r){return '<div class="wsrow"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+annotate(esc(r[2]))+'</em></div>'}).join('')+'</div></div>';
   h+='<div class="wsec"><div class="wsh"><i>3</i>可以直接搬进作文的句子</div>'+(w.sent||[]).map(wrSentRow).join('')+'</div>';
   h+='<div class="wsec"><div class="wsh"><i>4</i>容易扣分的地方</div>'+(w.tips||[]).map(function(t){return '<div class="wtip">'+esc(t)+'</div>'}).join('')+'</div>';
-  h+='<div class="wsec"><div class="wsh"><i>5</i>照着写：课文骨架 + 例文 + 点评</div>';
-  (w.essays||[]).forEach(function(e,i){
-    h+='<div class="essay"><div class="ehd"><span class="ebadge">例文 '+(i+1)+'</span><b>'+esc(e.t)+'</b></div>';
-    if(e.src)h+='<div class="esrc">'+esc(e.src)+'</div>';
-    h+='<div class="ebody">'+(e.en||[]).map(function(p){return '<p>'+annotate(esc(p))+'</p>'}).join('')+'</div>';
-    if(e.zh&&e.zh.length)h+='<details class="ezh"><summary>看中文译文（对照着读一遍）</summary>'+(e.zh||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</details>';
-    if(e.cmt&&e.cmt.length)h+='<div class="ecmt"><div class="ecmth">文章点评 · 这篇为什么能拿分</div><ul>'+e.cmt.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
-    h+='</div>';
-  });
-  h+='</div>';
-  h+='<div class="wsec"><div class="wsh"><i>6</i>交卷前自查</div><ul class="wcheck">'+(w.check||[]).map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="wsec"><div class="wsh"><i>5</i>交卷前自查</div><ul class="wcheck">'+(w.check||[]).map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'+
+    '<div style="margin-top:10px"><button class="mini b" data-wsub="model">去看本单元 '+es.length+' 篇达标范文 ›</button></div></div>';
   return h;
 }
 /* 阅读理解：把这一题依据的课文原文摆出来，答案就在里面 */
@@ -1762,7 +1809,7 @@ var KP_DEEP={
 var WRITING={
 '7a-s1':{
  topic:'Greetings & Self-introduction 打招呼与自我介绍',
- task:'用 5–8 句话写一段自我介绍，并向新同学问好。要求：有问候、有姓名、会拼写名字、有一句"很高兴认识你"。',
+ task:'用 80 词左右（8–10 句话）写一段自我介绍，并向新同学问好。要求：有问候、有姓名、会拼写名字、有一句"很高兴认识你"。',
  aims:['能把"问候—姓名—拼写—相识"四步说完整','会用 My name is... / I\'m... 两种自我介绍方式','知道 Good morning / Good evening / Good night 各用在什么场合'],
  idea:['先用一句问候开场，定下礼貌的基调：Good morning!','报名字，并主动说清怎么拼写：My name is Emma Miller. E-M-M-A, Emma.','补一句"你可以叫我……"，让语气更亲近：You can call me Emma.','用 Nice to meet you. 收尾，再补一句 Goodbye / See you 更完整'],
  struct:[['开头（1 句）','问候 + 报名字','Good morning! My name is Li Hua.'],
@@ -1772,21 +1819,55 @@ var WRITING={
  tips:['名字和地名首字母一定要大写：emma ✗ → Emma ✓','Nice to meet you 的答语必须加 too，否则会被认为没礼貌','早上见面 Good morning，晚上见面 Good evening，分开时才说 Good night，三个别混'],
  check:['名字、地名大写了吗？','问候语和场景对得上吗？','有没有把 Nice to meet you 的答语写成 Good morning？'],
  essays:[
-  {src:'骨架来源：Starter Unit 1 Section B 1b（Teng Fei 与 Emma 初次见面）',
-   t:'Meeting a new classmate', tzh:'认识一位新同学',
-   en:['Good morning! My name is Emma Miller. I am from the UK.','You can call me Emma. E-M-A, Emma. M-I-L-L-E-R, Miller.','Nice to meet you! I am new here, and I want to make friends with you.'],
-   zh:['早上好！我叫艾玛·米勒，我来自英国。','你可以叫我艾玛。E-M-A，艾玛；M-I-L-L-E-R，米勒。','很高兴认识你！我是新来的，想和你交朋友。'],
-   cmt:['完全照着课文的"问候→姓名→拼写→相识"四步走，读者一眼就知道你是谁，信息不绕弯。','把拼写一个字母一个字母写出来（E-M-A），是课文里最有辨识度的细节，写进短文里显得自然又具体。','结尾加上 I am new here，交代了"为什么来打招呼"，比单纯说 Nice to meet you 更有情境。']},
-  {src:'骨架来源：Starter Unit 1 Section B 1b（Helen 与 Yaming 课前问候）',
-   t:'A short talk before class', tzh:'上课前的一次问候',
-   en:['This morning I meet Wang Yaming at the school gate. I say hello to him and ask how he is.','He says he is fine and asks me the same question. We talk about our new class.','Then the bell rings, so we go to class together. We say goodbye and go in.'],
-   zh:['今天早上我在校门口遇到王亚明。我跟他打招呼，问他好不好。','他说他很好，也问了我同样的问题。我们聊了聊我们的新班级。','接着上课铃响了，于是一起去上课。我们道别后走进教室。'],
-   cmt:['把对话改写成短文，要用 he says / he asks 转述，动词记得加 s，这一步最能练三单。','用 this morning / then / so 三个连接词把四个画面串起来，短文就有了顺序感。','结尾用 say goodbye 呼应开头的 say hello，首尾闭环，是很实用的收尾技巧。']}
- ]
+    {
+      "src": "骨架来源：Starter Unit 1 Section B 1b（Teng Fei 与 Emma 初次见面）",
+      "t": "Meeting a new classmate",
+      "tzh": "认识一位新同学",
+      "en": [
+        "Good morning! My name is Emma Miller. I am from the UK, and now I am a new student in Class Three.",
+        "You can call me Emma. E-M-A, Emma. M-I-L-L-E-R, Miller. My name is easy to spell, so please write it down in your notebook.",
+        "I am twelve years old. I have a small family: my father, my mother and me. I like music, and I can sing many English songs.",
+        "Nice to meet you! I am new here, and I want to make friends with you. Let's help each other and have a good time at school."
+      ],
+      "zh": [
+        "早上好！我叫艾玛·米勒，来自英国，现在是三班的新学生。",
+        "你可以叫我艾玛。E-M-A，艾玛；M-I-L-L-E-R，米勒。我的名字很好拼，请把它写在你的笔记本上。",
+        "我十二岁。我家很小：爸爸、妈妈和我。我喜欢音乐，会唱很多英文歌。",
+        "很高兴认识你！我是新来的，想和你交朋友。我们互相帮助，在学校里过得开心。"
+      ],
+      "cmt": [
+        "开头三句就把「问候、姓名、来自哪里、在哪个班」交代完，信息完整，阅卷老师第一眼就知道你在自我介绍。",
+        "把名字一个字母一个字母拼出来，是课文里最有辨识度的细节，写进短文既具体又自然。",
+        "结尾用 Let's help each other 发出邀请，比只说 Nice to meet you 多走一步，交际目的完成得更彻底。"
+      ]
+    },
+    {
+      "src": "骨架来源：Starter Unit 1 Section B 1b（Helen 与 Yaming 课前问候）",
+      "t": "A short talk before class",
+      "tzh": "上课前的一次问候",
+      "en": [
+        "This morning I meet Wang Yaming at the school gate. I say hello to him and ask how he is.",
+        "He says he is fine, and then he asks me the same question. We are in the same class this term.",
+        "We talk about our new teachers and our new classroom. He tells me his favourite subject is science, and I say mine is English.",
+        "Then the bell rings, so we walk to the classroom together. Before we go in, we say goodbye and smile at each other. I think we will be good friends."
+      ],
+      "zh": [
+        "今天早上我在校门口遇到王亚明。我跟他打招呼，问他好不好。",
+        "他说他很好，接着问了我同样的问题。这学期我们在同一个班。",
+        "我们聊到新老师和我们的新教室。他告诉我他最喜欢的科目是科学，我说我的是英语。",
+        "接着上课铃响了，于是一起走向教室。进教室前，我们道别，互相笑了一下。我想我们会成为好朋友。"
+      ],
+      "cmt": [
+        "把对话改成短文要用 he says / he asks 转述，动词加 s，这一步同时练了三单和间接引语。",
+        "this morning / then / before 三个时间词把四个画面串成一条线，读起来有先后。",
+        "结尾 I think we will be good friends 是「话外之音」，比停在 say goodbye 更有余味。"
+      ]
+    }
+  ]
 },
 '7a-u1':{
  topic:'My personal profile 我的个人档案',
- task:'写一篇 50–70 词的个人档案（交友帖）：姓名、年龄、来自哪里、现在住哪、最喜欢的运动或食物、一个爱好，最后发出交友邀请。',
+ task:'写一篇 80 词以上的个人档案（交友帖）：姓名、年龄、来自哪里、现在住哪、最喜欢的运动或食物、一个爱好，最后发出交友邀请。',
  aims:['能用 5 类信息介绍自己：姓名年龄、家乡现居、家庭宠物、喜好、邀请','会用 and / but 把短句连成长句','知道 play basketball 与 play the guitar 的冠词区别'],
  idea:['第一句先给姓名和年龄，这是档案的"身份证"','第二句交代来自哪里、现在和谁住在哪，注意 from 和 now 的区别','第三句挑 1–2 个喜好，每个喜好后面补一句具体说明（和谁、什么时候、多久一次）','最后一句发出邀请：Would you like to be my friend?'],
  struct:[['开头（1–2 句）','姓名 + 年龄 + 家庭','Hi, I\'m Li Hua, and I\'m 13 years old. I live in Beijing with my parents.'],
@@ -1796,21 +1877,55 @@ var WRITING={
  tips:['be 动词不能丢：I 13 years old ✗ → I am 13 years old ✓','favourite 是英式拼写，别写成 favorate','play + 球类不加 the（play basketball），play + 乐器要加 the（play the guitar）','三单别掉：He like music ✗ → He likes music ✓'],
  check:['每句话都有动词吗（am / is / like / play）？','人和动作对得上吗（he 后面的动词加 s 了吗）？','最后有没有一句邀请？'],
  essays:[
-  {src:'骨架来源：Unit 1 Section B 1b（Pauline 的交友帖）',
-   t:'My profile', tzh:'我的个人档案',
-   en:['Hi, I\'m Li Hua, and I\'m 13 years old. I live in Beijing with my parents and my little sister.','I have a pet dog. His name is Lucky, and he is very friendly. My favourite sport is basketball, and I often play it with my friends after school.','I like music, too. I listen to English songs every evening. Would you like to be my friend?'],
-   zh:['嗨，我叫李华，今年 13 岁。我和爸爸妈妈还有妹妹住在北京。','我有一只宠物狗，他叫 Lucky，非常友好。我最喜欢的运动是篮球，放学后我经常和朋友们一起打。','我也喜欢音乐，每天晚上都听英文歌。你愿意和我做朋友吗？'],
-   cmt:['照搬课文"姓名年龄→家庭宠物→最喜欢的运动→邀请"的顺序，信息一层层加，读者不会乱。','每个爱好后面都补了一句具体说明（He is very friendly / every evening），这是让档案"活起来"的关键。','最后一句用问句收尾，和课文的 Would you like to be my friend? 一模一样，目的明确。']},
-  {src:'骨架来源：Unit 1 Section B 1b（Peter 的交友帖）+ Project 3b 个人档案',
-   t:'A post to my new friends', tzh:'写给新朋友的一则帖子',
-   en:['Hello! My name is Peter Brown. I\'m 13 years old. I\'m from London, in the UK, but now I live in Beijing with my parents.','My favourite food is Beijing roast duck, and my favourite place is the Great Wall. I like music, and I play the guitar in the school band.','I want to make friends from all over the world. Would you like to be my friend?'],
-   zh:['你好！我叫彼得·布朗，13 岁。我来自英国伦敦，但现在和父母住在北京。','我最喜欢的食物是北京烤鸭，最喜欢的地方是长城。我喜欢音乐，在学校乐队弹吉他。','我想和世界各地的朋友交朋友。你愿意和我做朋友吗？'],
-   cmt:['but now 这个词组把"来自哪里"和"现在住哪"分得很清楚，这是本单元最值得学的一处表达。','"食物 + 地点 + 爱好"三样具体信息并列，比只写 I am a good boy 有画面得多。','全篇以 and 并列为主，句子不长但信息密，初一学生完全能照着写。']}
- ]
+    {
+      "src": "骨架来源：Unit 1 Section B 1b（Pauline 的交友帖）",
+      "t": "My profile",
+      "tzh": "我的个人档案",
+      "en": [
+        "Hi, I'm Li Hua, and I'm 13 years old. I live in Beijing with my parents and my little sister.",
+        "I have a pet dog. His name is Lucky, and he is very friendly. He runs to me when I come home.",
+        "My favourite sport is basketball, and I often play it with my friends after school. I am good at it, so I am in the school team.",
+        "I like music, too. I listen to English songs every evening, and I can sing three of them. Would you like to be my friend?"
+      ],
+      "zh": [
+        "嗨，我叫李华，今年 13 岁。我和爸爸妈妈、妹妹住在北京。",
+        "我有一只宠物狗，他叫 Lucky，非常友好。我一回家他就跑过来。",
+        "我最喜欢的运动是篮球，放学后经常和朋友们一起打。我打得不错，所以进了校队。",
+        "我也喜欢音乐，每天晚上听英文歌，还会唱三首。你愿意和我做朋友吗？"
+      ],
+      "cmt": [
+        "四段分别管「身份—宠物—运动—音乐 + 邀请」，每段一个主题，读者不会读乱。",
+        "每个爱好后面都补一句具体说明（He runs to me / I am in the school team），这是让档案「活起来」的关键。",
+        "最后一句问句收尾，和课文的 Would you like to be my friend? 一致，交友目的明确。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 1 Section B 1b（Peter 的交友帖）+ Project 3b 个人档案",
+      "t": "A post to my new friends",
+      "tzh": "写给新朋友的一则帖子",
+      "en": [
+        "Hello! My name is Peter Brown. I'm 13 years old. I'm from London, in the UK, but now I live in Beijing with my parents.",
+        "My father works in a hospital here, and I study in a Chinese school. My Chinese is not good, but I am working on it.",
+        "My favourite food is Beijing roast duck, and my favourite place is the Great Wall. It is very long, and I want to walk on it again.",
+        "I like music, and I play the guitar in the school band. I want to make friends from all over the world. Would you like to be my friend?"
+      ],
+      "zh": [
+        "你好！我叫彼得·布朗，13 岁。我来自英国伦敦，但现在和父母住在北京。",
+        "我爸爸在这里的一家医院工作，我在一所中国学校上学。我的中文不好，但我正在努力学。",
+        "我最喜欢的食物是北京烤鸭，最喜欢的地方是长城。它非常长，我想再去走一次。",
+        "我喜欢音乐，在学校乐队弹吉他。我想和世界各地的朋友交朋友。你愿意和我做朋友吗？"
+      ],
+      "cmt": [
+        "but now 把「来自哪里」和「现在住哪」分得很清楚，这是本单元最值得学的一处表达。",
+        "「食物 + 地点 + 爱好」三样具体信息并列，比只写 I am a good boy 有画面得多。",
+        "My Chinese is not good, but I am working on it 先示弱再表决心，语气真诚，是加分句。"
+      ]
+    }
+  ]
 },
 '7a-u6':{
  topic:'A day in my life 我的一天',
- task:'写一篇 60–80 词的短文，按时间顺序介绍你的一天（上学日或周末）。要求至少用 3 次时间表达，1 次 from...to...。',
+ task:'写一篇 100 词左右的短文，按时间顺序介绍你的一天（上学日或周末）。要求至少用 3 次时间表达，1 次 from...to...。',
  aims:['能用 at / from...to... / after that 串起一天','能写清"几点做什么"，动词与主语保持一致','知道一般现在时配 usually / often / always 这些频率词'],
  idea:['开头一句交代这是哪一天，给全文定范围：On Saturday, I ...','按"早上—下午—晚上"三段推进，每段 2 个活动，每个活动都带时间','用 from...to... 写持续时间，用 after that / then 换场','结尾写睡觉时间或一句感受，把一天收住'],
  struct:[['开头（1 句）','交代哪一天 + 起床时间','On Saturday, I get up at 7:00.'],
@@ -1820,21 +1935,55 @@ var WRITING={
  tips:['时间介词：时刻用 at，某一天用 on，上午下午用 in the morning / afternoon','三单不能掉：Mike get up ✗ → Mike gets up ✓','from...to... 不能写成 from...and...','不要把每句都用 and 开头，换 after that / then 更自然'],
  check:['时间顺序清楚吗（早→午→晚）？','每句的主语和动词形式对得上吗？','from...to... 用对了吗？'],
  essays:[
-  {src:'骨架来源：Unit 6 Section B（Mike 的星期六）',
-   t:'My Saturday', tzh:'我的星期六',
-   en:['I get up at 7:00 on Saturday. I have breakfast from 7:20 to 7:40.','Then I play tennis from 8:00 to 9:00 and swim from 9:30 to 10:30. In the afternoon, I take a rest and have fun in the park.','In the evening, I do my homework and play chess with my father. I go to bed at 9:30.'],
-   zh:['星期六我七点起床，七点二十到七点四十吃早饭。','然后八点到九点打网球，九点半到十点半游泳。下午我休息，在公园玩。','晚上我做作业，和爸爸下棋。九点半上床睡觉。'],
-   cmt:['整篇只有"早上—下午—晚上"三个时间块，每块两件事，结构极稳，照这个架子换内容就能写自己的一天。','from...to... 反复出现三次，时间长度一目了然，这是本单元最该练熟的句式。','每句只写一个动作，句子短却不零碎，初一阶段"写短写对"比"写长写错"划算。']},
-  {src:'骨架来源：Unit 6 Section B 1b（Timo 的学校一天）',
-   t:'One of my school days', tzh:'我的一个上学日',
-   en:['I\'m Li Hua. I live in Beijing with my parents. Every Tuesday, I get up at 6:40 and have breakfast at 7:00.','I walk to school at 7:20. It is only a ten-minute walk. My school begins at 8:00. I have four lessons in the morning and I have lunch at 12:00.','After school, I go to the basketball club. I get home at 5:30. I have dinner at 6:30 and read for an hour. At 9:30, I go to bed.'],
-   zh:['我叫李华，和父母住在北京。每周二我六点四十起床，七点吃早饭。','七点二十我步行去学校，只要十分钟。八点开始上课，上午四节课，十二点吃午饭。','放学后我去篮球社。五点半到家，六点半吃晚饭，然后阅读一小时。九点半上床睡觉。'],
-   cmt:['按课文"起床→上学→上课→午饭→社团→回家→晚饭→阅读→睡觉"的顺序写，信息全但不堆。','It is only a ten-minute walk 这种小细节，让时间表有了生活感，也是阅卷老师愿意多看一句的地方。','全篇靠时间推进，不需要复杂的连接词，写起来稳、读起来清楚。']}
- ]
+    {
+      "src": "骨架来源：Unit 6 Section B（Mike 的星期六）",
+      "t": "My Saturday",
+      "tzh": "我的星期六",
+      "en": [
+        "On Saturday, I get up at seven o'clock. I have breakfast from 7:20 to 7:40, and then I help my mother clean the room.",
+        "At eight, I play tennis with my father. We play from 8:00 to 9:00. After that, I swim from 9:30 to 10:30.",
+        "In the afternoon, I take a rest and have fun in the park with my friends. We fly a kite and run on the grass.",
+        "In the evening, I do my homework and play chess with my father. After that, I watch TV with my parents for half an hour. I go to bed at 9:30. It is a busy but happy day."
+      ],
+      "zh": [
+        "星期六我七点起床。七点二十到七点四十吃早饭，然后帮妈妈打扫房间。",
+        "八点我和爸爸打网球，从八点打到九点。之后九点半到十点半游泳。",
+        "下午我休息一下，和朋友们在公园玩。我们放风筝，在草地上跑。",
+        "晚上我做作业，和爸爸下棋。之后我和爸妈看半小时电视。九点半上床睡觉。这是忙碌但快乐的一天。"
+      ],
+      "cmt": [
+        "「早上—下午—晚上」三块，每块两件事，结构极稳，换个内容就能写自己的一天。",
+        "from...to... 出现三次，时间长度一目了然，这是本单元最该练熟的句式。",
+        "每句只写一个动作，句子短却不零碎；结尾 busy but happy 一句收住全天。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 6 Section B 1b（Timo 的学校一天）",
+      "t": "One of my school days",
+      "tzh": "我的一个上学日",
+      "en": [
+        "I'm Li Hua. I live in Beijing with my parents. Every Tuesday, I get up at 6:40 and have breakfast at 7:00.",
+        "I usually have an egg, some bread and a glass of milk. I walk to school at 7:20. It is only a ten-minute walk, so I am never late.",
+        "My school begins at 8:00. I have four lessons in the morning, and I have lunch at 12:00 with my classmates. In the afternoon, we have two lessons and a PE class.",
+        "After school, I go to the basketball club. I get home at 5:30. I have dinner at 6:30 and read for an hour. At 9:30, I go to bed."
+      ],
+      "zh": [
+        "我叫李华，和父母住在北京。每周二我六点四十起床，七点吃早饭。",
+        "我通常吃一个鸡蛋、一些面包，喝一杯牛奶。七点二十步行去学校，只要走十分钟，所以我从不迟到。",
+        "八点开始上课。上午四节课，十二点和同学一起吃午饭。下午我们有两节课和一节体育课。",
+        "放学后我去篮球社，五点半到家，六点半吃晚饭，然后阅读一小时。九点半上床睡觉。"
+      ],
+      "cmt": [
+        "开头一句交代「哪天、几点起、几点吃早饭」，读者立刻知道这是一份时间表。",
+        "It is only a ten-minute walk 这种小细节，让时间表有了生活感，也是老师愿意多看一句的地方。",
+        "全篇靠时间推进，不需要复杂连接词，写起来稳、读起来清楚，最适合初一模仿。"
+      ]
+    }
+  ]
 },
 '7a-s2':{
  topic:'My schoolbag 我的书包',
- task:'写 40–60 词，介绍你的书包或房间：里面有什么、东西放在哪里。要求至少用 2 次 There is/are，2 个方位介词。',
+ task:'写 80 词左右，介绍你的书包或房间：里面有什么、东西放在哪里。要求至少用 2 次 There is/are，2 个方位介词。',
  aims:['会用 a / an 和数量词写清"有什么"','会用 in / on / under / next to 写清"在哪里"','知道 There is 与 There are 的选择看后面名词'],
  idea:['先整体：我有一个什么样的书包（颜色、大小）','再内部：里面有什么，按"大件→小件"排','再位置：几样东西分别在哪里，用方位介词','最后一句态度：我喜欢它／我每天整理它'],
  struct:[['开头（1 句）','整体印象','I have a blue schoolbag. It is big and nice.'],
@@ -1844,21 +1993,55 @@ var WRITING={
  tips:['a / an 看后面词的读音：an eraser, an apple','There is 后面跟单数，There are 后面跟复数，别混','two pencils 别漏 s','介词后面要跟 the / my + 名词，不能单独用'],
  check:['单复数对了吗？','方位介词用对了吗？','a 和 an 选对了吗？'],
  essays:[
-  {src:'骨架来源：Starter Unit 2 Section A 1a（书包里有什么）',
-   t:'My schoolbag', tzh:'我的书包',
-   en:['I have a blue schoolbag. It is big and nice.','There is a bottle and a cap in it. I have a ruler and two pencils, too. My keys are in the small bag.','My English book is under the bottle. I keep my schoolbag tidy every day.'],
-   zh:['我有一个蓝色的书包，又大又好看。','里面有一个水杯和一顶帽子。我还有一把尺子和两支铅笔。我的钥匙在小袋子里。','我的英语书在水杯下面。我每天都把书包整理好。'],
-   cmt:['先整体（blue, big）再内部（bottle / cap / ruler / pencils），这是"从外到内"的观察顺序，最容易写清楚。','There is a bottle and a cap 正好用上课文的就近原则：紧跟 be 的是单数 bottle，所以用 is。','结尾 keep it tidy 呼应课文里的 tidy，主题不散。']},
-  {src:'骨架来源：Starter Unit 2 Section B 1b（找帽子的对话）',
-   t:'Where is my cap?', tzh:'我的帽子在哪里',
-   en:['This morning I can\'t find my new cap. I ask my mum for help.','My mum asks what colour it is. I say it is red. She asks if it is in my schoolbag, but it isn\'t.','Then we find it under my desk. My mum says I need to keep my room tidy. I say sorry to her.'],
-   zh:['今天早上我找不到我的新帽子，就请妈妈帮忙。','妈妈问它是什么颜色，我说是红色。她问是不是在书包里，可是不在。','后来我们在书桌下面找到了它。妈妈说我需要保持房间整洁，我向她道了歉。'],
-   cmt:['把对话改写成短文，要用 asks / says 转述，动词加 s，这一步同时练了三单和间接引语的意思。','this morning / then 两个时间词把四步串起来，文章就有了推进感。','结尾道歉一句，人物有礼貌，比只写找到了帽子更完整。']}
- ]
+    {
+      "src": "骨架来源：Starter Unit 2 Section A 1a（书包里有什么）",
+      "t": "My schoolbag",
+      "tzh": "我的书包",
+      "en": [
+        "I have a blue schoolbag. It is big and nice, and I take it to school every day.",
+        "There is a water bottle and a cap in it. I have a ruler and two pencils, too.",
+        "My keys are in the small bag in front of the bottle. My English book is under the bottle, and my notebook is next to the keys.",
+        "In the morning, I always check my schoolbag before I leave home. I keep it tidy every day, so I can find everything quickly. I like my schoolbag very much."
+      ],
+      "zh": [
+        "我有一个蓝色的书包，又大又好看，每天背着它去学校。",
+        "里面有一个水杯和一顶帽子。我还有一把尺子和两支铅笔。",
+        "我的钥匙在水杯前面的小袋子里。英语书在水杯下面，笔记本在钥匙旁边。",
+        "早上出门前我总会检查一下书包。我每天都把它整理好，所以找东西很快。我很喜欢我的书包。"
+      ],
+      "cmt": [
+        "先整体（blue, big）再内部（bottle / cap / ruler / pencils），「从外到内」的顺序最容易写清楚。",
+        "There is a water bottle and a cap 用上课文的就近原则：紧跟 be 的是单数 bottle，所以用 is。",
+        "结尾补一句「每天整理、找东西快」，把物品清单变成了生活习惯，文章有了自己的态度。"
+      ]
+    },
+    {
+      "src": "骨架来源：Starter Unit 2 Section B 1b（找帽子的对话）",
+      "t": "Where is my cap?",
+      "tzh": "我的帽子在哪里",
+      "en": [
+        "This morning I can't find my new cap. I ask my mum for help.",
+        "My mum asks what colour it is, and I say it is red. She asks if it is in my schoolbag, but it isn't.",
+        "Then she asks if it is on my bed. It isn't there, either. We look for it under the desk and behind the door.",
+        "At last, we find it under my desk, next to my football. My mum says I need to keep my room tidy. I say sorry to her and put the cap in the box. Now my room looks nice and clean."
+      ],
+      "zh": [
+        "今天早上我找不到我的新帽子，就请妈妈帮忙。",
+        "妈妈问它是什么颜色，我说是红色。她问是不是在书包里，可是不在。",
+        "她又问是不是在我床上，那里也没有。我们在书桌下面、门后面到处找。",
+        "最后我们在书桌下面、足球旁边找到了它。妈妈说我需要保持房间整洁。我向她道了歉，把帽子放进盒子里。现在我的房间又干净又整齐。"
+      ],
+      "cmt": [
+        "三次问答（in the schoolbag / on the bed / under the desk）把「找」的过程写成了小故事，方位介词反复练到。",
+        "either / at last 两个小词让语气连贯，表示「也不」「最后才」，是初中作文很实用的衔接词。",
+        "结尾道歉 + 整理房间，事情有了结果，也照应了课文的 tidy 主题。"
+      ]
+    }
+  ]
 },
 '7a-s3':{
  topic:'On the farm 农场与院子',
- task:'写 50–70 词，介绍一个院子或农场：有哪些动物、各有多少、在哪里。要求用 2 次 There are，1 次 have/has。',
+ task:'写 80 词左右，介绍一个院子或农场：有哪些动物、各有多少、在哪里。要求用 2 次 There are，1 次 have/has。',
  aims:['能写动物的复数形式，包括 goose→geese 这类不规则变化','会用 there be 与 have/has 两种"有"','能用 near / behind / under 说清位置'],
  idea:['用一句欢迎语把读者带进场景：Welcome to ...','先写"有哪些动物"，用复数名词一口气列出来','再写数量和位置：two geese near the fence, five rabbits behind the house','最后用一句提问或感叹收尾，让文章有互动感'],
  struct:[['开头（1 句）','欢迎 + 整体印象','Welcome to my grandpa\'s yard! It is big and green.'],
@@ -1868,22 +2051,56 @@ var WRITING={
  tips:['不规则复数要背：goose→geese, sheep→sheep, child→children','two / some 后面必须复数','tomato plants 里 tomato 作定语用单数','动物是"养"的用 have/has，是"存在"的用 there be'],
  check:['复数形式都对吗？','数量后面的名词加 s 了吗？','there be 和 have 用对了吗？'],
  essays:[
-  {src:'骨架来源：Starter Unit 3 Section B 1b（爷爷的院子）',
-   t:'My grandpa\'s yard', tzh:'爷爷的院子',
-   en:['Welcome to my grandpa\'s yard! It is big and green.','There are many animals here. Two geese and some ducks are near the fence. My grandpa has five rabbits and one dog.','There are also tomato plants and apple trees behind the house. What else can you see?'],
-   zh:['欢迎来到我爷爷的院子！它又大又绿。','这里有很多动物。两只鹅和几只鸭子在栅栏旁边。我爷爷养了五只兔子和一条狗。','房子后面还有西红柿苗和苹果树。你还能看到什么？'],
-   cmt:['完全照课文的"欢迎→动物→数量→植物→提问"顺序写，逻辑最稳，也不容易漏信息。','Two geese 用了不规则复数，是全篇最容易被老师圈出来加分的词。','结尾一句提问把读者拉进来，比干巴巴的陈述更活。']},
-  {src:'骨架来源：Starter Unit 3 Section B 1b（叔叔的农场）',
-   t:'My uncle\'s farm', tzh:'叔叔的农场',
-   en:['Look! This is my uncle\'s farm. It is a big farm, and the grass is so green.','You can see many kinds of animals. He has pigs, horses, cows, ducks, sheep and chickens. Let me count the ducks: one, two, three ... fourteen!','Another duck is behind the big tree. That is my uncle\'s home. It is beautiful.'],
-   zh:['看！这是我叔叔的农场。它是个大农场，草特别绿。','你能看到很多种动物。他养了猪、马、牛、鸭子、绵羊和鸡。让我数数鸭子：一、二、三……十四！','还有一只鸭子在树后面。那是我叔叔的家，很漂亮。'],
-   cmt:['Look! 开头像带读者参观，比 My uncle has a farm 生动得多。','动物一口气列六个复数名词，一看就知道"种类很多"，这是罗列的写法。','数到 fourteen 再补 another duck，是课文最有画面感的一笔，学过来就是自己的亮点。']}
- ]
+    {
+      "src": "骨架来源：Starter Unit 3 Section B 1b（爷爷的院子）",
+      "t": "My grandpa's yard",
+      "tzh": "爷爷的院子",
+      "en": [
+        "Welcome to my grandpa's yard! It is big and green, and there are many animals here.",
+        "Two geese and some ducks are near the fence. My grandpa has five rabbits and one dog. The rabbits are white and the dog is black.",
+        "There are also tomato plants and apple trees behind the house. In spring, my grandpa works in the yard every morning.",
+        "I often help him water the plants after school. The air is fresh and the birds sing in the trees. What else can you see? Come and have a look!"
+      ],
+      "zh": [
+        "欢迎来到我爷爷的院子！它又大又绿，这里有很多动物。",
+        "两只鹅和几只鸭子在栅栏旁边。我爷爷养了五只兔子和一条狗。兔子是白色的，狗是黑色的。",
+        "房子后面还有西红柿苗和苹果树。春天，爷爷每天早上都在院子里干活。",
+        "放学后我经常帮他浇植物。空气很新鲜，鸟儿在树上唱歌。你还能看到什么？来看看吧！"
+      ],
+      "cmt": [
+        "Welcome to ... 开头像带读者参观，比 My grandpa has a yard 生动得多。",
+        "Two geese 用了不规则复数，是全篇最容易被老师圈出来加分的词。",
+        "结尾用问句 + Come and have a look 把读者拉进来，参观的场景一下就活了。"
+      ]
+    },
+    {
+      "src": "骨架来源：Starter Unit 3 Section B 1b（叔叔的农场）",
+      "t": "My uncle's farm",
+      "tzh": "叔叔的农场",
+      "en": [
+        "Look! This is my uncle's farm. It is a big farm, and the grass is so green.",
+        "You can see many kinds of animals here. He has pigs, horses, cows, ducks, sheep and chickens.",
+        "Let me count the ducks: one, two, three ... fourteen! Another duck is behind the big tree. It is fat and it walks slowly.",
+        "My uncle also grows rice and vegetables on the farm. On weekends, I come here and help him feed the animals. That is my uncle's home over there. It is small but very beautiful."
+      ],
+      "zh": [
+        "看！这是我叔叔的农场。它是个大农场，草特别绿。",
+        "你能在这里看到很多种动物。他养了猪、马、牛、鸭子、绵羊和鸡。",
+        "让我数数鸭子：一、二、三……十四！还有一只鸭子在树后面，它很胖，走得很慢。",
+        "叔叔还在农场里种水稻和蔬菜。周末我来到这里帮他喂动物。那边就是叔叔的家，不大但很漂亮。"
+      ],
+      "cmt": [
+        "Look! 开头，加上数鸭子数到 fourteen，读者像跟着你走了一圈，画面感最强。",
+        "动物一口气列六个复数名词，一看就知道「种类很多」，这是罗列式写法。",
+        "结尾把「帮忙喂动物」写进去，文章从「介绍农场」升级成「我喜欢这里」，有了情感。"
+      ]
+    }
+  ]
 }
 ,
 '7a-u2':{
  topic:'My family photo 我的全家福',
- task:'写 60–80 词，介绍一张全家福：照片里有谁、各自在什么位置、外貌性格、一个爱好。要求用 3 个位置词（on the left / on the right / in the middle）。',
+ task:'写 80 词以上，介绍一张全家福：照片里有谁、各自在什么位置、外貌性格、一个爱好。要求用 3 个位置词（on the left / on the right / in the middle）。',
  aims:['能按"位置"组织人物，让读者"看着照片读文章"','会用 He/She is ... and he/she often ... 写人物特点','知道 he 与 she 不能混，动词要跟主语一致'],
  idea:['开头一句说明这是一张什么照片，并点出"我在哪"','按左—右—中间的顺序介绍人物，位置词就是文章的骨架','每个人给两样信息：一个外貌/性格形容词 + 一个常做的动作','结尾一句表达感情：I love my family.'],
  struct:[['开头（1–2 句）','照片 + 我','Here is a photo of my family. I am the girl with a pink hat.'],
@@ -1893,21 +2110,57 @@ var WRITING={
  tips:['he 和 she 别混：妈妈用 she，爸爸用 he','三单加 s：He often play ✗ → plays ✓','形容词前要有 be 动词：She very kind ✗ → She is very kind ✓','on the left 里的 the 不能省'],
  check:['每个人的称呼和 he/she 对上了吗？','位置词至少用了 3 个吗？','每个人是否都有一个具体动作？'],
  essays:[
-  {src:'骨架来源：Unit 2 Section B 1b（Lily 的全家福）',
-   t:'Our family photo', tzh:'我们的全家福',
-   en:['Hi, I\'m Lily. Here is a photo of my big family.','This is my dad, Fred, on the left. He is very handsome, and he often plays tennis with me. My little brother, Sam, is on his knee. He is seven and he really likes chess.','My mum, Jane, is on the right. She is beautiful and kind. My grandparents are in the middle. I love my family.'],
-   zh:['嗨，我是莉莉。这是我们大家庭的照片。','左边这位是我爸爸弗雷德，他很帅，经常和我打网球。我的小弟弟萨姆坐在他膝盖上，他七岁，非常喜欢下棋。','我妈妈简在右边，她美丽又善良。我的祖父母在中间。我爱我的家人。'],
-   cmt:['on the left / on the right / in the middle 像地图一样带着读者看照片，条理最清楚。','每个人物都配"一个外貌 + 一个动作"，人物立刻立起来，不再是名字的罗列。','结尾一句 I love my family，把说明文变成有温度的文章。']},
-  {src:'骨架来源：Unit 2 Section B 1b（要点速览：哥哥与妹妹的不同）',
-   t:'My brother and my sister', tzh:'我的哥哥和妹妹',
-   en:['I have a brother and a sister. We are very different.','My brother is tall, and he has short hair. He is really funny, and he often makes us laugh. My sister is short and she has long brown hair. She really likes reading.','We are all different, but we have a lot of fun together.'],
-   zh:['我有一个哥哥和一个妹妹，我们很不一样。','哥哥很高，留着短发。他很有趣，经常把我们逗笑。妹妹个子矮，留着棕色长发，她非常喜欢读书。','我们各不相同，但在一起很开心。'],
-   cmt:['用"哥哥—妹妹"对照着写，tall / short、short hair / long hair 形成对称，读起来有节奏。','but 一词把"不同"和"开心"连起来，是全文的转折点，也是立意所在。','句子都不长，但每句都有具体信息，是初一阶段最值得模仿的写法。']}
- ]
+    {
+      "src": "骨架来源：Unit 2 Section B 1b（Lily 的全家福）",
+      "t": "Our family photo",
+      "tzh": "我们的全家福",
+      "en": [
+        "Hi, I'm Lily. Here is a photo of my big family.",
+        "This is my dad, Fred, on the left. He is very handsome, and he often plays tennis with me on Sundays.",
+        "My little brother, Sam, is on his knee. He is seven, and he really likes chess. He can play it very well.",
+        "My mum, Jane, is on the right. She is beautiful and kind, and she often helps me with my English.",
+        "My grandparents are in the middle. They are old but happy. We are all different, but I love my family."
+      ],
+      "zh": [
+        "嗨，我是莉莉。这是我们大家庭的照片。",
+        "左边这位是我爸爸弗雷德，他很帅，星期天经常和我打网球。",
+        "我的小弟弟萨姆坐在他膝盖上，他七岁，非常喜欢下棋，下得很好。",
+        "我妈妈简在右边，她美丽又善良，经常帮我学英语。",
+        "我的祖父母在中间。他们年纪大了，但很快乐。我们各不相同，但我爱我的家人。"
+      ],
+      "cmt": [
+        "on the left / on the right / in the middle 像地图一样带着读者看照片，条理最清楚。",
+        "每个人物都配「一个外貌 + 一个动作」（handsome + plays tennis），人物立刻立起来。",
+        "结尾用 but 一转，从「不同」落到「爱」，立意比逐个数人更高。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 2 Section B 1b（要点速览：哥哥与妹妹的不同）",
+      "t": "My brother and my sister",
+      "tzh": "我的哥哥和妹妹",
+      "en": [
+        "I have a brother and a sister. We are very different, but we get on well.",
+        "My brother is tall, and he has short hair. He is really funny, and he often makes us laugh. He likes sports, and he plays football every afternoon.",
+        "My sister is short, and she has long brown hair. She is quiet, and she really likes reading. She reads two books a week.",
+        "I am in the middle. I am not tall or short, and I like both sports and books. We are all different, but we have a lot of fun together."
+      ],
+      "zh": [
+        "我有一个哥哥和一个妹妹。我们很不一样，但相处得很好。",
+        "哥哥很高，留着短发。他很有趣，经常把我们逗笑。他喜欢运动，每天下午都踢足球。",
+        "妹妹个子矮，留着棕色长发。她很安静，非常喜欢读书，一周读两本书。",
+        "我夹在中间，不高也不矮，运动和书都喜欢。我们各不相同，但在一起很开心。"
+      ],
+      "cmt": [
+        "用「哥哥—妹妹—我」三人对照，tall / short、funny / quiet 形成对称，读起来有节奏。",
+        "每个人后面都跟一个具体动作或数字（plays football / two books a week），内容不空。",
+        "but 一词把「不同」和「开心」连起来，是全文的转折点，也是立意所在。"
+      ]
+    }
+  ]
 },
 '7a-u3':{
  topic:'My school 我的学校',
- task:'写 60–80 词，向朋友介绍你的学校：2–3 个建筑及位置、教室里的情况、你最喜欢的地方和原因。要求用 3 个方位表达。',
+ task:'写 80 词以上，向朋友介绍你的学校：2–3 个建筑及位置、教室里的情况、你最喜欢的地方和原因。要求用 3 个方位表达。',
  aims:['能用 there be 介绍"学校有什么"','能用 next to / behind / across from / in front of 说清位置','能写"最喜欢的地方 + because 原因"'],
  idea:['开头先回应对方或总说一句：My school is big and beautiful.','按"运动场—教学楼—食堂"的空间顺序走一遍，每个建筑配一个位置','补一句教室里的细节（多少张桌子、白板在哪）','结尾写最喜欢的地方和原因，文章就有了"我"的态度'],
  struct:[['开头（1 句）','总印象','My school is big and beautiful.'],
@@ -1917,21 +2170,55 @@ var WRITING={
  tips:['There is / There are 看后面紧跟的名词，不看全句','in front of 三个词缺一不可','方位介词后面要跟 the + 名词','介绍"唯一"的建筑用 the，第一次提到用 a'],
  check:['每个建筑的位置都说清了吗？','there is/are 选对了吗？','有没有写出"为什么喜欢"？'],
  essays:[
-  {src:'骨架来源：Unit 3 Section B 1b（Peter 给 Flora 的邮件）',
-   t:'My school', tzh:'我的学校',
-   en:['Hi, Flora. Thanks for your email. My new school is great! It is very beautiful.','There are many modern buildings. There is a large sports field next to the teachers\' building. The classroom building is behind the sports field, and the dining hall is across from it.','My favourite place is the dining hall, because there are many kinds of food. How about your school?'],
-   zh:['嗨，弗洛拉。谢谢你的邮件。我的新学校很棒，非常漂亮。','这里有很多现代化的建筑。教师楼旁边有一个大运动场。教学楼在运动场后面，食堂在运动场对面。','我最喜欢的地方是食堂，因为那里有各种各样的食物。你的学校怎么样？'],
-   cmt:['用邮件的口吻（Hi + Thanks + How about yours）写出"交流感"，不只是干巴巴地介绍。','next to / behind / across from 三个方位词轮换使用，空间关系清楚又不重复。','结尾把问题抛回去，文章立刻有了对话性，这也是课文邮件最值得学的地方。']},
-  {src:'骨架来源：Unit 3 Section B 1b 要点速览（介绍我的学校 / 教室）',
-   t:'Our classroom', tzh:'我们的教室',
-   en:['Our classroom is on the second floor. It is big and clean.','There are 41 desks and a smart whiteboard in it. The whiteboard is in front of the blackboard. We put up notices on the wall at the back of the classroom.','I like our classroom very much, because we study and laugh together here.'],
-   zh:['我们的教室在二楼，又大又干净。','里面有 41 张课桌和一块智能白板。白板在黑板前面。我们把通知贴在教室后面的墙上。','我非常喜欢我们的教室，因为我们在这里一起学习、一起笑。'],
-   cmt:['从"楼层—大小—里面—细节"层层推进，读者跟着走不会乱。','in front of 与 at the back of 一对反义方位词用得好，空间一下就有了前后。','结尾把"喜欢"的理由落在人和事上，比只说喜欢更有说服力。']}
- ]
+    {
+      "src": "骨架来源：Unit 3 Section B 1b（Peter 给 Flora 的邮件）",
+      "t": "My school",
+      "tzh": "我的学校",
+      "en": [
+        "Hi, Flora. Thanks for your email. My new school is great! It is very beautiful.",
+        "There are many modern buildings in it. There is a large sports field next to the teachers' building.",
+        "The classroom building is behind the sports field, and the dining hall is across from it. We have a big library, too. It is next to the classroom building, and there are thousands of books in it.",
+        "My favourite place is the dining hall, because there are many kinds of food and the noodles are delicious. How about your school?"
+      ],
+      "zh": [
+        "嗨，弗洛拉。谢谢你的邮件。我的新学校很棒，非常漂亮。",
+        "里面有很多现代化的建筑。教师楼旁边有一个大运动场。",
+        "教学楼在运动场后面，食堂在运动场对面。我们还有一个大图书馆，就在教学楼旁边，里面有成千上万本书。",
+        "我最喜欢的地方是食堂，因为那里有各种各样的食物，面条很好吃。你的学校怎么样？"
+      ],
+      "cmt": [
+        "用邮件口吻（Hi + Thanks + How about yours）写出「交流感」，不是干巴巴的介绍。",
+        "next to / behind / across from 三个方位词轮换使用，空间关系清楚又不重复。",
+        "结尾把问题抛回去，文章立刻有了对话性，这是课文邮件最值得学的地方。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 3 Section B 1b 要点速览（介绍我的学校 / 教室）",
+      "t": "Our classroom",
+      "tzh": "我们的教室",
+      "en": [
+        "Our classroom is on the second floor. It is big, bright and clean.",
+        "There are 41 desks and a smart whiteboard in it. The whiteboard is in front of the blackboard, and our teacher uses it in every class.",
+        "We put up notices and pictures on the wall at the back of the classroom. There is a small library corner next to the window, and we can read there after class.",
+        "My desk is in the middle of the room, next to my best friend. I like our classroom very much, because we study and laugh together here."
+      ],
+      "zh": [
+        "我们的教室在二楼，又大又亮，还很干净。",
+        "里面有 41 张课桌和一块智能白板。白板在黑板前面，老师每节课都用它。",
+        "我们把通知和图画贴在教室后面的墙上。窗边有一个小图书角，课后我们可以在那里看书。",
+        "我的课桌在教室中间，紧挨着我最好的朋友。我非常喜欢我们的教室，因为我们在这里一起学习、一起笑。"
+      ],
+      "cmt": [
+        "从「楼层—大小—里面—细节」层层推进，读者跟着走不会乱。",
+        "in front of 与 at the back of 一对反义方位词用得好，空间一下有了前后。",
+        "结尾把「喜欢」的理由落在人和事上，比只说喜欢更有说服力。"
+      ]
+    }
+  ]
 },
 '7a-u4':{
  topic:'My favourite subject 我最喜欢的学科',
- task:'写 60–80 词，介绍你最喜欢的学科：是什么、两个理由、一个具体例子、将来的打算。要求用 2 次 because，1 次 but。',
+ task:'写 100 词左右，介绍你最喜欢的学科：是什么、两个理由、一个具体例子、将来的打算。要求用 2 次 because，1 次 but。',
  aims:['能用 because 说清原因，而不是只写 interesting','能用一个具体例子支撑理由（课上做什么、老师怎么样）','能写"将来想做什么"收尾'],
  idea:['开头先铺一句"我学很多科目"，再亮出最喜欢的，形成对比','给两个理由：课堂有趣 / 老师好 / 这科有用，理由后各跟一句具体说明','加一个具体场景：课上我们做什么，我有什么感受','结尾写将来的打算：I want to be ... in the future.'],
  struct:[['开头（2 句）','学了哪些科目 + 最喜欢哪科','I study many subjects. My favourite subject is maths.'],
@@ -1941,21 +2228,55 @@ var WRITING={
  tips:['because 后面要跟完整句子（主语+动词），不能只跟一个词','because 与 so 不能同时出现','favourite 别拼成 favorate；English 首字母大写，其他学科小写','difficult / useful / interesting 前面都要有 be 动词'],
  check:['理由给够两个了吗？','有没有一个具体例子？','结尾写将来打算了吗？'],
  essays:[
-  {src:'骨架来源：Unit 4 Section B 1b（加拿大学生的自述）',
-   t:'My favourite subject', tzh:'我最喜欢的学科',
-   en:['I am a student in China. This term I study Chinese, maths, English, history, PE and IT. I am very busy, but I am happy.','My favourite subject is maths because it is fun. We learn how to work out maths problems in class. It feels like magic.','Maths is very useful in our life, and I want to be a scientist in the future. How about you?'],
-   zh:['我是中国的一名学生。这学期我学语文、数学、英语、历史、体育和信息技术。我很忙，但很快乐。','我最喜欢的学科是数学，因为它很有趣。我们在课上学习怎样解数学题，感觉像变魔术。','数学在生活中非常有用，我将来想当科学家。你呢？'],
-   cmt:['先铺"我学很多科目、很忙"，再亮出最喜欢的，对比之下重点自然突出。','理由不是空话，而是"解题像变魔术"这个具体感受，这是全文最亮的一句。','结尾用问句把话题交给读者，和课文完全一致，写作文时可以直接借。']},
-  {src:'骨架来源：Unit 4 Section B 1b 要点速览（各科的意义）',
-   t:'Every subject is useful', tzh:'每一科都有用',
-   en:['We learn many subjects at school. Every subject is useful in its own way.','Biology helps us understand life. Geography tells us about the world. History is not boring, because it is full of stories. Maths is difficult, but it is very useful.','My favourite subject is history. I want to read more stories about the past.'],
-   zh:['我们在学校学很多科目，每一科都有它自己的用处。','生物帮助我们理解生命，地理告诉我们世界的样貌。历史并不无聊，因为它充满了故事。数学很难，但非常有用。','我最喜欢的学科是历史，我想读更多关于过去的故事。'],
-   cmt:['每一科一句"有什么用"，句式整齐（helps / tells / is full of），特别适合模仿着写。','用 but 写出"难但有用"的辩证，比只说 Maths is difficult 更成熟。','最后落到自己的选择和愿望，避免变成科目清单。']}
- ]
+    {
+      "src": "骨架来源：Unit 4 Section B 1b（加拿大学生的自述）",
+      "t": "My favourite subject",
+      "tzh": "我最喜欢的学科",
+      "en": [
+        "I am a student in China. This term I study Chinese, maths, English, history, PE and IT. Every day I have seven lessons, so I am very busy, but I am happy.",
+        "My favourite subject is maths, because it is fun and it makes me think. We learn how to work out maths problems in class. When I get the right answer, it feels like magic.",
+        "Our maths teacher is patient. She always helps me after class, and she says I am getting better.",
+        "Maths is very useful in our life, and I want to be a scientist in the future. I will work hard at it. How about you? What is your favourite subject?"
+      ],
+      "zh": [
+        "我是中国的一名学生。这学期我学语文、数学、英语、历史、体育和信息技术。每天上午四节课、下午三节课，我很忙，但很快乐。",
+        "我最喜欢的学科是数学，因为它有趣，还能让我动脑。我们在课上学习怎样解数学题，当我算对的时候，感觉像变魔术。",
+        "我们的数学老师很有耐心。她课后总是帮助我，还说我正在进步。",
+        "数学在生活中非常有用，我将来想当科学家。我会为它努力。你呢？你最喜欢哪一科？"
+      ],
+      "cmt": [
+        "第一段把「忙但快乐」交代清楚，为下文「最喜欢数学」铺好了对比。",
+        "理由不是空话，而是「解题像变魔术」这个具体感受，这是全文最亮的一句。",
+        "结尾两个问句把话题交给读者，和课文完全一致，考场上可以直接借。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 4 Section B 1b 要点速览（各科的意义）",
+      "t": "Every subject is useful",
+      "tzh": "每一科都有用",
+      "en": [
+        "We learn many subjects at school. Some of them are easy, and some are difficult, but every subject is useful in its own way.",
+        "Biology helps us understand life. Geography tells us about the world and the people in it. History is not boring, because it is full of stories about great people.",
+        "Maths is difficult, but it is very useful, and we use it every day. English opens a window to the world, so I can talk with people from other countries.",
+        "My favourite subject is history. I want to read more stories about the past, and I want to tell them to my friends. I think every subject can make us better."
+      ],
+      "zh": [
+        "我们在学校学很多科目。有的容易，有的难，但每一科都以自己的方式有用。",
+        "生物帮助我们理解生命，地理告诉我们世界的样貌和那里的人。历史并不无聊，因为它充满了伟人的故事。",
+        "数学很难，但非常有用，我们每天都会用到。英语打开一扇通向世界的窗，所以我能和别的国家的人交谈。",
+        "我最喜欢的学科是历史。我想读更多关于过去的故事，也想讲给朋友听。我认为每一科都能让我们变得更好。"
+      ],
+      "cmt": [
+        "每一科一句「有什么用」，句式整齐（helps / tells / opens），特别适合模仿着写。",
+        "用 but 写出「难但有用」的辩证，比只说 Maths is difficult 更成熟。",
+        "最后落到自己的选择和「每科都能让我们更好」，避免变成科目清单。"
+      ]
+    }
+  ]
 },
 '7a-u5':{
  topic:'School clubs 社团招新与我的社团',
- task:'写 60–80 词：为社团写一段招新文字（或写"我加入的社团"）。要求有一个问句开头、三条活动、时间地点。',
+ task:'写 100 词左右：为社团写一段招新文字（或写"我加入的社团"）。要求有一个问句开头、三条活动、时间地点。',
  aims:['会用问句开头吸引读者（Do you like ...?）','会用 We ... every ... 写活动和时间','知道招新文体要用祈使句（Join us!）'],
  idea:['第一句用问句勾住读者：Do you like reading?','第二段写"我们做什么"，三件事并列，让人看到价值','第三段写时间、地点、联系方式，信息要全','最后一句号召：Join us! / Come and see!'],
  struct:[['开头（1 句）','问句吸引 + 号召','Do you like reading? Join our book club!'],
@@ -1965,21 +2286,55 @@ var WRITING={
  tips:['club 作主语是三单：The club teach ✗ → teaches ✓','时间地点顺序：先地点后时间更自然','招新文用祈使句（Join us!），不要写成 We hope you can join us 这种长句','活动三条并列时，最后一项前用 and'],
  check:['开头有问句吗？','时间、地点、联系方式写全了吗？','动词形式对了吗？'],
  essays:[
-  {src:'骨架来源：Unit 5 Section B 1b（We Want You! 招新海报）',
-   t:'Join our reading club!', tzh:'加入我们的读书社吧！',
-   en:['Do you like reading? Join our book club!','It is more than reading. We act out stories, talk about books and make new friends. Books can open your mind and make you think.','We meet in the library at 4:00 on Tuesdays. Email me at lihua@happymail.com for more information.'],
-   zh:['你喜欢阅读吗？加入我们的读书社吧！','这里不只是阅读。我们表演故事、讨论书籍，还能交到新朋友。书能开阔你的思维，让你思考。','我们每周二 4:00 在图书馆活动。想了解更多，请发邮件到 lihua@happymail.com。'],
-   cmt:['开头一问一号召，是招新文最有效的两句话，读完就想往下看。','It is more than reading 制造"不止于此"的悬念，比直接罗列活动更抓人。','三条活动并列 + 时间地点 + 邮箱，格式完整，可以直接套用到任何社团。']},
-  {src:'骨架来源：Unit 5 Section B 1b 要点速览（野生动物社团）',
-   t:'The club I joined', tzh:'我加入的社团',
-   en:['Our wildlife club is interesting. I joined it last month.','We go to the park and take photos of insects. Last week we discovered a new bird. I am interested in nature, so I like this club.','Now I can tell more than twenty kinds of birds. I want to learn more about them.'],
-   zh:['我们的野生动物社团很有趣，我上个月加入了它。','我们去公园给昆虫拍照。上周我们发现了一种新鸟。我对大自然感兴趣，所以我喜欢这个社团。','现在我能说出二十多种鸟的名字。我想更多地了解它们。'],
-   cmt:['用"现在—上周—现在"的时间线，写出"加入后我变了"的成长故事，比只介绍社团更打动人。','be interested in 与 so 连用，因果关系清清楚楚。','结尾 I want to learn more 留了余味，也为下次写作留了话题。']}
- ]
+    {
+      "src": "骨架来源：Unit 5 Section B 1b（We Want You! 招新海报）",
+      "t": "Join our reading club!",
+      "tzh": "加入我们的读书社吧！",
+      "en": [
+        "Do you like reading? Do you want to make new friends? Join our book club!",
+        "It is more than reading. We act out stories, talk about books and make new friends. Every month we choose one book and read it together. Then we meet and share our ideas.",
+        "Books can open your mind and make you think. Last term we read a story about a brave girl, and we all loved it. Some of us even wrote a new ending for it.",
+        "We meet in the library at 4:00 on Tuesdays. It is a happy hour for us. Email me at lihua@happymail.com for more information. Come and join us!"
+      ],
+      "zh": [
+        "你喜欢阅读吗？你想交新朋友吗？加入我们的读书社吧！",
+        "这里不只是阅读。我们表演故事、讨论书籍，还能交到新朋友。每个月我们选一本书一起读，然后见面分享想法。",
+        "书能开阔你的思维，让你思考。上学期我们读了一个勇敢女孩的故事，大家都很喜欢，有人还给它写了一个新结尾。",
+        "我们每周二 4:00 在图书馆活动，那是我们快乐的一小时。想了解更多请发邮件到 lihua@happymail.com。来吧，加入我们！"
+      ],
+      "cmt": [
+        "两个问句开头，再一句号召，是招新文最有效的三句，读完就想往下看。",
+        "It is more than reading 制造「不止于此」的悬念，比直接罗列活动更抓人。",
+        "加一个具体例子（给故事写新结尾），活动立刻可信；结尾时间、地点、邮箱齐全，格式完整。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 5 Section B 1b 要点速览（野生动物社团）",
+      "t": "The club I joined",
+      "tzh": "我加入的社团",
+      "en": [
+        "Our wildlife club is interesting. I joined it last month, and I have learned a lot.",
+        "We go to the park and take photos of insects and birds. Last week we discovered a new bird near the lake. It was small and yellow, and it sang beautifully.",
+        "Our teacher told us its name and wrote it on the blackboard. I am interested in nature, so I like this club very much.",
+        "Now I can tell more than twenty kinds of birds. I also keep a small notebook and write down what I see. I want to learn more about animals, and I want to protect them."
+      ],
+      "zh": [
+        "我们的野生动物社团很有趣。我上个月加入，已经学到了很多。",
+        "我们去公园给昆虫和鸟拍照。上周我们在湖边发现了一种新鸟，它又小又黄，叫声很好听。",
+        "老师告诉我们它的名字，还写在黑板上。我对大自然感兴趣，所以我非常喜欢这个社团。",
+        "现在我能说出二十多种鸟的名字。我还准备了一个小本子，把看到的记下来。我想更多地了解动物，也想保护它们。"
+      ],
+      "cmt": [
+        "用「上月加入—上周发现—现在能认二十多种鸟」的时间线，写出「加入后我变了」。",
+        "be interested in 与 so 连用，因果关系清清楚楚，是初中作文的常用搭配。",
+        "结尾 protect them 把爱好升到责任，立意比只说 I like it 高一层。"
+      ]
+    }
+  ]
 },
 '7a-u7':{
  topic:'My birthday 我的生日',
- task:'写 60–80 词，介绍你的生日：日期、怎么庆祝、一个特别的细节。要求日期用 on + 序数词。',
+ task:'写 100 词左右，介绍你的生日：日期、怎么庆祝、一个特别的细节。要求日期用 on + 序数词。',
  aims:['会写日期：on 13th June（具体某天用 on）','能用 always / usually 写习惯性动作','能给文章加一个"别人没有"的细节'],
  idea:['第一句直接给日期，不绕弯：My birthday is on ...','写家人或朋友怎么庆祝：吃什么、谁做什么','挑一个特别细节放大写：长寿面 / 种树 / 门上的身高标记','结尾写期待或感受：I always remember that day.'],
  struct:[['开头（1 句）','日期','My birthday is on 13th June.'],
@@ -1989,21 +2344,60 @@ var WRITING={
  tips:['具体某一天用 on，只说到月份用 in','序数词拼写：fifth / eighth / ninth / twelfth，别写成 fiveth','always / usually 放在实义动词前、be 动词后','日期里的日要写成序数词：on 13th June，不写 on 13 June'],
  check:['日期用 on 了吗？序数词拼对了吗？','有没有一个特别的细节？','三单和时态一致吗？'],
  essays:[
-  {src:'骨架来源：Unit 7 Section B 1b（长寿面与种树）',
-   t:'My birthday', tzh:'我的生日',
-   en:['My birthday is on 13th June. On that day, I always eat birthday noodles with eggs.','Long noodles are a symbol of long life. Every year, my family and I take a photo under the big tree in our village.','This year, I want to plant a small tree for my 14th birthday. I would like to watch it grow with me.'],
-   zh:['我的生日在 6 月 13 日。那天我总是吃加鸡蛋的生日面。','长长的面条是长寿的象征。每年我和家人都会在村里的大树下合影。','今年，我想为我的 14 岁生日种一棵小树。我想看着它和我一起长大。'],
-   cmt:['用"面—照片—种树"三样东西撑起全文，比只说 have a party 更有中国味道和个人记忆。','Long noodles are a symbol of long life 是课文金句，用在这里正好解释了习俗的由来。','结尾种树，把"过生日"写成"长大"，立意比同龄人高一格。']},
-  {src:'骨架来源：Unit 7 Section B 1b（朋友的生日聚会）',
-   t:'A birthday party', tzh:'一次生日聚会',
-   en:['My birthday is on 28th July. I usually have a party with my friends to celebrate.','My mother always makes my favourite chocolate cake. Everyone sings the "Happy Birthday" song, and then I make a wish and blow out the candles.','Next, we enjoy the cake and I open all my gifts. My father marks my height on the door every year. It is fun to look at the marks later.'],
-   zh:['我的生日在 7 月 28 日。我通常和朋友们开派对庆祝。','妈妈总会做我最爱的巧克力蛋糕。大家唱《生日快乐》歌，然后我许愿、吹蜡烛。','接下来我们吃蛋糕，我拆开所有礼物。爸爸每年都在门上标记我的身高，以后看那些标记很有意思。'],
-   cmt:['按"蛋糕—唱歌—许愿—吹蜡烛—吃蛋糕—礼物"的顺序写，动作一串接一串，读起来像在现场。','every year 的身高标记这个小细节，让文章有了"年年如此"的温度，这是最打动人的地方。','结尾 It is fun to ... 是很自然的收句方式，比硬写 I am happy 更耐读。']}
- ]
+    {
+      "src": "骨架来源：Unit 7 Section B 1b（长寿面与种树）",
+      "t": "My birthday",
+      "tzh": "我的生日",
+      "en": [
+        "My birthday is on 13th June. On that day, I always eat birthday noodles with eggs.",
+        "Long noodles are a symbol of long life, so my grandmother makes them for me every year. She says they will bring me good luck.",
+        "Every year, my family and I take a photo under the big tree in our village. In the photo, I am always taller than the year before.",
+        "This year, I want to plant a small tree for my 14th birthday. I would like to watch it grow with me. When I am eighteen, it will be a big tree. I think that is the best gift."
+      ],
+      "zh": [
+        "我的生日在 6 月 13 日。那天我总是吃加鸡蛋的生日面。",
+        "长长的面条是长寿的象征，所以奶奶每年都给我做。她说这会给我带来好运。",
+        "每年我和家人都会在村里的大树下拍一张照片。照片里，我总比前一年高一点。",
+        "今年，我想为我的 14 岁生日种一棵小树。我想看着它和我一起长大。等我十八岁时，它会长成一棵大树。我觉得那是最好的礼物。"
+      ],
+      "cmt": [
+        "用「面—照片—种树」三样东西撑起全文，比只说 have a party 更有中国味道和个人记忆。",
+        "Long noodles are a symbol of long life 是课文金句，用在这里正好解释了习俗的由来。",
+        "结尾种树把「过生日」写成「长大」，立意比同龄人高一格。"
+      ]
+    },
+    {
+      "src": "骨架来源：Unit 7 Section B 1b（朋友的生日聚会）",
+      "t": "A birthday party",
+      "tzh": "一次生日聚会",
+      "en": [
+        "My birthday is on 28th July. I usually have a party with my friends to celebrate. This year, six friends come to my home.",
+        "My mother always makes my favourite chocolate cake. Everyone sings the Happy Birthday song, and then I make a wish and blow out the candles.",
+        "Next, we enjoy the cake and I open all my gifts. My best friend gives me a storybook, and I like it very much.",
+        "Then we take a lot of photos together. My father marks my height on the door every year. It is fun to look at the marks later. I am always happy on that day."
+      ],
+      "zh": [
+        "我的生日在 7 月 28 日。我通常和朋友们开派对庆祝。今年有六个朋友来我家。",
+        "妈妈总会做我最爱的巧克力蛋糕。大家唱《生日快乐》歌，然后我许愿、吹蜡烛。",
+        "接下来我们吃蛋糕，我拆开所有礼物。最好的朋友送了我一本故事书，我非常喜欢。",
+        "我们还一起拍了很多照片。爸爸每年都在门上标记我的身高。以后看那些标记很有意思。那一天我总是很快乐。"
+      ],
+      "cmt": [
+        "按「蛋糕—唱歌—许愿—吹蜡烛—吃蛋糕—礼物」的顺序写，动作一串接一串，读起来像在现场。",
+        "朋友送书这个具体礼物，比写 many gifts 更能看出关系好。",
+        "every year 的身高标记让文章有了「年年如此」的温度，结尾 It is fun to... 收得自然。"
+      ]
+    }
+  ]
 }
 };
 
-var state={view:'book',grade:'7上',unit:null,tab:'课文',openDetail:{},openQ:{},openLex:{},qfb:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
+/* 写作字数标准：河南中考书面表达自 2020 年起由「80 词左右」改为「100 词左右」，满分 20 分；
+   郑州市中招适应性测试评分细则：词数少于 80 或多于 120，从总分中扣 2 分。
+   七上起步单元（Starter 1~3 与 Unit 1~3）先按不少于 80 词达标，Unit 4 起按 100 词左右要求。 */
+var WMIN={'7a-s1':80,'7a-s2':80,'7a-s3':80,'7a-u1':80,'7a-u2':80,'7a-u3':80,'7a-u4':100,'7a-u5':100,'7a-u6':100,'7a-u7':100};
+(function(){for(var k in WMIN){if(WRITING[k])WRITING[k].wmin=WMIN[k]}})();
+var state={view:'book',grade:'7上',unit:null,tab:'课文',wsub:'guide',openDetail:{},openQ:{},openLex:{},qfb:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
 var playing={id:null,timer:null,pos:0,dur:0};
 var LSN={};
 var REC={};
@@ -3122,7 +3516,7 @@ function renderUnit(u){
     }).join(''):'<div class="empty">本单元语法待导入</div>';
   } else if(state.tab==='写作'){
     var wr=WRITING[u.id];
-    h+=wr?renderWriting(wr):'<div class="empty">本单元写作指导待补充</div>';
+    h+=wr?renderWriting(wr,state.wsub):'<div class="empty">本单元写作指导待补充</div>';
   } else {
     var qs=[];
     (c.lessons||[]).forEach(function(l,li){
@@ -3176,7 +3570,11 @@ function recGuard(){
 }
 function bindUnit(){
   var body=$('scroller');
-  Array.prototype.forEach.call(body.querySelectorAll('[data-t]'),function(b){b.onclick=function(){state.tab=b.getAttribute('data-t');render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-t]'),function(b){b.onclick=function(){state.tab=b.getAttribute('data-t');state.wsub='guide';render()}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-wsub]'),function(b){b.onclick=function(){
+    var v=b.getAttribute('data-wsub');if(v===state.wsub)return;
+    state.wsub=v;state._rTab=null;render();
+  }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-det]'),function(b){b.onclick=function(){
     var i=b.getAttribute('data-det'),k=state.unit+'_'+i;state.openDetail[k]=!state.openDetail[k];
     if(state.openDetail[k]){S.lastLessonByUnit=S.lastLessonByUnit||{};S.lastLessonByUnit[state.unit]=parseInt(i,10);save()}
