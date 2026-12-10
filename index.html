@@ -260,6 +260,91 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 .rules .rr b{flex:0 0 52px;color:var(--ink);font-weight:600}
 .rules .rr span{flex:1;color:var(--ink2)}
 .rules .rtip{margin-top:9px;padding-top:8px;border-top:1px dashed #C9D8F5;font-size:11px;color:var(--mut)}
+/* 写作工坊 */
+.wtop{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.wtag{display:inline-block;font-size:10px;color:#fff;background:var(--blue);border-radius:5px;padding:2px 7px;letter-spacing:.5px}
+.wtt{font-size:15px;font-weight:600;margin-top:7px;line-height:1.45}
+.wtask{font-size:12px;color:var(--ink2);line-height:1.75;margin-top:8px;background:var(--blue-soft);border-radius:8px;padding:9px 10px}
+.wtask b{display:block;font-size:10.5px;color:var(--blue);margin-bottom:3px;font-weight:600}
+.waims{margin:8px 0 0;padding-left:16px;font-size:11.5px;color:#4B5563;line-height:1.7}
+.wmethod{background:#fff;border:1px solid #DCE7FA;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.wmethod summary{font-size:12px;color:#2C4B7C;padding:11px 13px;cursor:pointer;list-style:none;line-height:1.5;background:#F7FAFF}
+.wmethod summary::-webkit-details-marker{display:none}
+.wmethod summary:before{content:'\203A  ';font-weight:700;color:var(--blue)}
+.wmethod[open] summary:before{content:'\2039  '}
+.wmethod[open] summary{border-bottom:1px solid #E3EBF8;font-weight:600}
+.wmbody{padding:11px 13px}
+.wmstep{font-size:11.5px;line-height:1.75;color:var(--ink2);margin-bottom:7px}
+.wmstep b{display:inline-block;color:var(--blue);font-weight:600;margin-right:4px}
+.wmtip{font-size:11px;line-height:1.7;color:#1F6B45;background:#EDF9F2;border-radius:8px;padding:7px 9px;margin-top:2px}
+.wsec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.wsh{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.wsh i{flex:0 0 18px;height:18px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:10.5px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wol{margin:0;padding-left:18px;font-size:12px;line-height:1.8;color:var(--ink2)}
+.wol li{margin-top:4px}
+.wstruct{display:flex;flex-direction:column;gap:8px}
+.wsrow{display:flex;flex-direction:column;gap:3px;padding:9px 10px;background:#F8FAFD;border-radius:9px;border:1px solid #EEF2F8}
+.wsrow b{font-size:11.5px;color:var(--blue);font-weight:600}
+.wsrow span{font-size:11.5px;color:var(--mut);line-height:1.6}
+.wsrow em{font-style:normal;font-size:12px;color:var(--ink2);line-height:1.65}
+.wsent{padding:8px 0;border-bottom:1px dashed #EEF1F6}
+.wsent:last-child{border-bottom:0;padding-bottom:0}
+.wsent .wen{display:block;font-size:13px;line-height:1.6}
+.wsent .wzh{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.wtip{font-size:11.5px;line-height:1.7;color:#7A5217;background:var(--amber-soft);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.wtip:last-child{margin-bottom:0}
+.essay{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:10px}
+.essay:last-child{margin-bottom:0}
+.ehd{display:flex;align-items:center;gap:7px;padding:10px 11px;background:linear-gradient(135deg,#F3F7FF,#EFF6F3);border-bottom:1px solid var(--line)}
+.ebadge{flex:0 0 auto;font-size:10px;color:#fff;background:#2F6FED;border-radius:5px;padding:2px 6px}
+.ehd b{font-size:13px;line-height:1.4}
+.esrc{font-size:10.5px;color:var(--mut);padding:7px 11px 0;line-height:1.5}
+.ebody{padding:7px 11px 0}
+.ebody p{font-size:13px;line-height:1.85;margin-bottom:6px}
+.ezh{margin:2px 11px 0}
+.ezh summary{font-size:11px;color:var(--blue);cursor:pointer;padding:5px 0;list-style:none}
+.ezh summary::-webkit-details-marker{display:none}
+.ezh summary:before{content:'\25B8 '}
+.ezh[open] summary:before{content:'\25BE '}
+.ezh p{font-size:11.5px;color:#4B5563;line-height:1.8;background:#F8FAFC;border-radius:8px;padding:8px 9px;margin-bottom:5px}
+.ecmt{margin:8px 11px 11px;background:#F6FBF8;border:1px solid #DCEFE5;border-radius:9px;padding:9px 10px}
+.ecmth{font-size:10.5px;font-weight:700;color:#1F6B45;margin-bottom:4px}
+.ecmt ul{margin:0;padding-left:15px}
+.ecmt li{font-size:11.5px;line-height:1.75;color:#2F4F43;margin-top:3px}
+.wcheck{margin:0;padding-left:0;list-style:none;font-size:11.5px;line-height:1.8;color:var(--ink2)}
+.wcheck li:before{content:'\2610  ';color:var(--blue)}
+/* 阅读材料与详细解析 */
+.qmat{margin-top:8px;border:1px solid #DCE7FA;border-radius:9px;background:#F7FAFF;overflow:hidden}
+.qmat summary{font-size:11.5px;color:#2C4B7C;padding:8px 10px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:5px;line-height:1.5}
+.qmat summary::-webkit-details-marker{display:none}
+.qmat summary:before{content:'材料';font-size:9px;font-weight:700;color:#fff;background:#2F6FED;border-radius:4px;padding:1px 5px;letter-spacing:.5px}
+.qmat[open] summary{border-bottom:1px solid #E3EBF8;background:#EFF5FF;font-weight:600}
+.mtxt{padding:9px 11px;font-size:12px;line-height:1.9;color:#334155}
+.mline{margin-bottom:3px}
+.mnote{font-size:10.5px;color:#64748B;padding:0 11px 9px;line-height:1.6}
+.msame{font-size:10.5px;color:#64748B;background:#F7FAFF;border:1px dashed #DCE7FA;border-radius:8px;padding:6px 9px;margin-top:8px;line-height:1.5}
+.fbact{display:flex;gap:7px;margin-top:9px}
+.fbact .mini{flex:1;padding:8px 6px;text-align:center}
+.fbhide{margin-left:auto;border:0;background:rgba(255,255,255,.75);color:inherit;font-size:10.5px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit}
+.fbcollapsed{display:block;width:100%;text-align:left;margin-top:9px;font-size:11.5px;border-radius:9px;padding:8px 10px;cursor:pointer;border:1px solid;font-family:inherit}
+.fbcollapsed.bad{border-color:#F0DCBE;background:#FDF3E2;color:#7A5217}
+.fbcollapsed.ok{border-color:#BEE3CB;background:#EAF7EF;color:#1F6B45}
+.fdeep{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);color:#374151}
+.fdeep .fdh{font-size:11px;font-weight:700;color:#111827;margin-bottom:5px}
+.fdeep .fdp{font-size:11.5px;line-height:1.75;margin-bottom:5px}
+.fdeep .fdp b{font-weight:600;color:#111827}
+.fdeep .fde{background:rgba(255,255,255,.78);border-radius:8px;padding:7px 9px;margin:6px 0}
+.fdeep .fdeg{font-size:11.5px;line-height:1.6;color:#111827}
+.fdeep .fdezh{font-size:10.5px;color:#6B7280;margin:1px 0 6px}
+.fdeep .fdezh:last-child{margin-bottom:0}
+.fdeep .fdb{font-size:11px;line-height:1.7;color:#9A3412;background:#FFF6EE;border-radius:7px;padding:6px 9px;margin-bottom:6px}
+.fdeep .fdt{font-size:11px;line-height:1.7;color:#1F6B45;background:#EDF9F2;border-radius:7px;padding:6px 9px}
+.wxdeep{margin-top:7px}
+.wxdeep summary{font-size:11px;color:var(--blue);cursor:pointer;list-style:none;padding:3px 0;line-height:1.5}
+.wxdeep summary::-webkit-details-marker{display:none}
+.wxdeep summary:before{content:'\203A  ';font-weight:700}
+.wxdeep[open] summary:before{content:'\2039  '}
+.wxdeep .fdeep{margin-top:4px;border-top:1px dashed #EEE3CB;padding-top:7px}
 @media(max-width:480px){
   body{padding:0;background:var(--bg)}
   .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
@@ -1050,7 +1135,7 @@ var CT={
     ],
     quiz:[
      {type:'阅读理解',kp:'reading',q:"How many desks are there in Peter's classroom?",o:['41.','14.'],a:0,why:'原文是 41 desks。'},
-     {type:'单词',kp:'there',q:'Are there ______ lockers in the classroom?',o:['any','some'],a:0,why:'疑问句中一般用 any，some 多用于肯定句。'},
+     {type:'单词',kp:'someany',q:'Are there ______ lockers in the classroom?',o:['any','some'],a:0,why:'这是一般疑问句，空格后是复数名词 lockers，用 any；some 多用于肯定句。'},
      {type:'句子',kp:'there',q:'—Are there any lockers?　—______',o:["No, there aren't.","No, they aren't."],a:0,why:'There be 的否定答语用 there。'},
      {type:'短语',kp:'prep',q:'The smart whiteboard is ______ front of the blackboard.',o:['in','at'],a:0,why:'in front of 在……前面。'}
     ]},
@@ -1142,7 +1227,7 @@ var CT={
     ],
     quiz:[
      {type:'句子',kp:'conj',q:'—Why do you like it?　—______ it is useful.',o:['Because','So'],a:0,why:'回答 why 要用 because，不能用 so。'},
-     {type:'单词',kp:'qword',q:'What ______ subjects do you like?',o:['other','another'],a:0,why:'other 后面接复数名词；another 后接单数名词。'},
+     {type:'单词',kp:'other',q:'What ______ subjects do you like?',o:['other','another'],a:0,why:'空格后面是复数名词 subjects，用 other；another 后面只能跟单数名词。'},
      {type:'单词',kp:'phrase',q:'English is ______. It helps me read books.（有用的）',o:['useful','boring'],a:0,why:'useful 意思是有用的。'}
     ]},
    {id:'l3',lb:'Unit 4  Section B, 1b',dur:142,name:'Section B 1b · 学科的意义',
@@ -1398,6 +1483,8 @@ var KP={
  there:{name:'There be 句型',m:'be 用 is 还是 are 只看紧跟其后的名词：单数用 is，复数用 are；疑问句把 be 提前，答语用 there。'},
  poss:{name:'名词所有格',m:"表示谁的加 's；以 s 结尾的复数只加撇号；两人共有只在最后一个名字后加 's。"},
  conj:{name:'连词 and/but/because',m:'and 并列、but 转折、because 原因；because 回答 why，且不能与 so 同时使用。'},
+ other:{name:'other / another',m:'看空格后面的名词：有 s（复数）用 other，没有 s（单数）用 another；the other 指两者中剩下的那一个。'},
+ someany:{name:'some / any',m:'肯定句用 some；否定句和疑问句一般用 any；表示请求、建议时（Would you like some...?）仍用 some。'},
  modal:{name:'情态动词 can',m:"can 后永远跟动词原形，不随主语变形（不加 s）；否定 can't，疑问把 can 提前，答语用 can / can't。"},
  ordinal:{name:'序数词与日期',m:'第几用序数词：first/second/third 特殊，fifth/eighth/ninth/twelfth 变形，整十变 ie 加 th；具体某天用 on，只到月份用 in。'}
 };
@@ -1464,7 +1551,459 @@ var EXTRA_QUIZ={
   {type:'单词',kp:'phrase',q:'I need two ______ (piece) of ______ (advice).',o:['pieces; advice','piece; advices','pieces; advices'],a:0,why:'two 后面 piece 用复数 pieces；advice 是不可数名词，不能加 s，用 a piece of advice 计量。',steps:['two 后面 → piece 变复数 pieces','advice 不可数 → 不加 s','短语：two pieces of advice']}
  ]
 };
-var state={view:'book',grade:'7上',unit:null,tab:'课文',openDetail:{},openQ:{},openLex:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
+/* ============ 写作工坊渲染 ============ */
+function wrSentRow(s){return '<div class="wsent"><span class="wen">'+annotate(esc(s[0]))+'</span><span class="wzh">'+esc(s[1])+'</span></div>'}
+function renderWriting(w){
+  var h='<div class="wtop"><div class="wtag">写作工坊</div><div class="wtt">'+esc(w.topic)+'</div><div class="wtask"><b>写作任务</b>'+esc(w.task)+'</div>';
+  if(w.aims&&w.aims.length)h+='<ul class="waims">'+w.aims.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>';
+  h+='</div>';
+  h+='<details class="wmethod"><summary>不会写？先看通用四步法（每个单元都适用）</summary><div class="wmbody">'+
+    '<div class="wmstep"><b>① 审题</b>圈出三件事：写什么内容、写几句话、用什么时态。初一上册的写作基本都用一般现在时。</div>'+
+    '<div class="wmstep"><b>② 列提纲</b>在草稿上写 3 个中文关键词，就是三段：开头点题、中间给两个理由或细节、结尾写感受或打算。</div>'+
+    '<div class="wmstep"><b>③ 写句子</b>先用"主语+动词+宾语"写短句，一句只写一件事；再用 and / but / because 把两句连起来，句子立刻变长。</div>'+
+    '<div class="wmstep"><b>④ 检查</b>只看四样：be 动词有没有丢、三单加没加 s、名词复数对不对、首字母大写和拼写。</div>'+
+    '<div class="wmtip">写不出来时，回到第 3 部分"可以直接搬进作文的句子"，先抄结构，再换词，最后按第 6 部分自查。</div></div></details>';
+  h+='<div class="wsec"><div class="wsh"><i>1</i>写作思路：先想清楚写什么</div><ol class="wol">'+(w.idea||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>';
+  h+='<div class="wsec"><div class="wsh"><i>2</i>结构安排：每一段写什么</div><div class="wstruct">'+(w.struct||[]).map(function(r){return '<div class="wsrow"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><em>'+annotate(esc(r[2]))+'</em></div>'}).join('')+'</div></div>';
+  h+='<div class="wsec"><div class="wsh"><i>3</i>可以直接搬进作文的句子</div>'+(w.sent||[]).map(wrSentRow).join('')+'</div>';
+  h+='<div class="wsec"><div class="wsh"><i>4</i>容易扣分的地方</div>'+(w.tips||[]).map(function(t){return '<div class="wtip">'+esc(t)+'</div>'}).join('')+'</div>';
+  h+='<div class="wsec"><div class="wsh"><i>5</i>照着写：课文骨架 + 例文 + 点评</div>';
+  (w.essays||[]).forEach(function(e,i){
+    h+='<div class="essay"><div class="ehd"><span class="ebadge">例文 '+(i+1)+'</span><b>'+esc(e.t)+'</b></div>';
+    if(e.src)h+='<div class="esrc">'+esc(e.src)+'</div>';
+    h+='<div class="ebody">'+(e.en||[]).map(function(p){return '<p>'+annotate(esc(p))+'</p>'}).join('')+'</div>';
+    if(e.zh&&e.zh.length)h+='<details class="ezh"><summary>看中文译文（对照着读一遍）</summary>'+(e.zh||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</details>';
+    if(e.cmt&&e.cmt.length)h+='<div class="ecmt"><div class="ecmth">文章点评 · 这篇为什么能拿分</div><ul>'+e.cmt.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  h+='<div class="wsec"><div class="wsh"><i>6</i>交卷前自查</div><ul class="wcheck">'+(w.check||[]).map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+  return h;
+}
+/* 阅读理解：把这一题依据的课文原文摆出来，答案就在里面 */
+function readingMat(l,idx,open){
+  var sents=((l&&l.text)||[]).filter(function(s){return s&&s.en});
+  var h='<details class="qmat"'+(open?' open':'')+'><summary>阅读材料 · 依据课文「'+esc(l.lb||'')+'」，点开对照原文</summary><div class="mtxt">';
+  sents.forEach(function(s){h+='<div class="mline">'+annotate(esc(s.en))+'</div>'});
+  h+='</div><div class="mnote">答案一定在材料里：先圈题干关键词，再回材料定位那一句，最后和选项对照。</div></details>';
+  return h;
+}
+/* 知识点精讲：每个考点讲透，零基础也能看懂 */
+function deepBlock(q){
+  var d=KP_DEEP[q.kp];if(!d)return '';
+  var h='<div class="fdeep"><div class="fdh">知识点精讲 · '+esc(KP[q.kp]?KP[q.kp].name:q.kp)+'</div>';
+  if(d.def)h+='<div class="fdp">'+esc(d.def)+'</div>';
+  if(d.rule)h+='<div class="fdp"><b>规则：</b>'+esc(d.rule)+'</div>';
+  if(d.eg&&d.eg.length){
+    h+='<div class="fde">'+d.eg.map(function(x){return '<div class="fdeg">'+annotate(esc(x[0]))+'</div><div class="fdezh">'+esc(x[1])+'</div>'}).join('')+'</div>';
+  }
+  if(d.bad&&d.bad.length)h+='<div class="fdb">'+d.bad.map(function(x){return '<div>'+esc(x)+'</div>'}).join('')+'</div>';
+  if(d.tip)h+='<div class="fdt">记住一句话：'+esc(d.tip)+'</div>';
+  return h+'</div>';
+}
+/* ============ 答案解析：知识点精讲（写到零基础也能懂） ============ */
+var KP_DEEP={
+ phrase:{
+  def:'短语是一个"整体"，不能一个词一个词翻译。比如 in front of 不是"在里面+前面+的"，它就是"在……前面"这一个意思。',
+  rule:'背短语时把"英文+中文+一个例句"一起背；用的时候整块搬进句子。还要注意里面的动词会不会变形：主语是 he/she/it 时，take a shower 要变 takes a shower。',
+  eg:[['We put up notices on the wall.','我们把通知贴在墙上。（put up 张贴）'],['I am interested in nature.','我对大自然感兴趣。（be interested in 对……感兴趣）'],['I want to join the art club.','我想加入美术社。（want to do sth 想做某事）']],
+  bad:['✗ I want join the club. → ✓ want to join（to 不能丢）','✗ I am interested on music. → ✓ interested in','✗ He take a shower. → ✓ takes a shower（三单）'],
+  tip:'先想中文意思，再想"这个词组固定长什么样"，最后检查动词形式。'
+ },
+ be:{
+  def:'be 动词就是 am / is / are，意思是"是"。它像一面镜子，要跟着前面的主语变样子。',
+  rule:'我用 am，你用 are，is 连着他她它；单数的人或物用 is，复数用 are。变疑问把 be 提到句首，变否定在 be 后面加 not，答语末尾不缩写（Yes, I am. 不说 Yes, I\'m.）。',
+  eg:[['I am a student.','我是一名学生。'],['He is from the US.','他来自美国。'],['They are my friends.','他们是我的朋友。']],
+  bad:['✗ I is a student. → ✓ I am','✗ He are my brother. → ✓ He is','✗ They is in Class One. → ✓ They are'],
+  tip:'先圈出主语，再选 am/is/are，最后读一遍。看到 I 就写 am，基本不会错。'
+ },
+ plural:{
+  def:'英语里说"两个或更多"时，名词要变样子，这就是复数。汉语说"两支铅笔"不用变，英语必须变：two pencils。',
+  rule:'一般加 -s（book→books）；以 s/x/ch/sh 结尾加 -es（box→boxes, watch→watches）；辅音字母+y 把 y 变 i 加 es（study→studies）；不规则要单独记：man→men, tooth→teeth, goose→geese, child→children, sheep→sheep。',
+  eg:[['two pencils','两支铅笔'],['three boxes','三个盒子'],['five rabbits','五只兔子']],
+  bad:['✗ two pencil → ✓ two pencils','✗ some tomato → ✓ some tomatoes','✗ three goose → ✓ three geese'],
+  tip:'看到 two / three / some / many / a lot of，先问一句"这个词能数吗"；能数就要变复数。'
+ },
+ third:{
+  def:'一般现在时里，如果主语是"他/她/它"，或者"某一个人、某一件东西"，动词要加 -s 或 -es，这叫第三人称单数（简称"三单"）。',
+  rule:'主语 I / you / we / they 或两个以上的人 → 动词用原形；主语 he / she / it / 一个人 / 一个东西 → 动词加 -s/-es。特殊：have→has, do→does, go→goes, watch→watches, study→studies。',
+  eg:[['He gets up at seven.','他七点起床。'],['My mother takes a shower in the morning.','我妈妈早上洗澡。'],['Teng Fei and his grandpa play ping-pong every week.','滕飞和爷爷每周打乒乓球。（两个人，用原形）']],
+  bad:['✗ My father play basketball. → ✓ plays','✗ She studys English. → ✓ studies','✗ Teng Fei and his grandpa plays. → ✓ play'],
+  tip:'先找主语，问自己"这是一个人/一样东西吗"；是就加 s，不是就用原形。'
+ },
+ does:{
+  def:'does 是 do 的"第三人称单数版"，专门帮 he/she/it 提问和否定。它一出场，后面的动词就要"卸妆"，回到原形。',
+  rule:'主语 he/she/it → 用 does / doesn\'t；主语 I/you/we/they → 用 do / don\'t。does 后面永远跟动词原形，不能写 has / goes / likes。',
+  eg:[['Does she play the erhu well?','她二胡拉得好吗？'],['He doesn\'t have a bike.','他没有自行车。'],['Do you have any sisters?','你有姐妹吗？']],
+  bad:['✗ Does he plays football? → ✓ play','✗ He doesn\'t has a bike. → ✓ have','✗ Do she like music? → ✓ Does'],
+  tip:'-s 只能出现一次。已经给了 does，动词就必须回到原形。'
+ },
+ question:{
+  def:'把陈述句变成问句，英语只有两条路：句子里有 be 动词，就把 be 搬到句首；没有 be，就借一个 do/does 放在句首。',
+  rule:'有 be 提 be：She is a teacher. → Is she a teacher? 没有 be 借 do/does：You like music. → Do you like music? 对动作提问用 do 代替：He plays tennis. → What does he do?',
+  eg:[['Is there a gym in this school?','这所学校有体育馆吗？'],['Do you like PE?','你喜欢体育吗？'],['When are you busy?','你什么时候忙？']],
+  bad:['✗ You like music?（书面）→ ✓ Do you like music?','✗ Does he can swim? → ✓ Can he swim?','✗ Is she play tennis? → ✓ Does she play tennis?'],
+  tip:'先看句子里有没有 am/is/are：有就提前，没有就借 do/does。'
+ },
+ qword:{
+  def:'疑问词就是提问的"钩子"：问什么，就用什么钩子开头。',
+  rule:'问时间 when / what time；问原因 why；问地点 where；问方式 how；问东西 what；问多久 how long；问数量 how many（可数）/ how much（不可数、价格）；问谁的 whose。',
+  eg:[['—Why do you like PE? —Because it is fun.','你为什么喜欢体育？因为它有趣。'],['—When is your birthday? —In May.','你生日什么时候？五月。'],['—How do you spell it? —E-M-M-A.','它怎么拼？E-M-M-A。']],
+  bad:['✗ What do you like PE? → ✓ Why do you like PE?','✗ How is your birthday? → ✓ When is your birthday?'],
+  tip:'先把答语读一遍，看它回答的是"时间/原因/地点/方式/多少"，疑问词自然就出来了；答语里有 because，问句一定是 why。'
+ },
+ other:{
+  def:'other 和 another 都表示"别的、另一个"，区别只在后面跟单数还是复数。',
+  rule:'other + 复数名词：other subjects 其他科目；another + 单数名词：another book 另一本书；the other + 单数，表示"（两者中）剩下的那一个"。',
+  eg:[['What other subjects do you like?','你还喜欢哪些科目？'],['Would you like another cup of tea?','你想再来一杯茶吗？'],['One is red, the other is blue.','一个是红的，另一个是蓝的。']],
+  bad:['✗ What another subjects do you like? → ✓ What other subjects','✗ other book → ✓ another book'],
+  tip:'看空格后面那个名词有没有 s：有 s 用 other，没有 s 用 another。'
+ },
+ someany:{
+  def:'some 和 any 都表示"一些"，区别在于句子是肯定还是否定/疑问。',
+  rule:'肯定句用 some；否定句和疑问句一般用 any；但表示请求、建议时（Would you like some tea?）仍用 some。',
+  eg:[['Are there any lockers in the classroom?','教室里有储物柜吗？'],['There are some apples on the table.','桌上有些苹果。']],
+  bad:['✗ Are there some lockers? → ✓ any','✗ I don\'t have some money. → ✓ any'],
+  tip:'先看句子是肯定还是否定/疑问：肯定 some，否定和疑问 any。'
+ },
+ conj:{
+  def:'连词是把两个句子"粘"在一起的词。and 是"和、并且"，but 是"但是"，because 是"因为"。',
+  rule:'前后意思一致、并列 → and；前后相反、转折 → but；说明原因、回答 why → because。because 引出的句子必须有主语和动词，而且 because 不能和 so 同时用。',
+  eg:[['Maths is difficult, but it is very useful.','数学很难，但非常有用。'],['I like PE because it is exciting.','我喜欢体育，因为它很刺激。'],['I like English and I also like history.','我喜欢英语，也喜欢历史。']],
+  bad:['✗ Because it is fun, so I like it. → 去掉 so','✗ I like PE, it is fun. → ✓ I like PE because it is fun.'],
+  tip:'在两句话中间画个箭头：同方向用 and，反方向用 but，箭头写着"原因"就用 because。'
+ },
+ article:{
+  def:'a / an 相当于中文的"一个"，只能用在单数可数名词前。用 a 还是 an，不看拼写，看后面那个词开头的读音。',
+  rule:'元音音素开头用 an（an eraser, an apple, an hour）；辅音音素开头用 a（a book, a university 读 /juː/，开头是辅音 /j/）。',
+  eg:[['I have an eraser.','我有一块橡皮。'],['She is a teacher.','她是一名老师。'],['It takes an hour.','这要一小时。（hour 的 h 不发音）']],
+  bad:['✗ a eraser → ✓ an eraser','✗ an university → ✓ a university','✗ an book → ✓ a book'],
+  tip:'把后面那个词读出声，听第一个音：元音就 an，辅音就 a。'
+ },
+ demon:{
+  def:'指示代词就是"这个/那个/这些/那些"，用来指东西。',
+  rule:'this 这个（近、单），these 这些（近、复），that 那个（远、单），those 那些（远、复）。答语里 this/that 用 it 代替，these/those 用 they 代替。',
+  eg:[['—What\'s that? —It\'s a cat.','那是什么？是一只猫。'],['—What are these? —They\'re carrot plants.','这些是什么？是胡萝卜苗。']],
+  bad:['✗ —What are these? —It\'s carrots. → ✓ They\'re','✗ —What\'s that? —They\'re a cat. → ✓ It\'s'],
+  tip:'先数数量（一个还是多个），再看远近（近还是远），两个条件一交叉，答案就出来了。'
+ },
+ there:{
+  def:'There be 表示"某处有某物"，重点在"存在"；have/has 表示"某人拥有某物"。两者不能混用。',
+  rule:'be 用 is 还是 are，只看紧跟在 be 后面的那个名词：单数或不可数 → is，复数 → are（这叫就近原则）。否定 There isn\'t / There aren\'t；疑问 Is/Are there...? 答语仍用 there，不用 it/they。',
+  eg:[['There is a library in my school.','我学校有一个图书馆。'],['There are 41 desks in the classroom.','教室里有 41 张课桌。'],['—Is there a gym? —Yes, there is.','有体育馆吗？有。']],
+  bad:['✗ There have many trees. → ✓ There are','✗ There is two blackboards. → ✓ There are','✗ Is there any lockers? → ✓ Are there'],
+  tip:'先找 be 后面第一个名词：单数 is、复数 are。问句的答语永远用 there。'
+ },
+ poss:{
+  def:'表示"谁的"，在名词后面加 \'s，相当于中文的"的"。',
+  rule:'单数名词 + \'s（Tom\'s bike）；以 s 结尾的复数名词只加撇号（the students\' desks）；两个人共有，只在最后一个人后面加 \'s（Peter and Emma\'s classroom）。',
+  eg:[['It\'s Li Xin\'s erhu.','这是李欣的二胡。'],['my grandparents\' caps','我祖父母的帽子'],['Whose piano is this?','这是谁的钢琴？']],
+  bad:['✗ It\'s Li Xin.（问 Whose 时）→ ✓ Li Xin\'s','✗ the students\'s books → ✓ the students\' books'],
+  tip:'先问"是不是谁的"，是就在名词后加 \'s；名词本身以 s 结尾就只加撇号。'
+ },
+ modal:{
+  def:'can 是情态动词，意思是"能、会"，用来表达能力、请求或允许。',
+  rule:'can 后面永远跟动词原形，can 本身不随主语加 s；否定 can\'t；疑问把 can 提到句首，答语用 can / can\'t。',
+  eg:[['She can play the guitar.','她会弹吉他。'],['He can\'t dance.','他不会跳舞。'],['—Can you swim? —Yes, I can.','你会游泳吗？会。']],
+  bad:['✗ She cans play. → ✓ can play','✗ He can plays chess. → ✓ play','✗ —Can you swim? —Yes, I do. → ✓ Yes, I can.'],
+  tip:'看到 can 就先想"后面跟原形"；用 can 问就用 can 答，不要换成 do 或 is。'
+ },
+ ordinal:{
+  def:'基数词是"几个"（one, two），序数词是"第几"（first, second）。日期、楼层、名次都用序数词。',
+  rule:'第一 first、第二 second、第三 third 特殊；第五 fifth、第八 eighth、第九 ninth、第十二 twelfth 拼写要变形；整十把 y 变 ie 加 th（twentieth）。具体到某一天用 on，只说到月份用 in。',
+  eg:[['My birthday is on 12th May.','我的生日在 5 月 12 日。'],['It is in October.','在十月。'],['The second month is February.','第二个月是二月。']],
+  bad:['✗ My birthday is in 12th May. → ✓ on','✗ the two month → ✓ the second month','✗ the fiveth → ✓ the fifth'],
+  tip:'先判断要"第几"还是"几个"；再判断是具体一天（on）还是月份（in）。'
+ },
+ time:{
+  def:'英语说时间有几套固定说法，介词选错就会扣分。',
+  rule:'时间点用 at（at seven, at 7:30）；某一天用 on（on Monday, on 12th May）；月份、年份、上午下午用 in（in May, in the morning）。from...to... 表示"从……到……"。问多久用 how long，用结束时间减开始时间。',
+  eg:[['I get up at six thirty.','我六点半起床。'],['He swims from 9:30 to 10:30.','他从九点半游到十点半。'],['It is in October.','在十月。']],
+  bad:['✗ in 7:00 → ✓ at 7:00','✗ from 9:30 and 10:30 → ✓ from 9:30 to 10:30','✗ on May → ✓ in May'],
+  tip:'先判断是"点、天、月"哪一种，再选 at / on / in。算时长就用结束时间减开始时间。'
+ },
+ prep:{
+  def:'方位介词说明"一个东西在另一个东西的哪里"。',
+  rule:'in front of 在……前面（外部）；behind 在后面；next to 在旁边；between A and B 在两者之间；across from 在对面；in 在里面，on 在上面（接触），under 在下面。介词后面跟 the + 名词。',
+  eg:[['The dining hall is in front of the art building.','食堂在美术楼前面。'],['The library is next to the gym.','图书馆在体育馆旁边。'],['The gym is across from the library.','体育馆在图书馆对面。']],
+  bad:['✗ It is front of the building. → ✓ in front of','✗ between the library and gym → ✓ and the gym','✗ on the corner of the classroom → ✓ in the corner'],
+  tip:'先在脑子里画两个方块，标出前后左右，再选介词；in front of 三个词一个都不能少。'
+ },
+ reading:{
+  def:'阅读理解不是"凭感觉选"，而是在文章里找证据。题目的顺序通常和文章顺序一致，答案一定能在原文找到依据。',
+  rule:'第一步读题干，圈出关键词（人名、时间、地点、数字、学科）；第二步回原文找同一个词或它的同义改写；第三步把找到的那一句和选项对一遍。问主旨看首尾句和反复出现的词；问"多久"用结束时间减开始时间。',
+  eg:[['题目 How long does Mike swim? → 原文 He swims from 9:30 to 10:30 → 10:30−9:30=60 分钟。','关键词 swim 带你定位，再算时间。'],['题目 Why is history not boring? → 原文 History is not boring. It is full of stories. → 答案 Because it is full of stories.','原文的 because 就是答案信号。']],
+  bad:['✗ 只看到 history 就选"很容易"，没回原文对照','✗ 用自己的常识替代原文：原文说 five，就一定选 five'],
+  tip:'每个答案都要能在原文划出依据；划不出依据的选项不选，哪怕它听起来很合理。'
+ },
+ dialogue:{
+  def:'补全对话题考的是"这句话在这个场景里该怎么说"，不是语法难不难。',
+  rule:'先判断空里要填问句还是答句；看下一句倒推上一句该问什么；Yes/No 要看后文是否一致；称呼和礼貌用语要配场景：早上 Good morning，晚上见面 Good evening，道别 Good night，初次见面 Nice to meet you（答语一定加 too）。',
+  eg:[['—How are you? —I\'m fine, thank you.','你好吗？我很好，谢谢。'],['—Nice to meet you. —Nice to meet you, too.','很高兴认识你。我也很高兴认识你。']],
+  bad:['✗ —How are you? —My name is Tom.（答非所问）','✗ —Nice to meet you. —Good morning.（答语要加 too）'],
+  tip:'把选项代进去，前后读一遍，看像不像两个人真的在说话。'
+ },
+ vocab:{
+  def:'词汇题考"这个词在这个句子里是什么意思"，先看词性，再看意思。',
+  rule:'看空格前后的词判断词性：be 动词后面多是形容词或名词；a/an 后面是名词；主语后面是动词；形容词后面跟名词。再用中文意思筛选项，最后把整句翻译一遍。',
+  eg:[['English is useful. It helps me read books.','英语很有用，它帮我读书。'],['I want to be a singer in the future.','我将来想当歌手。']],
+  bad:['✗ English is boring. It helps me read books.（意思自相矛盾）','✗ I want to be a song.（song 是歌，不是人）'],
+  tip:'把选项一个个代进去，翻译整句：意思通顺、语法也对，才是答案。'
+ },
+ grammar:{
+  def:'语法题不要靠"读着顺"，要靠规则。',
+  rule:'三步：先找主语，再定时态和形式，最后代进去读一遍。',
+  eg:[['先找主语 he → 三单 → 动词加 s。','主语决定动词形式，这是英语最核心的一条。']],
+  bad:['✗ 凭语感选，不找主语'],
+  tip:'先圈主语，再圈时间词，最后看动词。'
+ }
+};
+/* ============ 写作工坊：写作思路 + 课文骨架例文 ============ */
+var WRITING={
+'7a-s1':{
+ topic:'Greetings & Self-introduction 打招呼与自我介绍',
+ task:'用 5–8 句话写一段自我介绍，并向新同学问好。要求：有问候、有姓名、会拼写名字、有一句"很高兴认识你"。',
+ aims:['能把"问候—姓名—拼写—相识"四步说完整','会用 My name is... / I\'m... 两种自我介绍方式','知道 Good morning / Good evening / Good night 各用在什么场合'],
+ idea:['先用一句问候开场，定下礼貌的基调：Good morning!','报名字，并主动说清怎么拼写：My name is Emma Miller. E-M-M-A, Emma.','补一句"你可以叫我……"，让语气更亲近：You can call me Emma.','用 Nice to meet you. 收尾，再补一句 Goodbye / See you 更完整'],
+ struct:[['开头（1 句）','问候 + 报名字','Good morning! My name is Li Hua.'],
+  ['中间（2 句）','说清拼写或来源，让对方记住你','You can call me Hua. H-U-A, Hua. I am from Beijing.'],
+  ['结尾（1–2 句）','表达相识的愉快，礼貌收尾','Nice to meet you! See you tomorrow.']],
+ sent:[['Good morning! My name is ...','早上好！我叫……'],['How do you spell your name?','你的名字怎么拼？'],['You can call me ...','你可以叫我……'],['Nice to meet you. — Nice to meet you, too.','很高兴认识你。——我也很高兴认识你。'],['Have a nice day!','祝你今天愉快！']],
+ tips:['名字和地名首字母一定要大写：emma ✗ → Emma ✓','Nice to meet you 的答语必须加 too，否则会被认为没礼貌','早上见面 Good morning，晚上见面 Good evening，分开时才说 Good night，三个别混'],
+ check:['名字、地名大写了吗？','问候语和场景对得上吗？','有没有把 Nice to meet you 的答语写成 Good morning？'],
+ essays:[
+  {src:'骨架来源：Starter Unit 1 Section B 1b（Teng Fei 与 Emma 初次见面）',
+   t:'Meeting a new classmate', tzh:'认识一位新同学',
+   en:['Good morning! My name is Emma Miller. I am from the UK.','You can call me Emma. E-M-A, Emma. M-I-L-L-E-R, Miller.','Nice to meet you! I am new here, and I want to make friends with you.'],
+   zh:['早上好！我叫艾玛·米勒，我来自英国。','你可以叫我艾玛。E-M-A，艾玛；M-I-L-L-E-R，米勒。','很高兴认识你！我是新来的，想和你交朋友。'],
+   cmt:['完全照着课文的"问候→姓名→拼写→相识"四步走，读者一眼就知道你是谁，信息不绕弯。','把拼写一个字母一个字母写出来（E-M-A），是课文里最有辨识度的细节，写进短文里显得自然又具体。','结尾加上 I am new here，交代了"为什么来打招呼"，比单纯说 Nice to meet you 更有情境。']},
+  {src:'骨架来源：Starter Unit 1 Section B 1b（Helen 与 Yaming 课前问候）',
+   t:'A short talk before class', tzh:'上课前的一次问候',
+   en:['This morning I meet Wang Yaming at the school gate. I say hello to him and ask how he is.','He says he is fine and asks me the same question. We talk about our new class.','Then the bell rings, so we go to class together. We say goodbye and go in.'],
+   zh:['今天早上我在校门口遇到王亚明。我跟他打招呼，问他好不好。','他说他很好，也问了我同样的问题。我们聊了聊我们的新班级。','接着上课铃响了，于是一起去上课。我们道别后走进教室。'],
+   cmt:['把对话改写成短文，要用 he says / he asks 转述，动词记得加 s，这一步最能练三单。','用 this morning / then / so 三个连接词把四个画面串起来，短文就有了顺序感。','结尾用 say goodbye 呼应开头的 say hello，首尾闭环，是很实用的收尾技巧。']}
+ ]
+},
+'7a-u1':{
+ topic:'My personal profile 我的个人档案',
+ task:'写一篇 50–70 词的个人档案（交友帖）：姓名、年龄、来自哪里、现在住哪、最喜欢的运动或食物、一个爱好，最后发出交友邀请。',
+ aims:['能用 5 类信息介绍自己：姓名年龄、家乡现居、家庭宠物、喜好、邀请','会用 and / but 把短句连成长句','知道 play basketball 与 play the guitar 的冠词区别'],
+ idea:['第一句先给姓名和年龄，这是档案的"身份证"','第二句交代来自哪里、现在和谁住在哪，注意 from 和 now 的区别','第三句挑 1–2 个喜好，每个喜好后面补一句具体说明（和谁、什么时候、多久一次）','最后一句发出邀请：Would you like to be my friend?'],
+ struct:[['开头（1–2 句）','姓名 + 年龄 + 家庭','Hi, I\'m Li Hua, and I\'m 13 years old. I live in Beijing with my parents.'],
+  ['中间（2–3 句）','爱好 + 具体细节，让内容有画面','My favourite sport is basketball. I often play it with my friends after school.'],
+  ['结尾（1 句）','发出邀请，完成"交友"目的','Would you like to be my friend?']],
+ sent:[['I\'m ... and I\'m ... years old.','我叫……，今年……岁。'],['I live in ... with my family.','我和家人住在……'],['My favourite sport is ...','我最喜欢的运动是……'],['I often play it with my friends after school.','放学后我经常和朋友们一起打（球）。'],['Would you like to be my friend?','你愿意和我做朋友吗？']],
+ tips:['be 动词不能丢：I 13 years old ✗ → I am 13 years old ✓','favourite 是英式拼写，别写成 favorate','play + 球类不加 the（play basketball），play + 乐器要加 the（play the guitar）','三单别掉：He like music ✗ → He likes music ✓'],
+ check:['每句话都有动词吗（am / is / like / play）？','人和动作对得上吗（he 后面的动词加 s 了吗）？','最后有没有一句邀请？'],
+ essays:[
+  {src:'骨架来源：Unit 1 Section B 1b（Pauline 的交友帖）',
+   t:'My profile', tzh:'我的个人档案',
+   en:['Hi, I\'m Li Hua, and I\'m 13 years old. I live in Beijing with my parents and my little sister.','I have a pet dog. His name is Lucky, and he is very friendly. My favourite sport is basketball, and I often play it with my friends after school.','I like music, too. I listen to English songs every evening. Would you like to be my friend?'],
+   zh:['嗨，我叫李华，今年 13 岁。我和爸爸妈妈还有妹妹住在北京。','我有一只宠物狗，他叫 Lucky，非常友好。我最喜欢的运动是篮球，放学后我经常和朋友们一起打。','我也喜欢音乐，每天晚上都听英文歌。你愿意和我做朋友吗？'],
+   cmt:['照搬课文"姓名年龄→家庭宠物→最喜欢的运动→邀请"的顺序，信息一层层加，读者不会乱。','每个爱好后面都补了一句具体说明（He is very friendly / every evening），这是让档案"活起来"的关键。','最后一句用问句收尾，和课文的 Would you like to be my friend? 一模一样，目的明确。']},
+  {src:'骨架来源：Unit 1 Section B 1b（Peter 的交友帖）+ Project 3b 个人档案',
+   t:'A post to my new friends', tzh:'写给新朋友的一则帖子',
+   en:['Hello! My name is Peter Brown. I\'m 13 years old. I\'m from London, in the UK, but now I live in Beijing with my parents.','My favourite food is Beijing roast duck, and my favourite place is the Great Wall. I like music, and I play the guitar in the school band.','I want to make friends from all over the world. Would you like to be my friend?'],
+   zh:['你好！我叫彼得·布朗，13 岁。我来自英国伦敦，但现在和父母住在北京。','我最喜欢的食物是北京烤鸭，最喜欢的地方是长城。我喜欢音乐，在学校乐队弹吉他。','我想和世界各地的朋友交朋友。你愿意和我做朋友吗？'],
+   cmt:['but now 这个词组把"来自哪里"和"现在住哪"分得很清楚，这是本单元最值得学的一处表达。','"食物 + 地点 + 爱好"三样具体信息并列，比只写 I am a good boy 有画面得多。','全篇以 and 并列为主，句子不长但信息密，初一学生完全能照着写。']}
+ ]
+},
+'7a-u6':{
+ topic:'A day in my life 我的一天',
+ task:'写一篇 60–80 词的短文，按时间顺序介绍你的一天（上学日或周末）。要求至少用 3 次时间表达，1 次 from...to...。',
+ aims:['能用 at / from...to... / after that 串起一天','能写清"几点做什么"，动词与主语保持一致','知道一般现在时配 usually / often / always 这些频率词'],
+ idea:['开头一句交代这是哪一天，给全文定范围：On Saturday, I ...','按"早上—下午—晚上"三段推进，每段 2 个活动，每个活动都带时间','用 from...to... 写持续时间，用 after that / then 换场','结尾写睡觉时间或一句感受，把一天收住'],
+ struct:[['开头（1 句）','交代哪一天 + 起床时间','On Saturday, I get up at 7:00.'],
+  ['中间（3–4 句）','上午、下午、晚上各写 1–2 件事，带时间','I play tennis from 8:00 to 9:00. In the afternoon, I ...'],
+  ['结尾（1 句）','睡觉时间或感受','I go to bed at 9:30. It is a busy but happy day.']],
+ sent:[['I usually get up at ...','我通常……起床。'],['I have breakfast from ... to ...','我从……到……吃早饭。'],['After that, I ...','在那之后，我……'],['In the afternoon / In the evening, I ...','下午／晚上，我……'],['It is a busy but happy day.','这是忙碌但快乐的一天。']],
+ tips:['时间介词：时刻用 at，某一天用 on，上午下午用 in the morning / afternoon','三单不能掉：Mike get up ✗ → Mike gets up ✓','from...to... 不能写成 from...and...','不要把每句都用 and 开头，换 after that / then 更自然'],
+ check:['时间顺序清楚吗（早→午→晚）？','每句的主语和动词形式对得上吗？','from...to... 用对了吗？'],
+ essays:[
+  {src:'骨架来源：Unit 6 Section B（Mike 的星期六）',
+   t:'My Saturday', tzh:'我的星期六',
+   en:['I get up at 7:00 on Saturday. I have breakfast from 7:20 to 7:40.','Then I play tennis from 8:00 to 9:00 and swim from 9:30 to 10:30. In the afternoon, I take a rest and have fun in the park.','In the evening, I do my homework and play chess with my father. I go to bed at 9:30.'],
+   zh:['星期六我七点起床，七点二十到七点四十吃早饭。','然后八点到九点打网球，九点半到十点半游泳。下午我休息，在公园玩。','晚上我做作业，和爸爸下棋。九点半上床睡觉。'],
+   cmt:['整篇只有"早上—下午—晚上"三个时间块，每块两件事，结构极稳，照这个架子换内容就能写自己的一天。','from...to... 反复出现三次，时间长度一目了然，这是本单元最该练熟的句式。','每句只写一个动作，句子短却不零碎，初一阶段"写短写对"比"写长写错"划算。']},
+  {src:'骨架来源：Unit 6 Section B 1b（Timo 的学校一天）',
+   t:'One of my school days', tzh:'我的一个上学日',
+   en:['I\'m Li Hua. I live in Beijing with my parents. Every Tuesday, I get up at 6:40 and have breakfast at 7:00.','I walk to school at 7:20. It is only a ten-minute walk. My school begins at 8:00. I have four lessons in the morning and I have lunch at 12:00.','After school, I go to the basketball club. I get home at 5:30. I have dinner at 6:30 and read for an hour. At 9:30, I go to bed.'],
+   zh:['我叫李华，和父母住在北京。每周二我六点四十起床，七点吃早饭。','七点二十我步行去学校，只要十分钟。八点开始上课，上午四节课，十二点吃午饭。','放学后我去篮球社。五点半到家，六点半吃晚饭，然后阅读一小时。九点半上床睡觉。'],
+   cmt:['按课文"起床→上学→上课→午饭→社团→回家→晚饭→阅读→睡觉"的顺序写，信息全但不堆。','It is only a ten-minute walk 这种小细节，让时间表有了生活感，也是阅卷老师愿意多看一句的地方。','全篇靠时间推进，不需要复杂的连接词，写起来稳、读起来清楚。']}
+ ]
+},
+'7a-s2':{
+ topic:'My schoolbag 我的书包',
+ task:'写 40–60 词，介绍你的书包或房间：里面有什么、东西放在哪里。要求至少用 2 次 There is/are，2 个方位介词。',
+ aims:['会用 a / an 和数量词写清"有什么"','会用 in / on / under / next to 写清"在哪里"','知道 There is 与 There are 的选择看后面名词'],
+ idea:['先整体：我有一个什么样的书包（颜色、大小）','再内部：里面有什么，按"大件→小件"排','再位置：几样东西分别在哪里，用方位介词','最后一句态度：我喜欢它／我每天整理它'],
+ struct:[['开头（1 句）','整体印象','I have a blue schoolbag. It is big and nice.'],
+  ['中间（2–3 句）','里面有什么 + 放在哪','There is a bottle and a cap in it. My keys are in the small bag.'],
+  ['结尾（1 句）','态度或习惯','I keep it tidy every day.']],
+ sent:[['I have a new schoolbag.','我有一个新书包。'],['There is a ... in it.','里面有一个……'],['There are two ... in my bag.','我书包里有两个……'],['My ... is under the desk.','我的……在书桌下面。'],['I need to keep my room tidy.','我需要保持房间整洁。']],
+ tips:['a / an 看后面词的读音：an eraser, an apple','There is 后面跟单数，There are 后面跟复数，别混','two pencils 别漏 s','介词后面要跟 the / my + 名词，不能单独用'],
+ check:['单复数对了吗？','方位介词用对了吗？','a 和 an 选对了吗？'],
+ essays:[
+  {src:'骨架来源：Starter Unit 2 Section A 1a（书包里有什么）',
+   t:'My schoolbag', tzh:'我的书包',
+   en:['I have a blue schoolbag. It is big and nice.','There is a bottle and a cap in it. I have a ruler and two pencils, too. My keys are in the small bag.','My English book is under the bottle. I keep my schoolbag tidy every day.'],
+   zh:['我有一个蓝色的书包，又大又好看。','里面有一个水杯和一顶帽子。我还有一把尺子和两支铅笔。我的钥匙在小袋子里。','我的英语书在水杯下面。我每天都把书包整理好。'],
+   cmt:['先整体（blue, big）再内部（bottle / cap / ruler / pencils），这是"从外到内"的观察顺序，最容易写清楚。','There is a bottle and a cap 正好用上课文的就近原则：紧跟 be 的是单数 bottle，所以用 is。','结尾 keep it tidy 呼应课文里的 tidy，主题不散。']},
+  {src:'骨架来源：Starter Unit 2 Section B 1b（找帽子的对话）',
+   t:'Where is my cap?', tzh:'我的帽子在哪里',
+   en:['This morning I can\'t find my new cap. I ask my mum for help.','My mum asks what colour it is. I say it is red. She asks if it is in my schoolbag, but it isn\'t.','Then we find it under my desk. My mum says I need to keep my room tidy. I say sorry to her.'],
+   zh:['今天早上我找不到我的新帽子，就请妈妈帮忙。','妈妈问它是什么颜色，我说是红色。她问是不是在书包里，可是不在。','后来我们在书桌下面找到了它。妈妈说我需要保持房间整洁，我向她道了歉。'],
+   cmt:['把对话改写成短文，要用 asks / says 转述，动词加 s，这一步同时练了三单和间接引语的意思。','this morning / then 两个时间词把四步串起来，文章就有了推进感。','结尾道歉一句，人物有礼貌，比只写找到了帽子更完整。']}
+ ]
+},
+'7a-s3':{
+ topic:'On the farm 农场与院子',
+ task:'写 50–70 词，介绍一个院子或农场：有哪些动物、各有多少、在哪里。要求用 2 次 There are，1 次 have/has。',
+ aims:['能写动物的复数形式，包括 goose→geese 这类不规则变化','会用 there be 与 have/has 两种"有"','能用 near / behind / under 说清位置'],
+ idea:['用一句欢迎语把读者带进场景：Welcome to ...','先写"有哪些动物"，用复数名词一口气列出来','再写数量和位置：two geese near the fence, five rabbits behind the house','最后用一句提问或感叹收尾，让文章有互动感'],
+ struct:[['开头（1 句）','欢迎 + 整体印象','Welcome to my grandpa\'s yard! It is big and green.'],
+  ['中间（2–3 句）','动物 + 数量 + 位置','There are two geese near the fence. My grandpa has five rabbits.'],
+  ['结尾（1 句）','提问或感叹','What else can you see?']],
+ sent:[['Welcome to my grandpa\'s yard!','欢迎来到我爷爷的院子！'],['There are many animals here.','这里有很多动物。'],['My grandpa has five rabbits and one dog.','我爷爷养了五只兔子和一条狗。'],['Two geese are near the fence.','两只鹅在栅栏旁边。'],['What else can you see?','你还能看到什么？']],
+ tips:['不规则复数要背：goose→geese, sheep→sheep, child→children','two / some 后面必须复数','tomato plants 里 tomato 作定语用单数','动物是"养"的用 have/has，是"存在"的用 there be'],
+ check:['复数形式都对吗？','数量后面的名词加 s 了吗？','there be 和 have 用对了吗？'],
+ essays:[
+  {src:'骨架来源：Starter Unit 3 Section B 1b（爷爷的院子）',
+   t:'My grandpa\'s yard', tzh:'爷爷的院子',
+   en:['Welcome to my grandpa\'s yard! It is big and green.','There are many animals here. Two geese and some ducks are near the fence. My grandpa has five rabbits and one dog.','There are also tomato plants and apple trees behind the house. What else can you see?'],
+   zh:['欢迎来到我爷爷的院子！它又大又绿。','这里有很多动物。两只鹅和几只鸭子在栅栏旁边。我爷爷养了五只兔子和一条狗。','房子后面还有西红柿苗和苹果树。你还能看到什么？'],
+   cmt:['完全照课文的"欢迎→动物→数量→植物→提问"顺序写，逻辑最稳，也不容易漏信息。','Two geese 用了不规则复数，是全篇最容易被老师圈出来加分的词。','结尾一句提问把读者拉进来，比干巴巴的陈述更活。']},
+  {src:'骨架来源：Starter Unit 3 Section B 1b（叔叔的农场）',
+   t:'My uncle\'s farm', tzh:'叔叔的农场',
+   en:['Look! This is my uncle\'s farm. It is a big farm, and the grass is so green.','You can see many kinds of animals. He has pigs, horses, cows, ducks, sheep and chickens. Let me count the ducks: one, two, three ... fourteen!','Another duck is behind the big tree. That is my uncle\'s home. It is beautiful.'],
+   zh:['看！这是我叔叔的农场。它是个大农场，草特别绿。','你能看到很多种动物。他养了猪、马、牛、鸭子、绵羊和鸡。让我数数鸭子：一、二、三……十四！','还有一只鸭子在树后面。那是我叔叔的家，很漂亮。'],
+   cmt:['Look! 开头像带读者参观，比 My uncle has a farm 生动得多。','动物一口气列六个复数名词，一看就知道"种类很多"，这是罗列的写法。','数到 fourteen 再补 another duck，是课文最有画面感的一笔，学过来就是自己的亮点。']}
+ ]
+}
+,
+'7a-u2':{
+ topic:'My family photo 我的全家福',
+ task:'写 60–80 词，介绍一张全家福：照片里有谁、各自在什么位置、外貌性格、一个爱好。要求用 3 个位置词（on the left / on the right / in the middle）。',
+ aims:['能按"位置"组织人物，让读者"看着照片读文章"','会用 He/She is ... and he/she often ... 写人物特点','知道 he 与 she 不能混，动词要跟主语一致'],
+ idea:['开头一句说明这是一张什么照片，并点出"我在哪"','按左—右—中间的顺序介绍人物，位置词就是文章的骨架','每个人给两样信息：一个外貌/性格形容词 + 一个常做的动作','结尾一句表达感情：I love my family.'],
+ struct:[['开头（1–2 句）','照片 + 我','Here is a photo of my family. I am the girl with a pink hat.'],
+  ['中间（3–4 句）','左／右／中间分别是谁 + 特点 + 动作','This is my dad on the left. He is tall and he often plays tennis with me.'],
+  ['结尾（1 句）','情感收束','We are different, but I love my family.']],
+ sent:[['Here is a photo of my family.','这是我们家的照片。'],['This is my father on the left.','左边这位是我爸爸。'],['My mother is on the right. She is kind.','我妈妈在右边，她很善良。'],['He often plays tennis with me.','他经常和我一起打网球。'],['I love my family very much.','我很爱我的家人。']],
+ tips:['he 和 she 别混：妈妈用 she，爸爸用 he','三单加 s：He often play ✗ → plays ✓','形容词前要有 be 动词：She very kind ✗ → She is very kind ✓','on the left 里的 the 不能省'],
+ check:['每个人的称呼和 he/she 对上了吗？','位置词至少用了 3 个吗？','每个人是否都有一个具体动作？'],
+ essays:[
+  {src:'骨架来源：Unit 2 Section B 1b（Lily 的全家福）',
+   t:'Our family photo', tzh:'我们的全家福',
+   en:['Hi, I\'m Lily. Here is a photo of my big family.','This is my dad, Fred, on the left. He is very handsome, and he often plays tennis with me. My little brother, Sam, is on his knee. He is seven and he really likes chess.','My mum, Jane, is on the right. She is beautiful and kind. My grandparents are in the middle. I love my family.'],
+   zh:['嗨，我是莉莉。这是我们大家庭的照片。','左边这位是我爸爸弗雷德，他很帅，经常和我打网球。我的小弟弟萨姆坐在他膝盖上，他七岁，非常喜欢下棋。','我妈妈简在右边，她美丽又善良。我的祖父母在中间。我爱我的家人。'],
+   cmt:['on the left / on the right / in the middle 像地图一样带着读者看照片，条理最清楚。','每个人物都配"一个外貌 + 一个动作"，人物立刻立起来，不再是名字的罗列。','结尾一句 I love my family，把说明文变成有温度的文章。']},
+  {src:'骨架来源：Unit 2 Section B 1b（要点速览：哥哥与妹妹的不同）',
+   t:'My brother and my sister', tzh:'我的哥哥和妹妹',
+   en:['I have a brother and a sister. We are very different.','My brother is tall, and he has short hair. He is really funny, and he often makes us laugh. My sister is short and she has long brown hair. She really likes reading.','We are all different, but we have a lot of fun together.'],
+   zh:['我有一个哥哥和一个妹妹，我们很不一样。','哥哥很高，留着短发。他很有趣，经常把我们逗笑。妹妹个子矮，留着棕色长发，她非常喜欢读书。','我们各不相同，但在一起很开心。'],
+   cmt:['用"哥哥—妹妹"对照着写，tall / short、short hair / long hair 形成对称，读起来有节奏。','but 一词把"不同"和"开心"连起来，是全文的转折点，也是立意所在。','句子都不长，但每句都有具体信息，是初一阶段最值得模仿的写法。']}
+ ]
+},
+'7a-u3':{
+ topic:'My school 我的学校',
+ task:'写 60–80 词，向朋友介绍你的学校：2–3 个建筑及位置、教室里的情况、你最喜欢的地方和原因。要求用 3 个方位表达。',
+ aims:['能用 there be 介绍"学校有什么"','能用 next to / behind / across from / in front of 说清位置','能写"最喜欢的地方 + because 原因"'],
+ idea:['开头先回应对方或总说一句：My school is big and beautiful.','按"运动场—教学楼—食堂"的空间顺序走一遍，每个建筑配一个位置','补一句教室里的细节（多少张桌子、白板在哪）','结尾写最喜欢的地方和原因，文章就有了"我"的态度'],
+ struct:[['开头（1 句）','总印象','My school is big and beautiful.'],
+  ['中间（3–4 句）','建筑 + 位置（there be + 方位介词）','There is a large sports field next to the teachers\' building.'],
+  ['结尾（2 句）','最喜欢的地方 + because','My favourite place is the dining hall, because ...']],
+ sent:[['There is a large sports field in the middle of the school.','学校中间有一个大运动场。'],['The library is next to the classroom building.','图书馆在教室楼旁边。'],['The dining hall is across from the sports field.','食堂在运动场对面。'],['It is my favourite place because ...','这是我最喜欢的地方，因为……'],['How about your school?','你的学校怎么样？']],
+ tips:['There is / There are 看后面紧跟的名词，不看全句','in front of 三个词缺一不可','方位介词后面要跟 the + 名词','介绍"唯一"的建筑用 the，第一次提到用 a'],
+ check:['每个建筑的位置都说清了吗？','there is/are 选对了吗？','有没有写出"为什么喜欢"？'],
+ essays:[
+  {src:'骨架来源：Unit 3 Section B 1b（Peter 给 Flora 的邮件）',
+   t:'My school', tzh:'我的学校',
+   en:['Hi, Flora. Thanks for your email. My new school is great! It is very beautiful.','There are many modern buildings. There is a large sports field next to the teachers\' building. The classroom building is behind the sports field, and the dining hall is across from it.','My favourite place is the dining hall, because there are many kinds of food. How about your school?'],
+   zh:['嗨，弗洛拉。谢谢你的邮件。我的新学校很棒，非常漂亮。','这里有很多现代化的建筑。教师楼旁边有一个大运动场。教学楼在运动场后面，食堂在运动场对面。','我最喜欢的地方是食堂，因为那里有各种各样的食物。你的学校怎么样？'],
+   cmt:['用邮件的口吻（Hi + Thanks + How about yours）写出"交流感"，不只是干巴巴地介绍。','next to / behind / across from 三个方位词轮换使用，空间关系清楚又不重复。','结尾把问题抛回去，文章立刻有了对话性，这也是课文邮件最值得学的地方。']},
+  {src:'骨架来源：Unit 3 Section B 1b 要点速览（介绍我的学校 / 教室）',
+   t:'Our classroom', tzh:'我们的教室',
+   en:['Our classroom is on the second floor. It is big and clean.','There are 41 desks and a smart whiteboard in it. The whiteboard is in front of the blackboard. We put up notices on the wall at the back of the classroom.','I like our classroom very much, because we study and laugh together here.'],
+   zh:['我们的教室在二楼，又大又干净。','里面有 41 张课桌和一块智能白板。白板在黑板前面。我们把通知贴在教室后面的墙上。','我非常喜欢我们的教室，因为我们在这里一起学习、一起笑。'],
+   cmt:['从"楼层—大小—里面—细节"层层推进，读者跟着走不会乱。','in front of 与 at the back of 一对反义方位词用得好，空间一下就有了前后。','结尾把"喜欢"的理由落在人和事上，比只说喜欢更有说服力。']}
+ ]
+},
+'7a-u4':{
+ topic:'My favourite subject 我最喜欢的学科',
+ task:'写 60–80 词，介绍你最喜欢的学科：是什么、两个理由、一个具体例子、将来的打算。要求用 2 次 because，1 次 but。',
+ aims:['能用 because 说清原因，而不是只写 interesting','能用一个具体例子支撑理由（课上做什么、老师怎么样）','能写"将来想做什么"收尾'],
+ idea:['开头先铺一句"我学很多科目"，再亮出最喜欢的，形成对比','给两个理由：课堂有趣 / 老师好 / 这科有用，理由后各跟一句具体说明','加一个具体场景：课上我们做什么，我有什么感受','结尾写将来的打算：I want to be ... in the future.'],
+ struct:[['开头（2 句）','学了哪些科目 + 最喜欢哪科','I study many subjects. My favourite subject is maths.'],
+  ['中间（3 句）','理由 + 具体例子','I like it because ... We learn how to ... in class.'],
+  ['结尾（1–2 句）','将来的打算 + 反问','I want to be a scientist in the future. How about you?']],
+ sent:[['My favourite subject is music.','我最喜欢的学科是音乐。'],['I like it because the class is fun.','我喜欢它，因为这门课很有趣。'],['We learn how to ... in class.','我们在课上学习如何……'],['It is difficult, but it is very useful.','它很难，但非常有用。'],['I want to be a singer in the future.','我将来想当歌手。']],
+ tips:['because 后面要跟完整句子（主语+动词），不能只跟一个词','because 与 so 不能同时出现','favourite 别拼成 favorate；English 首字母大写，其他学科小写','difficult / useful / interesting 前面都要有 be 动词'],
+ check:['理由给够两个了吗？','有没有一个具体例子？','结尾写将来打算了吗？'],
+ essays:[
+  {src:'骨架来源：Unit 4 Section B 1b（加拿大学生的自述）',
+   t:'My favourite subject', tzh:'我最喜欢的学科',
+   en:['I am a student in China. This term I study Chinese, maths, English, history, PE and IT. I am very busy, but I am happy.','My favourite subject is maths because it is fun. We learn how to work out maths problems in class. It feels like magic.','Maths is very useful in our life, and I want to be a scientist in the future. How about you?'],
+   zh:['我是中国的一名学生。这学期我学语文、数学、英语、历史、体育和信息技术。我很忙，但很快乐。','我最喜欢的学科是数学，因为它很有趣。我们在课上学习怎样解数学题，感觉像变魔术。','数学在生活中非常有用，我将来想当科学家。你呢？'],
+   cmt:['先铺"我学很多科目、很忙"，再亮出最喜欢的，对比之下重点自然突出。','理由不是空话，而是"解题像变魔术"这个具体感受，这是全文最亮的一句。','结尾用问句把话题交给读者，和课文完全一致，写作文时可以直接借。']},
+  {src:'骨架来源：Unit 4 Section B 1b 要点速览（各科的意义）',
+   t:'Every subject is useful', tzh:'每一科都有用',
+   en:['We learn many subjects at school. Every subject is useful in its own way.','Biology helps us understand life. Geography tells us about the world. History is not boring, because it is full of stories. Maths is difficult, but it is very useful.','My favourite subject is history. I want to read more stories about the past.'],
+   zh:['我们在学校学很多科目，每一科都有它自己的用处。','生物帮助我们理解生命，地理告诉我们世界的样貌。历史并不无聊，因为它充满了故事。数学很难，但非常有用。','我最喜欢的学科是历史，我想读更多关于过去的故事。'],
+   cmt:['每一科一句"有什么用"，句式整齐（helps / tells / is full of），特别适合模仿着写。','用 but 写出"难但有用"的辩证，比只说 Maths is difficult 更成熟。','最后落到自己的选择和愿望，避免变成科目清单。']}
+ ]
+},
+'7a-u5':{
+ topic:'School clubs 社团招新与我的社团',
+ task:'写 60–80 词：为社团写一段招新文字（或写"我加入的社团"）。要求有一个问句开头、三条活动、时间地点。',
+ aims:['会用问句开头吸引读者（Do you like ...?）','会用 We ... every ... 写活动和时间','知道招新文体要用祈使句（Join us!）'],
+ idea:['第一句用问句勾住读者：Do you like reading?','第二段写"我们做什么"，三件事并列，让人看到价值','第三段写时间、地点、联系方式，信息要全','最后一句号召：Join us! / Come and see!'],
+ struct:[['开头（1 句）','问句吸引 + 号召','Do you like reading? Join our book club!'],
+  ['中间（2–3 句）','我们做什么（三条并列）','We act out stories, talk about books and make new friends.'],
+  ['结尾（2 句）','时间地点 + 联系方式','We meet in the library at 4:00 on Tuesdays. Email me for more information.']],
+ sent:[['Do you love Chinese food?','你喜欢中国菜吗？'],['Join our cooking club!','加入我们的烹饪社吧！'],['We meet in Room 303 at 4:30 on Wednesdays.','我们每周三 4:30 在 303 室活动。'],['Email me for more information.','发邮件给我了解更多信息。'],['It is more than reading.','这里不只是阅读。']],
+ tips:['club 作主语是三单：The club teach ✗ → teaches ✓','时间地点顺序：先地点后时间更自然','招新文用祈使句（Join us!），不要写成 We hope you can join us 这种长句','活动三条并列时，最后一项前用 and'],
+ check:['开头有问句吗？','时间、地点、联系方式写全了吗？','动词形式对了吗？'],
+ essays:[
+  {src:'骨架来源：Unit 5 Section B 1b（We Want You! 招新海报）',
+   t:'Join our reading club!', tzh:'加入我们的读书社吧！',
+   en:['Do you like reading? Join our book club!','It is more than reading. We act out stories, talk about books and make new friends. Books can open your mind and make you think.','We meet in the library at 4:00 on Tuesdays. Email me at lihua@happymail.com for more information.'],
+   zh:['你喜欢阅读吗？加入我们的读书社吧！','这里不只是阅读。我们表演故事、讨论书籍，还能交到新朋友。书能开阔你的思维，让你思考。','我们每周二 4:00 在图书馆活动。想了解更多，请发邮件到 lihua@happymail.com。'],
+   cmt:['开头一问一号召，是招新文最有效的两句话，读完就想往下看。','It is more than reading 制造"不止于此"的悬念，比直接罗列活动更抓人。','三条活动并列 + 时间地点 + 邮箱，格式完整，可以直接套用到任何社团。']},
+  {src:'骨架来源：Unit 5 Section B 1b 要点速览（野生动物社团）',
+   t:'The club I joined', tzh:'我加入的社团',
+   en:['Our wildlife club is interesting. I joined it last month.','We go to the park and take photos of insects. Last week we discovered a new bird. I am interested in nature, so I like this club.','Now I can tell more than twenty kinds of birds. I want to learn more about them.'],
+   zh:['我们的野生动物社团很有趣，我上个月加入了它。','我们去公园给昆虫拍照。上周我们发现了一种新鸟。我对大自然感兴趣，所以我喜欢这个社团。','现在我能说出二十多种鸟的名字。我想更多地了解它们。'],
+   cmt:['用"现在—上周—现在"的时间线，写出"加入后我变了"的成长故事，比只介绍社团更打动人。','be interested in 与 so 连用，因果关系清清楚楚。','结尾 I want to learn more 留了余味，也为下次写作留了话题。']}
+ ]
+},
+'7a-u7':{
+ topic:'My birthday 我的生日',
+ task:'写 60–80 词，介绍你的生日：日期、怎么庆祝、一个特别的细节。要求日期用 on + 序数词。',
+ aims:['会写日期：on 13th June（具体某天用 on）','能用 always / usually 写习惯性动作','能给文章加一个"别人没有"的细节'],
+ idea:['第一句直接给日期，不绕弯：My birthday is on ...','写家人或朋友怎么庆祝：吃什么、谁做什么','挑一个特别细节放大写：长寿面 / 种树 / 门上的身高标记','结尾写期待或感受：I always remember that day.'],
+ struct:[['开头（1 句）','日期','My birthday is on 13th June.'],
+  ['中间（3 句）','怎么庆祝 + 一个细节','On that day, I always eat birthday noodles with eggs.'],
+  ['结尾（1–2 句）','期待或感受','This year, I want to plant a small tree. I would like to watch it grow with me.']],
+ sent:[['My birthday is on 13th June.','我的生日在 6 月 13 日。'],['On that day, I always ...','那天我总是……'],['Long noodles are a symbol of long life.','长长的面条是长寿的象征。'],['Everyone sings the "Happy Birthday" song.','大家唱《生日快乐》歌。'],['I would like to ...','我想要……']],
+ tips:['具体某一天用 on，只说到月份用 in','序数词拼写：fifth / eighth / ninth / twelfth，别写成 fiveth','always / usually 放在实义动词前、be 动词后','日期里的日要写成序数词：on 13th June，不写 on 13 June'],
+ check:['日期用 on 了吗？序数词拼对了吗？','有没有一个特别的细节？','三单和时态一致吗？'],
+ essays:[
+  {src:'骨架来源：Unit 7 Section B 1b（长寿面与种树）',
+   t:'My birthday', tzh:'我的生日',
+   en:['My birthday is on 13th June. On that day, I always eat birthday noodles with eggs.','Long noodles are a symbol of long life. Every year, my family and I take a photo under the big tree in our village.','This year, I want to plant a small tree for my 14th birthday. I would like to watch it grow with me.'],
+   zh:['我的生日在 6 月 13 日。那天我总是吃加鸡蛋的生日面。','长长的面条是长寿的象征。每年我和家人都会在村里的大树下合影。','今年，我想为我的 14 岁生日种一棵小树。我想看着它和我一起长大。'],
+   cmt:['用"面—照片—种树"三样东西撑起全文，比只说 have a party 更有中国味道和个人记忆。','Long noodles are a symbol of long life 是课文金句，用在这里正好解释了习俗的由来。','结尾种树，把"过生日"写成"长大"，立意比同龄人高一格。']},
+  {src:'骨架来源：Unit 7 Section B 1b（朋友的生日聚会）',
+   t:'A birthday party', tzh:'一次生日聚会',
+   en:['My birthday is on 28th July. I usually have a party with my friends to celebrate.','My mother always makes my favourite chocolate cake. Everyone sings the "Happy Birthday" song, and then I make a wish and blow out the candles.','Next, we enjoy the cake and I open all my gifts. My father marks my height on the door every year. It is fun to look at the marks later.'],
+   zh:['我的生日在 7 月 28 日。我通常和朋友们开派对庆祝。','妈妈总会做我最爱的巧克力蛋糕。大家唱《生日快乐》歌，然后我许愿、吹蜡烛。','接下来我们吃蛋糕，我拆开所有礼物。爸爸每年都在门上标记我的身高，以后看那些标记很有意思。'],
+   cmt:['按"蛋糕—唱歌—许愿—吹蜡烛—吃蛋糕—礼物"的顺序写，动作一串接一串，读起来像在现场。','every year 的身高标记这个小细节，让文章有了"年年如此"的温度，这是最打动人的地方。','结尾 It is fun to ... 是很自然的收句方式，比硬写 I am happy 更耐读。']}
+ ]
+}
+};
+
+var state={view:'book',grade:'7上',unit:null,tab:'课文',openDetail:{},openQ:{},openLex:{},qfb:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
 var playing={id:null,timer:null,pos:0,dur:0};
 var LSN={};
 var REC={};
@@ -2507,7 +3046,9 @@ function renderInner(){
     var m=unitMeta(state.unit);
     hd.innerHTML='<div class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span class="ttl">【'+m.g+'】'+esc(m.u.title)+'</span></div><span class="tag" style="font-size:10.5px">人教版 2024</span>';
     $('back').onclick=function(){state.unit=null;render()};
-    body.innerHTML=renderUnit(m.u);body.scrollTop=0;bindUnit();
+    // 只在"同一单元同一标签"重绘时保留滚动位置（答题、收起解析不会跳回顶部）
+    var keepTop=(state._rUnit===state.unit&&state._rTab===state.tab)?body.scrollTop:0;
+    body.innerHTML=renderUnit(m.u);body.scrollTop=keepTop;state._rUnit=state.unit;state._rTab=state.tab;bindUnit();
     return;
   }
   if(state.view==='practice'){
@@ -2528,7 +3069,7 @@ function renderInner(){
 }
 
 function renderUnit(u){
-  var c=CT[u.id]||{},tabs=['课文','单词','短语','语法','小试身手'];
+  var c=CT[u.id]||{},tabs=['课文','单词','短语','语法','写作','小试身手'];
   var h='<div class="tabs">'+tabs.map(function(t){return '<button class="'+(t===state.tab?'on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('')+'</div>';
   if(state.tab==='课文'){
     var ls=c.lessons||[];
@@ -2579,14 +3120,48 @@ function renderUnit(u){
       }
       return s+'</div>';
     }).join(''):'<div class="empty">本单元语法待导入</div>';
+  } else if(state.tab==='写作'){
+    var wr=WRITING[u.id];
+    h+=wr?renderWriting(wr):'<div class="empty">本单元写作指导待补充</div>';
   } else {
-    var qs=c.lessons?[].concat.apply([],c.lessons.map(function(l){return l.quiz})):[];
+    var qs=[];
+    (c.lessons||[]).forEach(function(l,li){
+      (l.quiz||[]).forEach(function(q,qi){q._l=l;q._li=li;q._qi=qi;qs.push(q)});
+    });
     if(!qs.length)h+='<div class="empty">本单元小测待导入</div>';
     else{
       var done=0,right=0;qs.forEach(function(q,i){var k=u.id+'_q'+i;if(state.openQ[k]!==undefined){done++;if(state.openQ[k]===q.a)right++}});
       h+='<div class="kpi"><div><b>'+done+'/'+qs.length+'</b><span>已作答</span></div><div><b>'+(done?Math.round(right/done*100)+'%':'—')+'</b><span>正确率</span></div></div>';
-      qs.forEach(function(q,i){var k=u.id+'_q'+i,sel=state.openQ[k];
-        h+='<div class="q"><div class="qt"><span class="pic">'+esc(q.type)+'</span>'+(i+1)+'. '+esc(q.q)+'</div>'+q.o.map(function(o,j){return '<button class="opt'+(sel===j?' on':'')+'" data-q="'+k+'" data-o="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'}).join('')+(sel!==undefined?'<div class="fb'+(sel===q.a?'':' bad')+'">'+(sel===q.a?'正确。':'答错了。')+esc(q.why)+'</div>':'')+'</div>';
+      var matAt={};
+      qs.forEach(function(q,i){
+        var k=u.id+'_q'+i,sel=state.openQ[k],lk=(q._l&&q._l.id)||('x'+i);
+        var s='<div class="q"><div class="qt"><span class="pic">'+esc(q.type)+'</span>'+(i+1)+'. '+esc(q.q)+'</div>';
+        // 阅读理解：把题目依据的课文原文摆出来，避免"不知道在问哪篇"
+        if(q.type==='阅读理解'&&q._l){
+          if(matAt[lk])s+='<div class="msame">这一题的材料和第 '+matAt[lk]+' 题是同一篇课文，往上翻对照原文即可。</div>';
+          else{matAt[lk]=i+1;s+=readingMat(q._l,i,sel===undefined)}
+        }
+        s+=q.o.map(function(o,j){return '<button class="opt'+(sel===j?' on':'')+'" data-q="'+k+'" data-o="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>'}).join('');
+        if(sel!==undefined){
+          var ok=sel===q.a,inW=S.wrong.some(function(v){return v.q===q.q});
+          if(state.qfb[k]){
+            s+='<button class="fbcollapsed '+(ok?'ok':'bad')+'" data-fbt="'+k+'">'+(ok?'✓ 这道答对了':'✗ 这道答错了')+' · 点开看详细解析</button>';
+          }else{
+            var steps=(q.steps&&q.steps.length)?q.steps:stepsOf(q.kp);
+            s+='<div class="fbx '+(ok?'ok':'wrong')+'">'+
+              '<div class="fh">'+(ok?'✓ 答对了':'✗ 答错了')+'<span class="kp">'+esc(KP[q.kp]?KP[q.kp].name:q.kp)+'</span><button class="fbhide" data-fbt="'+k+'">收起解析</button></div>'+
+              '<div class="fl"><b>正确答案</b><span>'+esc(String.fromCharCode(65+q.a)+'. '+q.o[q.a])+'</span></div>'+
+              (ok?'':'<div class="fl"><b>你选的</b><span>'+esc(String.fromCharCode(65+sel)+'. '+q.o[sel])+'</span></div>')+
+              '<div class="fl"><b>为什么</b><span>'+esc(q.why||'')+'</span></div>'+
+              deepBlock(q)+
+              '<div class="fstep"><div class="fsh">遇到这类题，按这三步走</div><ol>'+steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'+
+            '</div>';
+          }
+          s+='<div class="fbact"><button class="mini b" data-redo="'+k+'">重做本题</button>'+
+            (ok?'':'<button class="mini'+(inW?' done':'')+'" data-addwrong="'+k+'">'+(inW?'✓ 已在错题本':'加入错题本')+'</button>')+
+          '</div>';
+        }
+        h+=s+'</div>';
       });
       if(done===qs.length)h+=encourageCard(right,qs.length,weakOf(qs,{}));
     }
@@ -2665,6 +3240,31 @@ function bindUnit(){
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-q]'),function(b){b.onclick=function(){
     var k=b.getAttribute('data-q');if(state.openQ[k]!==undefined)return;state.openQ[k]=parseInt(b.getAttribute('data-o'));render();
+  }});
+  // 收起 / 展开解析
+  Array.prototype.forEach.call(body.querySelectorAll('[data-fbt]'),function(b){b.onclick=function(ev){
+    ev.stopPropagation();
+    var k=b.getAttribute('data-fbt');
+    state.qfb[k]=!state.qfb[k];render();
+  }});
+  // 重做本题：清掉这一题的作答与解析状态，选项重新可选
+  Array.prototype.forEach.call(body.querySelectorAll('[data-redo]'),function(b){b.onclick=function(ev){
+    ev.stopPropagation();
+    var k=b.getAttribute('data-redo');
+    delete state.openQ[k];delete state.qfb[k];render();
+    toast('这道题已经重置，可以再做一次');
+  }});
+  // 加入错题本
+  Array.prototype.forEach.call(body.querySelectorAll('[data-addwrong]'),function(b){b.onclick=function(ev){
+    ev.stopPropagation();
+    var k=b.getAttribute('data-addwrong'),qs=[];
+    ((CT[state.unit]||{}).lessons||[]).forEach(function(l){(l.quiz||[]).forEach(function(q){qs.push(q)})});
+    var idx=parseInt(k.split('_q')[1],10),q=qs[idx];
+    if(!q)return;
+    if(S.wrong.some(function(v){return v.q===q.q})){toast('这道题已经在错题本里了');return}
+    S.wrong.push({en:q.q,zh:q.o[q.a],kp:q.kp,type:q.type,why:q.why,o:q.o.slice(),a:q.a,unit:state.unit,at:Date.now()});
+    save();render();
+    toast('已加入错题本 · 共 '+S.wrong.length+' 道，重做在「错项本」里');
   }});
 }
 var seq=null;
@@ -2889,6 +3489,10 @@ function renderQuiz(){
   var sel=state.qa[state.qi];
   var h='<div class="pbar">'+qs.map(function(_,i){var c='';if(state.qa[i]!==undefined)c=state.qa[i]===qs[i].a?'ok':'no';else if(i===state.qi)c='on';return '<i class="'+c+'"></i>'}).join('')+'</div>';
   h+='<div class="q"><div class="qt"><span class="pic">'+esc(q.type)+'</span>'+(state.qi+1)+'/'+qs.length+'　'+esc(q.q)+'</div>';
+  if(q.type==='阅读理解'&&q.unit&&q.lesson){
+    var ql=(((CT[q.unit]||{}).lessons)||[]).filter(function(x){return x.id===q.lesson})[0];
+    if(ql)h+=readingMat(ql,state.qi,sel===undefined);
+  }
   h+=q.o.map(function(o,j){
     var c='opt';
     if(sel!==undefined){
@@ -2907,6 +3511,7 @@ function renderQuiz(){
         '<div class="fl"><b>正确答案</b><span>'+esc(rightTxt)+'</span></div>'+
         (ok?'':'<div class="fl"><b>你选的</b><span>'+esc(mineTxt)+'</span></div>')+
         '<div class="fl"><b>为什么</b><span>'+esc(q.why||'')+'</span></div>'+
+        deepBlock(q)+
         '<div class="fstep"><div class="fsh">这类题怎么做</div><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>'+
       '</div>'+
       lexForQuiz(q)+
@@ -2922,7 +3527,7 @@ function bindQuiz(){
     var j=parseInt(b.getAttribute('data-ans'));state.qa[state.qi]=j;
     var q=state.quiz[state.qi];
     var s=S.stats[q.kp]||{t:0,c:0};s.t++;if(j===q.a)s.c++;S.stats[q.kp]=s;
-    if(j!==q.a&&!S.wrong.some(function(v){return v.q===q.q}))S.wrong.push({en:q.q,zh:q.o[q.a],kp:q.kp,type:q.type,why:q.why});
+    if(j!==q.a&&!S.wrong.some(function(v){return v.q===q.q}))S.wrong.push({en:q.q,zh:q.o[q.a],kp:q.kp,type:q.type,why:q.why,o:q.o.slice(),a:q.a,unit:q.unit,at:Date.now()});
     if(state.quizKey){S.qaSets=S.qaSets||{};S.qaSets[state.quizKey]={qa:JSON.parse(JSON.stringify(state.qa)),at:Date.now()}}
     save();render();
   }});
@@ -2974,10 +3579,10 @@ function renderWrong(){
   var h='';
   if(state.showRules){
     h+='<div class="rules"><div class="rh">这三类内容怎么自动进来</div>'+
-      '<div class="rr"><b>错题</b><span>单元练习或专项练习答错，自动记录，并按知识点归档（如名词复数、三单）。同一题只记一次。</span></div>'+
+      '<div class="rr"><b>错题</b><span>小试身手答错后点「加入错题本」即可收录；专项练习答错会自动记录，并按知识点归档（如名词复数、三单）。同一题只记一次。</span></div>'+
       '<div class="rr"><b>单词</b><span>在单词页点「加入积累本」自动收录；以后做单词听写写错也会自动进来。</span></div>'+
       '<div class="rr"><b>短语</b><span>在短语页点「加入积累本」自动收录。</span></div>'+
-      '<div class="rr"><b>移除与重做</b><span>任意一条都可以点「移除」删除，删错了点提示条上的「撤销」就能恢复；点「重做一道同类题」会立刻给你出一道同考点的题。</span></div>'+
+      '<div class="rr"><b>移除与重做</b><span>任意一条都可以点「移除」删除，删错了点提示条上的「撤销」就能恢复；错题可以「重做这道原题」（一模一样的题再练一遍）或「换一道同类题」。</span></div>'+
       '<div class="rtip">你不用手动抄写，练完就会攒在这里。</div></div>';
   }
   h+='<div class="tabs">'+t.map(function(x){return '<button class="'+(state.wrongTab===x[0]||(!state.wrongTab&&x[0]==='wrong')?'on':'')+'" data-wt="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
@@ -2989,7 +3594,8 @@ function renderWrong(){
         '<div class="zh" style="margin-top:6px">'+esc(v.en)+'</div>'+
         '<div class="ex" style="color:var(--green)">正确：'+esc(v.zh)+'</div>'+
         '<div class="wm" style="font-size:11.5px;color:#5B4A1E;background:var(--amber-soft);border-radius:8px;padding:8px 9px;margin-top:7px;line-height:1.6">'+esc(v.why||'')+'</div>'+
-        '<div class="actrow"><button class="mini b" data-rt="wrong|'+i+'">重做一道同类题</button><span class="sp"></span><button class="mini ghost" data-rm="wrong|'+i+'">移除</button></div>'+
+        '<details class="wxdeep"><summary>看这道题的知识点精讲</summary>'+deepBlock(v)+'</details>'+
+        '<div class="actrow">'+(v.o&&v.o.length?'<button class="mini b" data-ro="'+i+'">重做这道原题</button>':'')+'<button class="mini" data-rt="wrong|'+i+'">换一道同类题</button><span class="sp"></span><button class="mini ghost" data-rm="wrong|'+i+'">移除</button></div>'+
       '</div>';
     }).join('');
   } else {
@@ -3047,6 +3653,12 @@ function bindWrong(){
   Array.prototype.forEach.call(body.querySelectorAll('[data-rec2]'),function(b){b.onclick=function(){toggleRec(b)}});
   Array.prototype.forEach.call(body.querySelectorAll('[data-rt]'),function(b){b.onclick=function(){
     var p=b.getAttribute('data-rt').split('|');retrySame(p[0],parseInt(p[1],10));
+  }});
+  // 重做这道原题：一模一样的题干和选项，再练一遍
+  Array.prototype.forEach.call(body.querySelectorAll('[data-ro]'),function(b){b.onclick=function(){
+    var v=(S.wrong||[])[parseInt(b.getAttribute('data-ro'),10)];
+    if(!v||!v.o||!v.o.length){toast('这条记录缺少选项，先用「换一道同类题」');return}
+    startQuiz([{type:v.type||'错题重做',kp:v.kp,q:v.en,o:v.o,a:v.a,why:v.why}],'重做原题 · '+(KP[v.kp]?KP[v.kp].name:'错题'));
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-rm]'),function(b){b.onclick=function(){
     var p=b.getAttribute('data-rm').split('|');removeItem(p[0],parseInt(p[1],10));
