@@ -1357,10 +1357,20 @@ var CT={
     var r=R[uid],id="rd"+uid;
     // 幂等：已注入过就不再重复添加
     for(var i=0;i<CT[uid].lessons.length;i++){if(CT[uid].lessons[i].id===id)return}
-    CT[uid].lessons.push({
-      id:id, lb:r.lb, dur:r.dur, name:"阅读",
-      text:r.text, quiz:[]
-    });
+    var nl={id:id, lb:r.lb.replace('阅读：','课文原文：'), dur:r.dur, name:"阅读", text:r.text, quiz:[]};
+    // 把“课文原文”插到原 Section B 简化篇之前，让用户先看到课本原文；
+    // 原简化篇保留（带练习），标题加“（要点速览）”以示区别，避免两篇同名混淆。
+    var pos=-1;
+    for(var j=0;j<CT[uid].lessons.length;j++){
+      var L=CT[uid].lessons[j];
+      if(/Section B/i.test(L.lb||'')&&!/课文原文/.test(L.lb||'')){pos=j;break}
+    }
+    if(pos>=0){
+      if(!/要点速览/.test(CT[uid].lessons[pos].lb))CT[uid].lessons[pos].lb+='（要点速览）';
+      CT[uid].lessons.splice(pos,0,nl);
+    }else{
+      CT[uid].lessons.push(nl);
+    }
   });
 })();
 /* === READING:END === */
@@ -1835,6 +1845,16 @@ function render(){
   if(sc&&same)sc.scrollTop=prev;
   _lastCtx=ctx;
   updateTip();scrollAfterRender();
+  syncPlayUI();
+}
+// render() 重建 DOM 后，把“正在播放”的状态补回到新卡片上（否则暂停图标/playing 边框会丢）
+function syncPlayUI(){
+  if(typeof seq==='undefined'||!seq||seq.stopped)return;
+  var card=document.querySelector('.audioitem#ai'+seq.id);if(!card)return;
+  card.classList.add('playing');
+  var pb=card.querySelector('[data-play="'+seq.id+'"]');
+  if(pb&&typeof ICON_PAUSE!=='undefined')pb.innerHTML=ICON_PAUSE;
+  drawProgress(seq.id,seq.dur);
 }
 function scrollAfterRender(){
   var body=$('scroller');if(!body)return;
@@ -2086,6 +2106,13 @@ function togglePlay(btn){
     playing.id=null;drawProgress(i,dur);return;
   }
   stopSeq();
+  // 若该课文详情没展开，句子就不在 DOM 里，朗读时无法高亮定位——先自动展开它
+  var _k=state.unit+'_'+i;
+  if(!state.openDetail[_k]){
+    state.openDetail[_k]=true;render();
+    btn=document.querySelector('[data-play="'+i+'"]');
+    card=btn&&btn.closest?btn.closest('.audioitem'):null;
+  }
   Array.prototype.forEach.call(document.querySelectorAll('.audioitem.playing'),function(x){x.classList.remove('playing')});
   if(card)card.classList.add('playing');
   btn.innerHTML=ICON_PAUSE;
@@ -2113,8 +2140,13 @@ function readNext(){
   var s=seq.items[seq.idx],myIdx=seq.idx,same=false,wd=null;
   playing.pos=Math.min(seq.dur-1,seq.bases[myIdx]);
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
-  // 只在当前播放的课文卡片内定位，避免多课文同时展开时高亮跑到前面那篇
-  var scope=(seq.card&&seq.card.querySelector)?seq.card:document;
+  // 每次都用 seq.id 从“当前 DOM”重新定位卡片，而不是用缓存的 seq.card 节点。
+  // 原因：播放期间只要发生一次 render()（展开详情/切翻译/切标签等），整块卡片会被重建，
+  // 缓存的 seq.card 就成了已脱离文档的旧节点，高亮加在旧节点上用户根本看不到——
+  // 这正是“第一篇有定位、第二篇起没定位”的根因。
+  var card=document.querySelector('.audioitem#ai'+seq.id);
+  if(!card){var _pb=document.querySelector('[data-play="'+seq.id+'"]');card=_pb&&_pb.closest?_pb.closest('.audioitem'):null}
+  var scope=(card&&card.querySelector)?card:document;
   var el=scope.querySelector('.sent[data-si="'+myIdx+'"]');
   if(el){el.classList.add('rd');if(el.scrollIntoView)el.scrollIntoView({block:'nearest'})}
   function advance(delay){
@@ -2140,7 +2172,7 @@ function finishSeq(){
   s.stopped=true;
   if(s.timer){clearInterval(s.timer);s.timer=null}
   if(s.btn)s.btn.innerHTML=ICON_PLAY;
-  if(s.card)s.card.classList.remove('playing');
+  var fc=document.querySelector('.audioitem#ai'+i);if(fc)fc.classList.remove('playing');
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
   playing.pos=s.dur;drawProgress(i,s.dur);
   seq=null;
