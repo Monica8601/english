@@ -97,7 +97,7 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 .word .w1{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .word .en{font-family:Georgia,serif;font-size:16px;font-weight:600}
 .word .ph{font-size:11.5px;color:var(--mut)}
-.word .zh{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.word .zh{font-size:12.5px;color:var(--ink2);margin-top:0;line-height:1.5}
 .word .ex{font-size:11.5px;color:var(--mut);margin-top:4px;font-family:Georgia,serif}
 .word .ops{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
 /* 词汇详解：同义/反义/词根/联想/例句 */
@@ -1482,8 +1482,16 @@ function markVisit(uid){
 }
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* 词汇详解正文：同义/反义/词根/联想/例句，英文自动斜体加粗 */
-function lexRows(en){
+/* 判断词条详解里的例句是否和页面上已展示的例句重复（去掉标点、大小写后比较） */
+function sameEx(a,b){
+  function norm(s){return String(s||'').toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
+  var x=norm(a),y=norm(b);
+  if(!x||!y)return false;
+  return x===y||x.indexOf(y)>=0||y.indexOf(x)>=0;
+}
+/* 词汇详解正文：同义/反义/词根/联想/例句，英文自动斜体加粗
+   outerEx = 词条上方已经展示的那句例句；若详解里的例句与它重复就不再重复显示 */
+function lexRows(en,outerEx){
   var d=LEX[en];if(!d)return '';
   var h='';
   function row(tag,cls,val){if(!val)return '';h+='<div class="lxrow"><span class="lxtag '+cls+'">'+tag+'</span><span class="lxtxt">'+esc(val)+'</span></div>'}
@@ -1491,15 +1499,16 @@ function lexRows(en){
   row('反义','ant',d.ant);
   row('词根','root',d.root);
   row('联想','mem',d.mem);
-  row('例句','ex',d.ex);
+  if(d.ex&&!sameEx(d.ex,outerEx))row('例句','ex',d.ex);
   return h;
 }
 /* 内容页：词条下方可展开的详解块 */
-function lexBlock(en){
+function lexBlock(en,outerEx){
   if(!LEX[en])return '';
+  if(!lexRows(en,outerEx))return '';
   var open=!!state.openLex[en];
   return '<button class="lxbtn'+(open?' on':'')+'" data-lex="'+esc(en)+'">词义详解 <span class="arw">▶</span></button>'+
-    (open?'<div class="lxbox">'+lexRows(en)+'</div>':'');
+    (open?'<div class="lxbox">'+lexRows(en,outerEx)+'</div>':'');
 }
 /* 做题解析：从题干+选项中找出涉及的单词/短语，给出讲解 */
 function escRe(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
@@ -1974,16 +1983,16 @@ function renderUnit(u){
     var ws=c.words||[];
     h+=ws.length?ws.map(function(w,i){
       var acc=isAcc(0,w.en),rk=u.id+'|单词|'+i;
-      return '<div class="word"><div class="w1"><span class="en">'+esc(w.en)+'</span>'+(w.ph?'<span class="ph">'+esc(w.ph)+'</span>':'')+'</div><div class="zh">'+esc(w.zh)+'</div>'+(w.ex?'<div class="ex">'+annotate(esc(w.ex))+'</div>':'')+
-      lexBlock(w.en)+
+      return '<div class="word"><div class="w1"><span class="en">'+esc(w.en)+'</span>'+(w.ph?'<span class="ph">'+esc(w.ph)+'</span>':'')+'<span class="zh">'+esc(w.zh)+'</span></div>'+(w.ex?'<div class="ex">'+annotate(esc(w.ex))+'</div>':'')+
+      lexBlock(w.en,w.ex)+
       '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">朗读</button><button class="mini" data-rec="1" data-reckey="'+rk+'">跟读</button>'+(REC[rk]?'<button class="mini" data-playrec="'+rk+'">播放</button>':'')+'<button class="mini g'+(acc?' done':'')+'" data-acc="0|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">'+(acc?'✓ 已在积累本':'加入积累本')+'</button></div></div>'
     }).join(''):'<div class="empty">本单元单词待导入</div>';
   } else if(state.tab==='短语'){
     var ps=c.phrases||[];
     h+=ps.length?ps.map(function(w,i){
       var acc=isAcc(1,w.en),rk=u.id+'|短语|'+i;
-      return '<div class="word"><div class="w1"><span class="en" style="font-size:14.5px">'+annotate(esc(w.en))+'</span></div><div class="zh">'+esc(w.zh)+'</div>'+(w.ex?'<div class="ex">'+annotate(esc(w.ex))+'</div>':'')+
-      lexBlock(w.en)+
+      return '<div class="word"><div class="w1"><span class="en" style="font-size:14.5px">'+annotate(esc(w.en))+'</span><span class="zh">'+esc(w.zh)+'</span></div>'+(w.ex?'<div class="ex">'+annotate(esc(w.ex))+'</div>':'')+
+      lexBlock(w.en,w.ex)+
       '<div class="ops"><button class="mini b" data-say="'+esc(w.en).replace(/"/g,'&quot;')+'">朗读</button><button class="mini" data-rec="1" data-reckey="'+rk+'">跟读</button>'+(REC[rk]?'<button class="mini" data-playrec="'+rk+'">播放</button>':'')+'<button class="mini g'+(acc?' done':'')+'" data-acc="1|'+esc(w.en).replace(/\|/g,'')+'|'+esc(w.zh).replace(/\|/g,'')+'">'+(acc?'✓ 已在积累本':'加入积累本')+'</button></div></div>'
     }).join(''):'<div class="empty">本单元短语待导入</div>';
   } else if(state.tab==='语法'){
@@ -2091,12 +2100,24 @@ var seq=null;
 var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 function stopSeq(){
+  var stopId=seq?seq.id:null;
   speakToken++;                          // 让所有在途朗读回调失效，避免停止后旧回调又推进
   if(seq){seq.stopped=true;if(seq.timer){clearInterval(seq.timer);seq.timer=null}}
   try{window.speechSynthesis.cancel()}catch(e){}
   stopAudio();
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
   seq=null;
+  // 关键：把“上一篇”的播放按钮复位成播放图标、去掉 playing 边框、进度归零。
+  // 否则停掉的那篇会一直显示暂停图标（看起来还在播放），用户会以为两篇同时在放。
+  Array.prototype.forEach.call(document.querySelectorAll('.audioitem'),function(c){
+    c.classList.remove('playing');
+    var b=c.querySelector('[data-play]');if(b)b.innerHTML=ICON_PLAY;
+  });
+  if(stopId!=null){
+    playing.id=null;
+    var pb=document.querySelector('[data-play="'+stopId+'"]');
+    drawProgress(stopId,parseInt(pb&&pb.getAttribute('data-dur'))||60);
+  }
 }
 function togglePlay(btn){
   var i=btn.getAttribute('data-play'),dur=parseInt(btn.getAttribute('data-dur'))||60;
@@ -2172,6 +2193,7 @@ function finishSeq(){
   s.stopped=true;
   if(s.timer){clearInterval(s.timer);s.timer=null}
   if(s.btn)s.btn.innerHTML=ICON_PLAY;
+  var fb=document.querySelector('[data-play="'+i+'"]');if(fb)fb.innerHTML=ICON_PLAY;
   var fc=document.querySelector('.audioitem#ai'+i);if(fc)fc.classList.remove('playing');
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
   playing.pos=s.dur;drawProgress(i,s.dur);
