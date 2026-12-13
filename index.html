@@ -422,20 +422,7 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 <div class="phone">
   <div class="hdr" id="hdr"></div>
   <div class="tipbar" id="tipbar"></div>
-  <div class="scroll" id="scroller"></div>
-  <nav>
-    <button class="on" data-nav="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H19"/></svg>教材</button>
-    <button data-nav="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>练习</button>
-    <button data-nav="wrong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>错项本</button>
-    <button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12.5 15V8M17 15v-6"/></svg>学情</button>
-  </nav>
-  <div class="toast" id="toast"></div>
-</div>
-
-
-
-
-<style>
+  <div class="scroll" id="scroller"><style>
 #boot{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;
   min-height:260px;text-align:center;color:#8A94A6;font-size:13px;gap:12px;padding:24px}
 #boot .bl{width:34px;height:34px;border:3px solid #E3EAF5;border-top-color:#2F6FED;border-radius:50%;
@@ -458,22 +445,30 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
 </div>
 <script>
 (function(){
+  var V=2,KEY='wb_appjs_v'+V;          /* 更新 app.js 时把 V 加 1，缓存自动失效 */
   var boot=document.getElementById('boot'),bf=document.getElementById('bf'),
       bs=document.getElementById('bs'),br=document.getElementById('br'),done=false;
   function pct(v){if(bf)bf.style.width=Math.max(3,Math.min(99,v))+'%'}
-  function fail(msg){boot.classList.add('err');bs.innerHTML=msg;br.style.display='block'}
-  function ok(txt){
+  function fail(msg){boot.classList.add('err');bs.textContent=msg;br.style.display='block'}
+  function run(txt){
     if(done)return;done=true;
     pct(100);
     var s=document.createElement('script');s.textContent=txt;
-    document.body.appendChild(s);            // 全局作用域执行，等价于原来的内联 script
+    document.body.appendChild(s);       /* 全局作用域执行，等价于原来的内联 script */
+    if(typeof render!=='function'){     /* 缓存内容损坏：清掉并提示重试 */
+      try{localStorage.removeItem(KEY)}catch(e){}
+      done=false;pct(3);fail('内容读取异常，请重新加载。');return;
+    }
     if(boot&&boot.parentNode)boot.parentNode.removeChild(boot);
   }
-  function load(){
+  function load(force){
     done=false;boot.classList.remove('err');br.style.display='none';pct(3);
+    if(!force){
+      try{var c=localStorage.getItem(KEY);if(c&&c.length>1000){bs.textContent='正在打开课本…';run(c);return}}catch(e){}
+    }
     bs.textContent='正在加载课本内容…';
     var x=new XMLHttpRequest();
-    x.open('GET','app.js?v=2',true);
+    x.open('GET','app.js?v='+V,true);
     x.timeout=90000;
     x.onprogress=function(e){
       if(e.lengthComputable&&e.total)pct(e.loaded/e.total*100);
@@ -481,16 +476,31 @@ mark.hlp{background:#FBD9D4;color:inherit;padding:0 1px;border-radius:2px}
     };
     x.onreadystatechange=function(){
       if(x.readyState!==4)return;
-      if(x.status===200||x.status===0){ if(x.responseText&&x.responseText.length>1000)ok(x.responseText); else fail('内容加载不完整，请重新加载。'); }
-      else fail('加载失败（'+x.status+'），请检查网络后重试。');
+      if((x.status===200||x.status===0)&&x.responseText&&x.responseText.length>1000){
+        try{localStorage.setItem(KEY,x.responseText)}catch(e){}
+        run(x.responseText);
+      } else fail('内容加载不完整，请重新加载。');
     };
     x.ontimeout=function(){x.abort();fail('网络较慢，加载超时，请重新加载。')};
     x.onerror=function(){fail('无法连接，请检查网络后重试。')};
     x.send();
   }
-  br.onclick=load;
-  load();
+  br.onclick=function(){load(true)};
+  load(false);
 })();
-</script>
+</script></div>
+  <nav>
+    <button class="on" data-nav="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H19"/></svg>教材</button>
+    <button data-nav="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>练习</button>
+    <button data-nav="wrong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>错项本</button>
+    <button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12.5 15V8M17 15v-6"/></svg>学情</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+
+
+
+
+
 </body>
 </html>
