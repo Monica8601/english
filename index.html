@@ -2738,9 +2738,15 @@ var TTS_SOURCES=[
   function(t){return 'https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(t)+'&spd=3&source=web'},
   function(t){return 'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(t)+'&type=2'}
 ];
-var curAudio=null;
+var curAudio=null,activeAudios=[];
 function stopAudio(){
-  if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){};try{curAudio.src=''}catch(e){};curAudio=null}
+  // 早期只停 curAudio：若上一句被守卫强制推进，音频节点已脱离 curAudio 仍在后台播放，
+  // 下一句开始时就会两句叠着读。这里把本次朗读创建过的音频全部收掉。
+  Array.prototype.forEach.call(activeAudios,function(a){
+    try{a.pause();a.currentTime=0}catch(e){}
+    try{a.src='';a.load()}catch(e){}
+  });
+  activeAudios=[];curAudio=null;
 }
 function sysSpeak(txt,onEnd,onFail){
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return false;
@@ -2771,9 +2777,9 @@ function sysSpeak(txt,onEnd,onFail){
     try{syn.cancel()}catch(e){}
     settle(function(){if(onEnd)onEnd()});
   },budget);
-  setTimeout(function(){
-    if(!done&&!started){try{syn.cancel();syn.resume()}catch(e){}}
-  },1400);
+  // 原来这里有个 1400ms 的“没 onstart 就 cancel”的强停：移动端语音包加载慢时，
+  // onstart 常常迟于 1.4s，结果刚开口就被 cancel，这一句被吃掉、表现为跳句。
+  // 时间兜底已由上面的 budget 保证，这里不再干预播放。
   return true;
 }
 var speakToken=0;
@@ -2793,6 +2799,10 @@ function speak(t,onEnd,onFail){
   stopAudio();                         // 再停掉旧音频
   if(!txt){if(onEnd)onEnd();return false}
   var idx=0,settled=false,guard=null;
+  // 一句的合理最长播放时间：按词数估算，长句（8/9 年级课文可达 20+ 词）必须给够，
+  // 原来固定 8000ms 会在音频还没读完时把这句判完，下一句提前开始，听起来就是“跳句”。
+  var words=String(txt).split(/\s+/).length||1;
+  var budget=Math.max(12000,words*1000+5000);
   function alive(){return token===speakToken}
   function clearGuard(){if(guard){clearTimeout(guard);guard=null}}
   function finishOk(){
@@ -2812,20 +2822,24 @@ function speak(t,onEnd,onFail){
     if(settled||!alive())return;
     if(idx<TTS_SOURCES.length){
       var url=TTS_SOURCES[idx++](txt),a=new Audio();
-      a.preload='auto';curAudio=a;
+      a.preload='auto';curAudio=a;activeAudios.push(a);
       var one=false;
-      // 兜底守卫：8 秒仍未结束直接当作读完，避免长句/卡网时整篇卡死
       function arm(ms){
         clearGuard();
         guard=setTimeout(function(){if(!one&&alive()&&a===curAudio){one=true;guard=null;finishOk()}},ms);
       }
-      arm(8000);
+      arm(budget);
       a.onended=function(){if(one||!alive())return;one=true;clearGuard();finishOk()};
       a.onerror=function(){if(one||!alive())return;one=true;clearGuard();next()};
-      // 拿到真实时长后重设守卫，避免长句被误杀、短句等待过久
+      // 拿到真实时长后按“时长 + 宽限”重设守卫；流媒体 duration 为 Infinity 时保持词数估算值。
       a.onloadedmetadata=function(){
         if(one||!alive())return;
-        if(isFinite(a.duration)&&a.duration>0)arm(Math.ceil(a.duration*1000)+1200);
+        if(isFinite(a.duration)&&a.duration>0)arm(Math.max(budget*0.8,Math.ceil(a.duration*1000)+2500));
+      };
+      // 音频只要还在正常播放，就持续把守卫往后推；网络卡顿/停摆时守卫才生效。
+      a.ontimeupdate=function(){
+        if(one||!alive())return;
+        if(!a.paused&&!a.ended)arm(budget);
       };
       try{
         a.src=url;a.load();
@@ -4084,6 +4098,9 @@ function syncPlayUI(){
   card.classList.add('playing');
   var pb=card.querySelector('[data-play="'+seq.id+'"]');
   if(pb&&typeof ICON_PAUSE!=='undefined')pb.innerHTML=ICON_PAUSE;
+  // 播放中若发生重渲染，立即把当前句的“正在读”高亮补回来，不必等下一句。
+  var cur=card.querySelector('.sent[data-si="'+seq.idx+'"]');
+  if(cur)cur.classList.add('rd');
   drawProgress(seq.id,seq.dur);
 }
 function scrollAfterRender(){
@@ -4382,13 +4399,20 @@ function bindUnit(){
     toast('已加入错题本 · 共 '+S.wrong.length+' 道，重做在「错项本」里');
   }});
 }
-var seq=null;
+var seq=null,seqGen=0;
 var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 function stopSeq(){
   var stopId=seq?seq.id:null;
   speakToken++;                          // 让所有在途朗读回调失效，避免停止后旧回调又推进
-  if(seq){seq.stopped=true;if(seq.timer){clearInterval(seq.timer);seq.timer=null}}
+  if(seq){
+    seq.stopped=true;
+    if(seq.timer){clearInterval(seq.timer);seq.timer=null}
+    // 旧队列的句子看门狗和“下一句”延时必须一并清掉。否则暂停后马上重播同一篇，
+    // 旧回调发现新队列 id/idx 恰好相同，就会替新队列跳一句。
+    if(seq.wd){clearTimeout(seq.wd);seq.wd=null}
+    if(seq.advTimer){clearTimeout(seq.advTimer);seq.advTimer=null}
+  }
   try{window.speechSynthesis.cancel()}catch(e){}
   stopAudio();
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
@@ -4432,7 +4456,7 @@ function startSeq(i,dur,card,btn){
   if(!items.length){toast('本课时暂无文本可朗读');btn.innerHTML=ICON_PLAY;if(card)card.classList.remove('playing');return}
   var total=0;items.forEach(function(x){total+=Math.max(1,x.en.split(/\s+/).length)});
   var acc=0;var bases=items.map(function(x){var b=acc/total*dur;acc+=Math.max(1,x.en.split(/\s+/).length);return b});
-  seq={id:i,idx:0,items:items,bases:bases,dur:dur,card:card,btn:btn,stopped:false,timer:null};
+  seq={gen:++seqGen,id:i,idx:0,items:items,bases:bases,dur:dur,card:card,btn:btn,stopped:false,timer:null,wd:null,advTimer:null};
   seq.timer=setInterval(function(){
     if(!seq)return;
     playing.pos=Math.min(dur,playing.pos+1);
@@ -4444,33 +4468,39 @@ function startSeq(i,dur,card,btn){
 function readNext(){
   if(!seq||seq.stopped)return;
   if(seq.idx>=seq.items.length){finishSeq();return}
-  var s=seq.items[seq.idx],myIdx=seq.idx,same=false,wd=null;
-  playing.pos=Math.min(seq.dur-1,seq.bases[myIdx]);
+  var mySeq=seq,myGen=mySeq.gen;
+  var s=mySeq.items[mySeq.idx],myIdx=mySeq.idx,same=false,wd=null;
+  // 队列身份校验：暂停/重播/切篇后，旧句子残留的回调不能再推进新队列。
+  function live(){return seq===mySeq&&seq.gen===myGen&&!seq.stopped&&seq.idx===myIdx}
+  playing.pos=Math.min(mySeq.dur-1,mySeq.bases[myIdx]);
   Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
   // 每次都用 seq.id 从“当前 DOM”重新定位卡片，而不是用缓存的 seq.card 节点。
   // 原因：播放期间只要发生一次 render()（展开详情/切翻译/切标签等），整块卡片会被重建，
   // 缓存的 seq.card 就成了已脱离文档的旧节点，高亮加在旧节点上用户根本看不到——
   // 这正是“第一篇有定位、第二篇起没定位”的根因。
-  var card=document.querySelector('.audioitem#ai'+seq.id);
-  if(!card){var _pb=document.querySelector('[data-play="'+seq.id+'"]');card=_pb&&_pb.closest?_pb.closest('.audioitem'):null}
+  var card=document.querySelector('.audioitem#ai'+mySeq.id);
+  if(!card){var _pb=document.querySelector('[data-play="'+mySeq.id+'"]');card=_pb&&_pb.closest?_pb.closest('.audioitem'):null}
   var scope=(card&&card.querySelector)?card:document;
   var el=scope.querySelector('.sent[data-si="'+myIdx+'"]');
   if(el){el.classList.add('rd');if(el.scrollIntoView)el.scrollIntoView({block:'nearest'})}
   function advance(delay){
-    if(same||!seq||seq.stopped||seq.idx!==myIdx)return;
+    if(same||!live())return;
     same=true;
-    if(wd){clearTimeout(wd);wd=null}
+    if(wd){clearTimeout(wd);wd=null;mySeq.wd=null}
     // 单句成功或失败都继续下一句：失败只跳过这一句，绝不再终止整篇
-    setTimeout(function(){
-      if(!seq||seq.stopped||seq.idx!==myIdx)return;
+    var t=setTimeout(function(){
+      if(mySeq.advTimer===t)mySeq.advTimer=null;
+      if(!live())return;
       seq.idx++;readNext();
     },delay||0);
+    mySeq.advTimer=t;
   }
-  // 句子级看门狗：这是最后一道保险。无论 speak() 内部走哪条音源、
-  // 事件是否触发，到时间都强制推进，保证整篇课文一定能读完。
+  // 句子级看门狗：最后一道保险。必须比 speak() 内部的音源守卫、系统语音预算都长，
+  // 否则会在正常播放中途抢先推进，造成跳句。
   var words=String(s.en||'').split(/\s+/).length;
-  var watchdog=Math.max(7000,words*900+3500);
+  var watchdog=Math.max(12000,words*1300+6000);
   wd=setTimeout(function(){advance(0)},watchdog);
+  mySeq.wd=wd;
   speak(s.en,function(){advance(0)},function(){advance(180)});
 }
 function finishSeq(){
