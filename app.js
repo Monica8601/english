@@ -2307,6 +2307,7 @@ function pickVoice(){
 }
 var TTS_SOURCES=[
   function(t){return 'https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(t)+'&spd=3&source=web'},
+  function(t){return 'https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(t)+'&spd=2&source=web'},
   function(t){return 'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(t)+'&type=2'}
 ];
 var curAudio=null,activeAudios=[],audioPool=[],audioIdx=0,audioUnlocked=false,autoBlockWarned=false;
