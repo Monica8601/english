@@ -63,10 +63,12 @@ nav button svg{width:21px;height:21px}
 
 .audioitem{background:#F4F6FA;border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
 .audioitem .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
-.audioitem .lb{font-size:12.5px;font-weight:500;line-height:1.5;display:flex;gap:6px}
+.audioitem .lb{font-size:12.5px;font-weight:500;line-height:1.5;display:flex;gap:6px;flex:1 1 auto;min-width:0}
 .audioitem .lb i{font-style:normal;color:var(--mut);font-size:11px;flex:0 0 auto}
 .dbtn{flex:0 0 auto;border:1px solid #C9D8F5;background:#fff;color:var(--blue);font-size:11px;border-radius:7px;padding:3px 8px;cursor:pointer}
 .dbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.spdbtn{flex:0 0 auto;border:1px solid #DCE3EC;background:#fff;color:var(--blue);font-size:10.5px;font-weight:600;border-radius:7px;padding:3px 7px;cursor:pointer;font-variant-numeric:tabular-nums;min-width:34px}
+.spdbtn:active{background:var(--blue-soft)}
 .pl{display:flex;align-items:center;gap:9px}
 .pbtn{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#fff;border:1px solid #DCE3EC;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pbtn svg{width:11px;height:11px;fill:var(--ink2);margin-left:1px}
@@ -2638,7 +2640,8 @@ var WRITE_TRAPS=[
 ['中式英语','I very like it / I am convenient','优先用背熟的句型，不确定就换简单说法']
 ];
 
-var state={view:'book',grade:'7上',unit:null,tab:'课文',wsub:'guide',openDetail:{},openQ:{},openLex:{},qfb:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book'};
+var RATES=[0.75,1,1.25];
+var state={view:'book',grade:'7上',unit:null,tab:'课文',wsub:'guide',openDetail:{},openQ:{},openLex:{},qfb:{},pracTab:'unit',pracUnit:null,pracLesson:null,quiz:null,qi:0,qa:{},nav:'book',rate:1};
 var playing={id:null,timer:null,pos:0,dur:0};
 var LSN={};
 var REC={};
@@ -2646,6 +2649,7 @@ var S={stats:{},wrong:[],words:[],phrases:[],lastTab:{}};
 try{var r=localStorage.getItem('protoEng2');if(r)S=JSON.parse(r)}catch(e){}
 if(!S.stats)S.stats={};if(!S.wrong)S.wrong=[];if(!S.words)S.words=[];if(!S.phrases)S.phrases=[];if(!S.lastTab)S.lastTab={};
 if(!S.qaSets)S.qaSets={};if(!S.visits)S.visits={};if(!S.visitDay)S.visitDay={};if(!S.lastLessonByUnit)S.lastLessonByUnit={};if(!S.tips)S.tips={};
+if(RATES.indexOf(S.rate)<0)S.rate=1;state.rate=S.rate;
 if(S.lastGrade&&GRADES.indexOf(S.lastGrade)>-1){state.grade=S.lastGrade}
 function save(){try{localStorage.setItem('protoEng2',JSON.stringify(S))}catch(e){}}
 function markVisit(uid){
@@ -2738,7 +2742,28 @@ var TTS_SOURCES=[
   function(t){return 'https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(t)+'&spd=3&source=web'},
   function(t){return 'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(t)+'&type=2'}
 ];
-var curAudio=null,activeAudios=[];
+var curAudio=null,activeAudios=[],audioPool=[],audioIdx=0,audioUnlocked=false,autoBlockWarned=false;
+// iOS / 微信内置浏览器只允许在“用户手势”里播放音频，且只解锁被点击时用过的那个 Audio 元素。
+// 连续朗读的第二句起都发生在 onended 回调里（已无手势），新建 Audio 会被直接拒绝 => 手机端没声音。
+// 解决办法：首次点击播放时用一段静音把几个 Audio 元素解锁，之后循环复用这些已解锁的元素。
+var SILENT_WAV='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function unlockAudio(){
+  if(audioUnlocked)return;
+  audioUnlocked=true;
+  for(var i=0;i<3;i++){
+    var a=new Audio();a.preload='auto';a.setAttribute('playsinline','');
+    try{a.src=SILENT_WAV;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+    audioPool.push(a);
+  }
+}
+function getAudio(){
+  if(audioPool.length)return audioPool[audioIdx++%audioPool.length];
+  return new Audio();
+}
+function applyRate(){
+  var r=RATES.indexOf(state.rate)>=0?state.rate:1;
+  Array.prototype.forEach.call(activeAudios,function(a){try{a.playbackRate=r}catch(e){}});
+}
 function stopAudio(){
   // 早期只停 curAudio：若上一句被守卫强制推进，音频节点已脱离 curAudio 仍在后台播放，
   // 下一句开始时就会两句叠着读。这里把本次朗读创建过的音频全部收掉。
@@ -2757,11 +2782,12 @@ function sysSpeak(txt,onEnd,onFail){
   var v=pickVoice();
   u.lang=v?(v.lang||'en-US'):'en-US';
   if(v)u.voice=v;
-  u.rate=.82;u.pitch=1;u.volume=1;
+  var rate=RATES.indexOf(state.rate)>=0?state.rate:1;
+  u.rate=Math.min(2,Math.max(.4,.82*rate));u.pitch=1;u.volume=1;
   var started=false,watch=null;
   // 估算这句要读多久：按词数给足时间，再加宽限。没有语音包时事件不会来，必须靠这个兜底推进。
   var words=String(txt).split(/\s+/).length;
-  var budget=Math.max(2600,words*520+1800);
+  var budget=Math.max(2600,words*520+1800)/rate;
   function settle(cb){if(done)return;done=true;if(watch){clearTimeout(watch);watch=null}if(cb)cb()}
   u.onstart=function(){started=true};
   u.onend=function(){settle(function(){if(onEnd)onEnd()})};
@@ -2802,7 +2828,7 @@ function speak(t,onEnd,onFail){
   // 一句的合理最长播放时间：按词数估算，长句（8/9 年级课文可达 20+ 词）必须给够，
   // 原来固定 8000ms 会在音频还没读完时把这句判完，下一句提前开始，听起来就是“跳句”。
   var words=String(txt).split(/\s+/).length||1;
-  var budget=Math.max(12000,words*1000+5000);
+  var budget=Math.max(12000,words*1000+5000)/(RATES.indexOf(state.rate)>=0?state.rate:1);
   function alive(){return token===speakToken}
   function clearGuard(){if(guard){clearTimeout(guard);guard=null}}
   function finishOk(){
@@ -2821,7 +2847,7 @@ function speak(t,onEnd,onFail){
   function next(){
     if(settled||!alive())return;
     if(idx<TTS_SOURCES.length){
-      var url=TTS_SOURCES[idx++](txt),a=new Audio();
+      var url=TTS_SOURCES[idx++](txt),a=getAudio();
       a.preload='auto';curAudio=a;activeAudios.push(a);
       var one=false;
       function arm(ms){
@@ -2842,9 +2868,18 @@ function speak(t,onEnd,onFail){
         if(!a.paused&&!a.ended)arm(budget);
       };
       try{
-        a.src=url;a.load();
+        a.src=url;
+        try{a.playbackRate=RATES.indexOf(state.rate)>=0?state.rate:1}catch(e){}
+        a.load();
         var p=a.play();
-        if(p&&p.catch)p.catch(function(){if(one||!alive())return;one=true;clearGuard();next()});
+        if(p&&p.catch)p.catch(function(err){
+          if(one||!alive())return;
+          // 手机浏览器拦截非手势播放时给一次明确提示，否则用户只会看到“没声音”。
+          if(err&&err.name==='NotAllowedError'&&!autoBlockWarned){
+            autoBlockWarned=true;toast('手机拦截了自动播放，请再点一次播放按钮');
+          }
+          one=true;clearGuard();next();
+        });
       }catch(e){if(!one){one=true;clearGuard();next()}}
       return;
     }
@@ -4114,7 +4149,7 @@ function scrollAfterRender(){
   }
 }
 var TIPS={
- sent:'点任意一句即可朗读，正在读的句子会高亮；黄色标记单词，淡红标记短语。',
+ sent:'点任意一句即可朗读，正在读的句子会高亮；黄色标记单词，淡红标记短语。点标题右侧「1×」可切换 0.75× / 1× / 1.25× 语速。',
  word:'点「朗读」听标准发音；点「跟读」自己录一遍，录完点「播放」对比。',
  practice:'按单元、按课时循序渐进：先单词，再短语，最后用课文做语篇填空和阅读理解。',
  special:'专项练习根据练习结果自动生成，只列你答错过的考点，按掌握度从低到高排。'
@@ -4206,7 +4241,7 @@ function renderUnit(u){
       LSN[u.id+'_'+i]=l;
       var open=state.openDetail[u.id+'_'+i];
       var zhHide=state.openDetail[u.id+'_'+i+'_zh'];
-      h+='<div class="audioitem" id="ai'+i+'"><div class="top"><div class="lb"><i>'+('0'+(i+1)).slice(-2)+'</i>'+esc(l.lb)+'</div><button class="dbtn'+(open?' on':'')+'" data-det="'+i+'">'+(open?'收起':'详情')+'</button></div>'+
+      h+='<div class="audioitem" id="ai'+i+'"><div class="top"><div class="lb"><i>'+('0'+(i+1)).slice(-2)+'</i>'+esc(l.lb)+'</div><button class="spdbtn" data-rate="1" title="点击切换朗读语速 0.75× / 1× / 1.25×">'+state.rate+'×</button><button class="dbtn'+(open?' on':'')+'" data-det="'+i+'">'+(open?'收起':'详情')+'</button></div>'+
         '<div class="pl"><div class="pbtn" data-play="'+i+'" data-dur="'+l.dur+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="tm" id="tm'+i+'">0:00 / '+fmt(l.dur)+'</div><div class="track" data-track="'+i+'"><div class="fill" id="fl'+i+'"></div><div class="knob" id="kb'+i+'"></div></div><div class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg></div></div>';
       if(open){
         h+='<div class="detail'+(zhHide?' hidezh':'')+'"><div class="legend"><span><i class="lw"></i>单词</span><span><i class="lp"></i>短语</span><span class="tgl" data-zh="'+i+'">'+(zhHide?'显示翻译':'隐藏翻译')+'</span></div>';
@@ -4340,6 +4375,7 @@ function bindUnit(){
     var sent=b.closest('.sent');
     Array.prototype.forEach.call(document.querySelectorAll('.sent.rd'),function(x){x.classList.remove('rd')});
     if(sent)sent.classList.add('rd');
+    unlockAudio();
     speak(b.getAttribute('data-sentspk'));
     b.classList.add('tap');setTimeout(function(){b.classList.remove('tap')},400);
   }});
@@ -4349,8 +4385,9 @@ function bindUnit(){
     var k=b.getAttribute('data-playrec'),u=REC[k];
     if(!u){toast('这条录音已失效，请重新跟读');return}
     // 播放跟读录音前先停掉在途朗读，保证同一时间只有一个声音
-    stopSeq();
+    stopSeq();unlockAudio();
     var a=new Audio(u);curAudio=a;
+    try{a.playbackRate=RATES.indexOf(state.rate)>=0?state.rate:1}catch(e){}
     a.play().catch(function(){toast('播放被浏览器拦住了，请再点一次')});
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-acc]'),function(b){b.onclick=function(){
@@ -4365,6 +4402,14 @@ function bindUnit(){
     toast('已加入'+(isPhrase?'短语':'单词')+'积累本 · 共 '+arr.length+' 条');
   }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-play]'),function(b){b.onclick=function(){togglePlay(b)}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-rate]'),function(b){b.onclick=function(ev){
+    ev.stopPropagation();
+    unlockAudio();
+    var i=RATES.indexOf(state.rate);state.rate=RATES[(i+1)%RATES.length];S.rate=state.rate;save();
+    applyRate();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rate]'),function(x){x.textContent=state.rate+'×'});
+    toast('朗读语速已切换为 '+state.rate+'×');
+  }});
   Array.prototype.forEach.call(body.querySelectorAll('[data-track]'),function(b){b.onclick=function(e){
     var i=b.getAttribute('data-track'),rect=b.getBoundingClientRect(),pct=(e.clientX-rect.left)/rect.width;
     var el=body.querySelector('[data-play="'+i+'"]'),dur=parseInt(el.getAttribute('data-dur'));
@@ -4430,6 +4475,7 @@ function stopSeq(){
   }
 }
 function togglePlay(btn){
+  unlockAudio();                         // 必须在用户手势里先解锁音频，否则手机端后续句子会静音
   var i=btn.getAttribute('data-play'),dur=parseInt(btn.getAttribute('data-dur'))||60;
   var card=btn.closest('.audioitem');
   if(seq&&seq.id===i&&!seq.stopped){
@@ -4459,7 +4505,7 @@ function startSeq(i,dur,card,btn){
   seq={gen:++seqGen,id:i,idx:0,items:items,bases:bases,dur:dur,card:card,btn:btn,stopped:false,timer:null,wd:null,advTimer:null};
   seq.timer=setInterval(function(){
     if(!seq)return;
-    playing.pos=Math.min(dur,playing.pos+1);
+    playing.pos=Math.min(dur,playing.pos+state.rate);
     drawProgress(i,dur);
   },1000);
   drawProgress(i,dur);
@@ -4498,7 +4544,7 @@ function readNext(){
   // 句子级看门狗：最后一道保险。必须比 speak() 内部的音源守卫、系统语音预算都长，
   // 否则会在正常播放中途抢先推进，造成跳句。
   var words=String(s.en||'').split(/\s+/).length;
-  var watchdog=Math.max(12000,words*1300+6000);
+  var watchdog=Math.max(12000,words*1300+6000)/(RATES.indexOf(state.rate)>=0?state.rate:1);
   wd=setTimeout(function(){advance(0)},watchdog);
   mySeq.wd=wd;
   speak(s.en,function(){advance(0)},function(){advance(180)});
